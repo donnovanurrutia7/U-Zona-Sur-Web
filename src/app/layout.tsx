@@ -1,0 +1,33 @@
+import type { Metadata } from 'next';
+import { Barlow_Condensed, Manrope } from 'next/font/google';
+import './globals.css';
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['600', '700', '800', '900'],
+  variable: '--font-barlow',
+});
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-manrope',
+});
+
+export const metadata: Metadata = {
+  title: 'Escuelas Oficiales Universidad de Chile · Zona Sur',
+  description:
+    'Escuelas Oficiales Universidad de Chile Zona Sur. Formación, desarrollo y proyección deportiva.',
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="es" className={`${barlowCondensed.variable} ${manrope.variable}`}>
+      <body className="font-sans antialiased">{children}</body>
+    </html>
+  );
+}
