@@ -42,7 +42,7 @@ export async function POST(request: Request) {
       payload.programa = programa;
     }
 
-    const strapiRes = await fetch(`${STRAPI_URL}/api/inscripciones`, {
+    const strapiRes = await fetch(`${STRAPI_URL}/api/inscripcions`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

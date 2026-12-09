@@ -6,7 +6,7 @@ interface PromoStripProps {
 }
 
 export default function PromoStrip({ data }: PromoStripProps) {
-  if (data.activa === false) return null;
+  if (data?.activa !== true) return null;
 
   const aficheSrc = getStrapiMediaUrl(
     data.afiche,

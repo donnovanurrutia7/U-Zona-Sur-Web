@@ -58,8 +58,9 @@ export default async function HomePage() {
     sedes.length >= 5
       ? sedes
       : DEFAULT_SEDES.map((def) => sedes.find((s) => s.nombre === def.nombre) || def);
-  const listaNoticias = noticias.length >= 3 ? noticias : DEFAULT_NOTICIAS;
+  const listaNoticias = noticias.length > 0 ? noticias : DEFAULT_NOTICIAS;
 
+  
   return (
     <>
       <Navbar config={globalConfig} />
