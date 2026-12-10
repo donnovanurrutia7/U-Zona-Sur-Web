@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fetchStrapi } from '@/lib/strapi-server';
@@ -11,7 +12,13 @@ interface NoticiaDetallePageProps {
   params: Promise<{ slug: string }>;
 }
 
-export default async function NoticiaDetallePage({ params }: NoticiaDetallePageProps) {
+export async function generateStaticParams() {
+  return DEFAULT_NOTICIAS.map((n) => ({
+    slug: n.slug || n.documentId || String(n.id),
+  }));
+}
+
+async function NoticiaDetalleContent({ params }: NoticiaDetallePageProps) {
   const { slug } = await params;
 
   const [globalConfig, noticias] = await Promise.all([
@@ -156,5 +163,13 @@ export default async function NoticiaDetallePage({ params }: NoticiaDetallePageP
       </main>
       <Footer config={globalConfig} />
     </>
+  );
+}
+
+export default function NoticiaDetallePage({ params }: NoticiaDetallePageProps) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <NoticiaDetalleContent params={params} />
+    </Suspense>
   );
 }
