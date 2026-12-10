@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { NosotrosSection } from '@/types/strapi';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 
@@ -22,9 +23,9 @@ export default function Nosotros({ data }: NosotrosProps) {
             </div>
 
             <h2 className="font-display uppercase leading-[0.96] tracking-[0.3px] text-[clamp(44px,6vw,72px)] m-0 mb-[22px] text-navy">
-                MUCHO MÁS
-                <br />
-                <span className="text-red">QUE FÚTBOL.</span>
+              MUCHO MÁS
+              <br />
+              <span className="text-red">QUE FÚTBOL.</span>
             </h2>
 
             {data.parrafo1 && (
@@ -39,12 +40,12 @@ export default function Nosotros({ data }: NosotrosProps) {
               </p>
             )}
 
-            <a
-              href="#contacto"
-              className="inline-block mt-[19px] text-navy text-[12px] font-black border-b border-red pb-[5px]"
+            <Link
+              href="/proyecto"
+              className="inline-block mt-[19px] text-navy text-[12px] font-black border-b border-red pb-[5px] hover:text-red transition-colors"
             >
               CONOCE NUESTRO PROYECTO ↗
-            </a>
+            </Link>
           </div>
 
           <div className="h-[370px] min-[901px]:h-[490px] rounded-[12px] overflow-hidden relative">

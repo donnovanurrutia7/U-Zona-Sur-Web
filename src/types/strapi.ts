@@ -103,6 +103,7 @@ export interface Noticia {
   slug: string;
   categoria?: string;
   resumen?: string;
+  contenido?: string;
   imagen?: StrapiMedia | null;
   fechaPublicacion?: string;
 }
