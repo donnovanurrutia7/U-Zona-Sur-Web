@@ -55,10 +55,10 @@ export default async function ProyectoPage() {
         <section className="bg-navy text-white py-[64px] min-[651px]:py-[88px]">
           <div className="w-[min(1180px,calc(100%-44px))] mx-auto">
             <Link
-              href="/#nosotros"
+              href="/#proyeccion"
               className="inline-flex items-center gap-[8px] text-[12px] font-extrabold tracking-[1.5px] uppercase text-white/80 hover:text-[#ff6267] transition-colors mb-[24px]"
             >
-              ← VOLVER AL INICIO
+              ← VOLVER A PROYECCIÓN DEPORTIVA
             </Link>
 
             <div className="text-[#ff6267] text-[11px] font-black tracking-[2px] uppercase mb-[14px]">
