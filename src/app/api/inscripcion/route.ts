@@ -1,7 +1,10 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const STRAPI_URL = process.env.STRAPI_URL || 'http://localhost:1337';
+const STRAPI_URL =
+  process.env.STRAPI_URL ||
+  process.env.NEXT_PUBLIC_STRAPI_URL ||
+  'http://localhost:1337';
 const DESTINO_CORREO = 'cric33.beeger@gmail.com';
 
 export async function POST(request: Request) {
@@ -28,9 +31,15 @@ export async function POST(request: Request) {
       );
     }
 
+    // Convertir año (ej. "2005") a formato Date YYYY-MM-DD esperado por Strapi
+    const anioLimpio = String(anioNacimiento).trim();
+    const fechaNacimientoISO = /^\d{4}$/.test(anioLimpio)
+      ? `${anioLimpio}-01-01`
+      : anioLimpio;
+
     const payload: Record<string, unknown> = {
       nombreJugador: String(nombreJugador).trim(),
-      anioNacimiento: Number(anioNacimiento),
+      fechaNacimiento: fechaNacimientoISO,
       nombreApoderado: nombreApoderado ? String(nombreApoderado).trim() : '',
       telefono: String(telefono).trim(),
       correo: String(correo).trim(),
@@ -39,10 +48,10 @@ export async function POST(request: Request) {
     };
 
     if (sede && !String(sede).startsWith('fallback-')) {
-      payload.sede = sede;
+      payload.sedeInteres = sede;
     }
     if (programa && !String(programa).startsWith('fallback-')) {
-      payload.programa = programa;
+      payload.programaInteres = programa;
     }
 
     const strapiRes = await fetch(`${STRAPI_URL}/api/inscripcions`, {
@@ -55,9 +64,13 @@ export async function POST(request: Request) {
 
     if (!strapiRes.ok) {
       const errorData = await strapiRes.json().catch(() => null);
-      console.error('Error Strapi al crear inscripción:', errorData);
+      console.error('Error Strapi al crear inscripción:', JSON.stringify(errorData));
       return NextResponse.json(
-        { error: 'No se pudo registrar la solicitud en este momento. Intenta nuevamente.' },
+        {
+          error:
+            errorData?.error?.message ||
+            'No se pudo registrar la solicitud en este momento. Intenta nuevamente.',
+        },
         { status: 502 }
       );
     }
@@ -74,7 +87,7 @@ export async function POST(request: Request) {
             <h2>Nueva solicitud desde escuelasudechilezonasur.cl</h2>
             <ul>
               <li><strong>Nombre del jugador(a):</strong> ${String(nombreJugador).trim()}</li>
-              <li><strong>Año de nacimiento:</strong> ${anioNacimiento}</li>
+              <li><strong>Año de nacimiento:</strong> ${anioLimpio}</li>
               <li><strong>Nombre del apoderado(a):</strong> ${nombreApoderado || 'No aplica / Adulto'}</li>
               <li><strong>Teléfono de contacto:</strong> ${String(telefono).trim()}</li>
               <li><strong>Correo electrónico:</strong> ${String(correo).trim()}</li>
