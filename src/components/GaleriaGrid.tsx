@@ -155,7 +155,7 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
               <option value="todas">Todas las sedes</option>
               {sedesDisponibles.map((sede) => (
                 <option key={sede} value={sede}>
-                  Sede {sede}
+                  {sede}
                 </option>
               ))}
             </select>
