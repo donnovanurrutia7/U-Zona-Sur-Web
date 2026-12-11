@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
+import { Resend } from 'resend';
 
 const STRAPI_URL = process.env.STRAPI_URL || 'http://localhost:1337';
+const DESTINO_CORREO = 'cric33.beeger@gmail.com';
 
 export async function POST(request: Request) {
   try {
@@ -14,6 +16,8 @@ export async function POST(request: Request) {
       correo,
       sede,
       programa,
+      sedeNombre,
+      programaNombre,
       aceptaPrivacidad,
     } = body;
 
@@ -34,7 +38,6 @@ export async function POST(request: Request) {
       estado: 'Nuevo',
     };
 
-    // Solo enviamos relación si corresponde a un registro real de Strapi (no fallback)
     if (sede && !String(sede).startsWith('fallback-')) {
       payload.sede = sede;
     }
@@ -57,6 +60,30 @@ export async function POST(request: Request) {
         { error: 'No se pudo registrar la solicitud en este momento. Intenta nuevamente.' },
         { status: 502 }
       );
+    }
+
+    if (process.env.RESEND_API_KEY) {
+      const resend = new Resend(process.env.RESEND_API_KEY);
+      await resend.emails
+        .send({
+          from: 'Escuelas U. de Chile Zona Sur <inscripciones@escuelasudechilezonasur.cl>',
+          to: [DESTINO_CORREO],
+          replyTo: String(correo).trim(),
+          subject: `Nueva solicitud de inscripción: ${String(nombreJugador).trim()}`,
+          html: `
+            <h2>Nueva solicitud desde escuelasudechilezonasur.cl</h2>
+            <ul>
+              <li><strong>Nombre del jugador(a):</strong> ${String(nombreJugador).trim()}</li>
+              <li><strong>Año de nacimiento:</strong> ${anioNacimiento}</li>
+              <li><strong>Nombre del apoderado(a):</strong> ${nombreApoderado || 'No aplica / Adulto'}</li>
+              <li><strong>Teléfono de contacto:</strong> ${String(telefono).trim()}</li>
+              <li><strong>Correo electrónico:</strong> ${String(correo).trim()}</li>
+              <li><strong>Sede de interés:</strong> ${sedeNombre || sede || 'No especificada'}</li>
+              <li><strong>Programa de interés:</strong> ${programaNombre || programa || 'No especificado'}</li>
+            </ul>
+          `,
+        })
+        .catch((err) => console.error('Error enviando correo con Resend:', err));
     }
 
     return NextResponse.json({ ok: true }, { status: 201 });

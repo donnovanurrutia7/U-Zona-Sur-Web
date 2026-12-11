@@ -36,7 +36,7 @@ export default function Sponsors({ auspiciadores = [] }: SponsorsProps) {
             item.logo,
             DEFAULT_SPONSORS[idx]?.fallbackLogo || '/assets/sponsor-atrain.png'
           ),
-          urlWeb: item.urlWeb?.trim() || DEFAULT_SPONSORS[idx]?.urlWeb || '',
+          urlWeb: item.url?.trim() || DEFAULT_SPONSORS[idx]?.urlWeb || '',
         }))
       : DEFAULT_SPONSORS.map((s) => ({
           id: s.id,

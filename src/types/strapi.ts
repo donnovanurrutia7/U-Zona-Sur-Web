@@ -162,6 +162,6 @@ export interface Auspiciador {
   documentId?: string;
   nombre: string;
   logo?: any;
-  urlWeb?: string;
+  url?: string;
   orden?: number;
 }
