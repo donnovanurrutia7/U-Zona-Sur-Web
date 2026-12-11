@@ -71,7 +71,7 @@ export default function Navbar({ config }: NavbarProps) {
 
         <Link
           href="/#inscripcion"
-          className="hidden min-[651px]:inline-flex items-center justify-center gap-[10px] rounded-[7px] px-[21px] py-[15px] font-extrabold text-[13px] bg-red text-white hover:bg-red-hover hover:-translate-y-[2px] transition-all duration-200"
+          className="hidden min-[651px]:inline-flex items-center justify-center gap-[10px] rounded-[7px] px-[21px] py-[15px] font-extrabold text-[13px] bg-red text-white hover:bg-red-hover hover:-translate-y-[2px] transition-all duration-200 whitespace-nowrap shrink-0"
         >
           AGENDA TU CLASE
         </Link>
