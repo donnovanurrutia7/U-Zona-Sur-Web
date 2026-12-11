@@ -1,10 +1,8 @@
-'use client';
-
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { fetchStrapi } from '@/lib/strapi-server';
 import { getStrapiMediaUrl } from '@/lib/strapi';
-import { Noticia } from '@/types/strapi';
+import { GlobalConfig, Noticia } from '@/types/strapi';
 import { DEFAULT_GLOBAL_CONFIG, DEFAULT_NOTICIAS } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -58,14 +56,12 @@ function RenderContenido({ contenido, resumen }: { contenido: unknown; resumen?:
             );
           }
           if (block.type === 'image' && block.image?.url) {
-            const src = block.image.url.startsWith('http')
-              ? block.image.url
-              : `${process.env.NEXT_PUBLIC_STRAPI_URL || ''}${block.image.url}`;
-            return (
+            const src = getStrapiMediaUrl(block.image, '');
+            return src ? (
               <div key={i} className="my-[24px] rounded-[10px] overflow-hidden">
                 <img src={src} alt={block.image.alternativeText || ''} className="w-full h-auto block" />
               </div>
-            );
+            ) : null;
           }
           return null;
         })}
@@ -78,39 +74,31 @@ function RenderContenido({ contenido, resumen }: { contenido: unknown; resumen?:
   ) : null;
 }
 
-function NoticiaDetalleContenido() {
-  const searchParams = useSearchParams();
-  const slug = searchParams.get('slug');
+async function NoticiaDetalleContenido({
+  searchParams,
+}: {
+  searchParams: Promise<{ slug?: string }>;
+}) {
+  const { slug } = await searchParams;
 
-  const [noticias, setNoticias] = useState<Noticia[]>(DEFAULT_NOTICIAS);
-  const [cargando, setCargando] = useState(true);
+  const [globalConfig, noticias] = await Promise.all([
+    fetchStrapi<GlobalConfig>('/global-config?populate=*', DEFAULT_GLOBAL_CONFIG),
+    fetchStrapi<Noticia[]>(
+      '/noticias?populate=*&sort[0]=fechaPublicacion:desc&sort[1]=createdAt:desc&pagination[pageSize]=100',
+      []
+    ),
+  ]);
 
-  useEffect(() => {
-    const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
-    if (!strapiUrl) {
-      setCargando(false);
-      return;
-    }
+  const listaNoticias = noticias.length > 0 ? noticias : DEFAULT_NOTICIAS;
 
-    fetch(`${strapiUrl}/api/noticias?populate=*&sort[0]=fechaPublicacion:desc&sort[1]=createdAt:desc&pagination[pageSize]=100`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (json?.data && Array.isArray(json.data) && json.data.length > 0) {
-          setNoticias(json.data);
-        }
-      })
-      .catch(() => {})
-      .finally(() => setCargando(false));
-  }, []);
-
-  const noticia = noticias.find(
+  const noticia = listaNoticias.find(
     (n) =>
       n.slug === slug ||
       n.documentId === slug ||
       String(n.id) === slug
   );
 
-  const relacionadas = noticias
+  const relacionadas = listaNoticias
     .filter((n) => (n.documentId || n.id) !== (noticia?.documentId || noticia?.id))
     .slice(0, 3);
 
@@ -120,13 +108,9 @@ function NoticiaDetalleContenido() {
 
   return (
     <>
-      <Navbar config={DEFAULT_GLOBAL_CONFIG} />
+      <Navbar config={globalConfig} />
       <main className="bg-white min-h-[70vh]">
-        {cargando ? (
-          <div className="w-[min(860px,calc(100%-44px))] mx-auto py-[80px] text-navy font-bold">
-            Cargando noticia...
-          </div>
-        ) : !noticia ? (
+        {!noticia ? (
           <div className="w-[min(860px,calc(100%-44px))] mx-auto py-[80px]">
             <h1 className="font-display text-[42px] uppercase text-navy mb-[16px]">
               NOTICIA NO ENCONTRADA
@@ -244,15 +228,19 @@ function NoticiaDetalleContenido() {
           </section>
         )}
       </main>
-      <Footer config={DEFAULT_GLOBAL_CONFIG} />
+      <Footer config={globalConfig} />
     </>
   );
 }
 
-export default function NoticiaDetallePage() {
+export default function NoticiaDetallePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ slug?: string }>;
+}) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-white" />}>
-      <NoticiaDetalleContenido />
+      <NoticiaDetalleContenido searchParams={searchParams} />
     </Suspense>
   );
 }
