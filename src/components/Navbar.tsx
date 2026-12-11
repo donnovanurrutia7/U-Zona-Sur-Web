@@ -11,7 +11,7 @@ interface NavbarProps {
 
 const LINKS = [
   { href: '/#nosotros', label: 'NOSOTROS' },
-  { href: '/#noticias', label: 'NOTICIAS' },
+  { href: '/noticias', label: 'NOTICIAS' },
   { href: '/#programas', label: 'PROGRAMAS' },
   { href: '/#proyeccion', label: 'PROYECCIÓN' },
   { href: '/#sedes', label: 'SEDES' },
@@ -19,7 +19,7 @@ const LINKS = [
   { href: '/cadetes', label: 'CADETES U' },
   { href: '/experiencias', label: 'EXPERIENCIAS' },
   { href: '/galeria', label: 'GALERÍA' },
-  { href: '/noticias', label: 'NOTICIAS' },
+
 ];
 
 export default function Navbar({ config }: NavbarProps) {

@@ -8,6 +8,7 @@ import {
   Programa,
   Sede,
   Noticia,
+  Auspiciador,
 } from '@/types/strapi';
 import {
   DEFAULT_GLOBAL_CONFIG,
@@ -18,6 +19,7 @@ import {
   DEFAULT_PROGRAMAS,
   DEFAULT_SEDES,
   DEFAULT_NOTICIAS,
+  DEFAULT_AUSPICIADORES,
 } from '@/lib/defaults';
 
 import Navbar from '@/components/Navbar';
@@ -43,6 +45,7 @@ export default async function HomePage() {
     programas,
     proyeccionData,
     sedes,
+    auspiciadores,
   ] = await Promise.all([
     fetchStrapi<GlobalConfig>('/global-config?populate=*', DEFAULT_GLOBAL_CONFIG),
     fetchStrapi<HeroSection>('/hero-section?populate=*', DEFAULT_HERO),
@@ -52,18 +55,20 @@ export default async function HomePage() {
     fetchStrapi<Programa[]>('/programas?populate=*&sort=orden:asc', []),
     fetchStrapi<ProyeccionSection>('/proyeccion-section?populate=*', DEFAULT_PROYECCION),
     fetchStrapi<Sede[]>('/sedes?populate=*&sort=orden:asc', []),
+    fetchStrapi<Auspiciador[]>('/auspiciadors?populate=*&sort=orden:asc', []),
   ]);
 
   const listaNoticias = noticias.length > 0 ? noticias : DEFAULT_NOTICIAS;
   const listaProgramas = programas.length > 0 ? programas : DEFAULT_PROGRAMAS;
   const listaSedes = sedes.length > 0 ? sedes : DEFAULT_SEDES;
+  const listaAuspiciadores = auspiciadores.length > 0 ? auspiciadores : DEFAULT_AUSPICIADORES;
 
   return (
     <>
       <Navbar config={globalConfig} />
       <main>
         <Hero data={heroData} />
-        <Sponsors />
+        <Sponsors auspiciadores={listaAuspiciadores} />
         <PromoStrip data={promoData} />
         <Nosotros data={nosotrosData} />
         <Noticias noticias={listaNoticias} />

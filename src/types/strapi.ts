@@ -156,3 +156,12 @@ export interface GaleriaItem {
   videoUrl?: string;
   fecha?: string;
 }
+
+export interface Auspiciador {
+  id: number;
+  documentId?: string;
+  nombre: string;
+  logo?: any;
+  urlWeb?: string;
+  orden?: number;
+}

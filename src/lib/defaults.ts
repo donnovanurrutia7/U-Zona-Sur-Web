@@ -11,6 +11,7 @@ import {
   JugadorCadete,
   ExperienciaInternacional,
   GaleriaItem,
+  Auspiciador,
 } from '@/types/strapi';
 
 export const DEFAULT_GLOBAL_CONFIG: GlobalConfig = {
@@ -67,6 +68,8 @@ export const DEFAULT_PROGRAMAS: Programa[] = [
     titulo: 'SUS PRIMEROS PASOS,\nSU PRIMERA PASIÓN.',
     descripcion: 'Aprender jugando: coordinación, habilidades básicas y confianza con el balón.',
     subtituloCorto: 'Para quienes comienzan',
+    slug: 'iniciacion',
+    destacado: false,
   },
   {
     id: 2,
@@ -76,6 +79,8 @@ export const DEFAULT_PROGRAMAS: Programa[] = [
     titulo: 'MÁS TÉCNICA.\nMÁS CONFIANZA.',
     descripcion: 'Desarrolla el control, el pase y la toma de decisiones con un trabajo progresivo.',
     subtituloCorto: 'Para seguir creciendo',
+    slug: 'tecnificacion',
+    destacado: true,
   },
   {
     id: 3,
@@ -85,6 +90,8 @@ export const DEFAULT_PROGRAMAS: Programa[] = [
     titulo: 'LLEVA TU JUEGO\nAL SIGUIENTE NIVEL.',
     descripcion: 'Centro de Formación y Perfeccionamiento: trabajo avanzado y desarrollo deportivo.',
     subtituloCorto: 'Formación avanzada',
+    slug: 'cfyp',
+    destacado: true,
   },
   {
     id: 4,
@@ -94,6 +101,8 @@ export const DEFAULT_PROGRAMAS: Programa[] = [
     titulo: 'UN ENTRENAMIENTO\nA TU MEDIDA.',
     descripcion: 'Sesiones enfocadas en tus objetivos y necesidades individuales.',
     subtituloCorto: 'Atención individual',
+    slug: 'entrenamiento-personalizado',
+    destacado: false,
   },
   {
     id: 5,
@@ -103,6 +112,8 @@ export const DEFAULT_PROGRAMAS: Programa[] = [
     titulo: 'LA PASIÓN\nNO TIENE EDAD.',
     descripcion: 'Un espacio para entrenar, mejorar tu juego y disfrutar en equipo.',
     subtituloCorto: 'Programa para adultos',
+    slug: 'futbol-adultos',
+    destacado: true,
   },
 ];
 
@@ -334,5 +345,26 @@ export const DEFAULT_GALERIA: GaleriaItem[] = [
     titulo: 'Ceremonia de Premiación Familia Azul',
     categoria: 'premiaciones',
     fecha: '2026-12-05',
+  },
+];
+
+export const DEFAULT_AUSPICIADORES: Auspiciador[] = [
+  {
+    id: 1,
+    nombre: 'TRAIN',
+    urlWeb: 'https://www.instagram.com/trainchile/',
+    orden: 1,
+  },
+  {
+    id: 2,
+    nombre: 'CERDEP',
+    urlWeb: 'https://www.cerdep.cl',
+    orden: 2,
+  },
+  {
+    id: 3,
+    nombre: 'EXPERIENCE TERRASSA',
+    urlWeb: 'https://www.experienceterrassa.com',
+    orden: 3,
   },
 ];
