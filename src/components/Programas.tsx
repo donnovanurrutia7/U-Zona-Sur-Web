@@ -57,7 +57,7 @@ export default function Programas({ programas }: ProgramasProps) {
                   <img
                     src={imgUrl}
                     alt={prog.titulo}
-                    className="w-full h-full object-contain block"
+                    className="w-full h-full object-cover object-top block"
                   />
                 </div>
                 <div className="p-[25px]">
