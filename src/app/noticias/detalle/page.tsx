@@ -1,47 +1,104 @@
-'use client';
-
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { fetchStrapi } from '@/lib/strapi-server';
 import { getStrapiMediaUrl } from '@/lib/strapi';
-import { Noticia } from '@/types/strapi';
+import { GlobalConfig, Noticia } from '@/types/strapi';
 import { DEFAULT_GLOBAL_CONFIG, DEFAULT_NOTICIAS } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
-function NoticiaDetalleContenido() {
-  const searchParams = useSearchParams();
-  const slug = searchParams.get('slug');
+function RenderContenido({ contenido, resumen }: { contenido: unknown; resumen?: string }) {
+  if (typeof contenido === 'string') {
+    const parrafos = contenido.split(/\n+/).filter((p) => p.trim().length > 0);
+    return (
+      <div className="space-y-[18px] text-[#4a5568] text-[16px] leading-[1.85]">
+        {parrafos.map((parrafo, i) => (
+          <p key={i} className="m-0">{parrafo}</p>
+        ))}
+      </div>
+    );
+  }
 
-  const [noticias, setNoticias] = useState<Noticia[]>(DEFAULT_NOTICIAS);
-  const [cargando, setCargando] = useState(true);
+  if (Array.isArray(contenido)) {
+    return (
+      <div className="space-y-[18px] text-[#4a5568] text-[16px] leading-[1.85]">
+        {contenido.map((block: any, i: number) => {
+          if (block.type === 'paragraph') {
+            const texto = block.children?.map((c: any) => c.text).join('') || '';
+            if (!texto.trim()) return null;
+            return (
+              <p key={i} className="m-0">
+                {block.children?.map((child: any, j: number) => {
+                  let el: React.ReactNode = child.text;
+                  if (child.bold) el = <strong key={j} className="text-navy font-bold">{el}</strong>;
+                  if (child.italic) el = <em key={j}>{el}</em>;
+                  return <span key={j}>{el}</span>;
+                })}
+              </p>
+            );
+          }
+          if (block.type === 'heading') {
+            const texto = block.children?.map((c: any) => c.text).join('') || '';
+            return (
+              <h2 key={i} className="font-display text-[28px] uppercase text-navy mt-[28px] mb-[8px]">
+                {texto}
+              </h2>
+            );
+          }
+          if (block.type === 'list') {
+            const Tag = block.format === 'ordered' ? 'ol' : 'ul';
+            return (
+              <Tag key={i} className="pl-[22px] space-y-[8px] list-disc">
+                {block.children?.map((item: any, k: number) => (
+                  <li key={k}>{item.children?.map((c: any) => c.text).join('')}</li>
+                ))}
+              </Tag>
+            );
+          }
+          if (block.type === 'image' && block.image?.url) {
+            const src = getStrapiMediaUrl(block.image, '');
+            return src ? (
+              <div key={i} className="my-[24px] rounded-[10px] overflow-hidden">
+                <img src={src} alt={block.image.alternativeText || ''} className="w-full h-auto block" />
+              </div>
+            ) : null;
+          }
+          return null;
+        })}
+      </div>
+    );
+  }
 
-  useEffect(() => {
-    const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
-    if (!strapiUrl) {
-      setCargando(false);
-      return;
-    }
+  return resumen ? (
+    <p className="text-[#4a5568] text-[16px] leading-[1.85] m-0">{resumen}</p>
+  ) : null;
+}
 
-    fetch(`${strapiUrl}/api/noticias?populate=*&sort=fechaPublicacion:desc`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (json?.data && Array.isArray(json.data) && json.data.length > 0) {
-          setNoticias(json.data);
-        }
-      })
-      .catch(() => {})
-      .finally(() => setCargando(false));
-  }, []);
+async function NoticiaDetalleContenido({
+  searchParams,
+}: {
+  searchParams: Promise<{ slug?: string }>;
+}) {
+  const { slug } = await searchParams;
 
-  const noticia = noticias.find(
+  const [globalConfig, noticias] = await Promise.all([
+    fetchStrapi<GlobalConfig>('/global-config?populate=*', DEFAULT_GLOBAL_CONFIG),
+    fetchStrapi<Noticia[]>(
+      '/noticias?populate=*&sort[0]=fechaPublicacion:desc&sort[1]=createdAt:desc&pagination[pageSize]=100',
+      []
+    ),
+  ]);
+
+  const listaNoticias = noticias.length > 0 ? noticias : DEFAULT_NOTICIAS;
+
+  const noticia = listaNoticias.find(
     (n) =>
       n.slug === slug ||
       n.documentId === slug ||
       String(n.id) === slug
   );
 
-  const relacionadas = noticias
+  const relacionadas = listaNoticias
     .filter((n) => (n.documentId || n.id) !== (noticia?.documentId || noticia?.id))
     .slice(0, 3);
 
@@ -49,18 +106,11 @@ function NoticiaDetalleContenido() {
     ? getStrapiMediaUrl(noticia.imagen, '/assets/image_02a5ee.jpg')
     : '/assets/image_02a5ee.jpg';
 
-  const cuerpoTexto = noticia?.contenido || noticia?.resumen || '';
-  const parrafos = cuerpoTexto.split(/\n+/).filter((p) => p.trim().length > 0);
-
   return (
     <>
-      <Navbar config={DEFAULT_GLOBAL_CONFIG} />
+      <Navbar config={globalConfig} />
       <main className="bg-white min-h-[70vh]">
-        {cargando ? (
-          <div className="w-[min(860px,calc(100%-44px))] mx-auto py-[80px] text-navy font-bold">
-            Cargando noticia...
-          </div>
-        ) : !noticia ? (
+        {!noticia ? (
           <div className="w-[min(860px,calc(100%-44px))] mx-auto py-[80px]">
             <h1 className="font-display text-[42px] uppercase text-navy mb-[16px]">
               NOTICIA NO ENCONTRADA
@@ -107,23 +157,17 @@ function NoticiaDetalleContenido() {
                 <img
                   src={imgUrl}
                   alt={noticia.titulo}
-                  className="w-full max-h-[480px] object-cover block"
+                  className="w-full max-h-[540px] object-cover object-top block"
                 />
               </div>
 
-              {noticia.resumen && noticia.contenido && (
+              {noticia.resumen && (
                 <p className="text-navy font-bold text-[18px] leading-[1.7] border-l-4 border-red pl-[18px] mb-[28px]">
                   {noticia.resumen}
                 </p>
               )}
 
-              <div className="space-y-[18px] text-[#4a5568] text-[16px] leading-[1.85]">
-                {parrafos.map((parrafo, i) => (
-                  <p key={i} className="m-0">
-                    {parrafo}
-                  </p>
-                ))}
-              </div>
+              <RenderContenido contenido={noticia.contenido} resumen={noticia.resumen} />
 
               <div className="mt-[48px] bg-navy text-white rounded-[12px] p-[28px] min-[651px]:p-[36px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-[20px]">
                 <div>
@@ -164,7 +208,7 @@ function NoticiaDetalleContenido() {
                       <img
                         src={relImg}
                         alt={rel.titulo}
-                        className="w-full h-[190px] object-cover block"
+                        className="w-full h-[190px] object-cover object-top block"
                       />
                       <div className="p-[20px]">
                         {rel.categoria && (
@@ -184,15 +228,19 @@ function NoticiaDetalleContenido() {
           </section>
         )}
       </main>
-      <Footer config={DEFAULT_GLOBAL_CONFIG} />
+      <Footer config={globalConfig} />
     </>
   );
 }
 
-export default function NoticiaDetallePage() {
+export default function NoticiaDetallePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ slug?: string }>;
+}) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-white" />}>
-      <NoticiaDetalleContenido />
+      <NoticiaDetalleContenido searchParams={searchParams} />
     </Suspense>
   );
 }
