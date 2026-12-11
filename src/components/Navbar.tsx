@@ -16,7 +16,7 @@ const LINKS = [
   { href: '/#proyeccion', label: 'PROYECCIÓN' },
   { href: '/#sedes', label: 'SEDES' },
   { href: '/cuerpo-tecnico', label: 'CUERPO TÉCNICO' },
-  { href: '/cadetes', label: 'CADETES U' },
+  { href: '/cadetes', label: 'CADETES' },
   { href: '/experiencias', label: 'EXPERIENCIAS' },
   { href: '/galeria', label: 'GALERÍA' },
 
