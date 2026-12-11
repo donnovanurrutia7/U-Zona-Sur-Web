@@ -49,11 +49,14 @@ export default function Noticias({ noticias }: NoticiasProps) {
                 key={noticia.documentId || noticia.id}
                 className="group bg-white rounded-[10px] overflow-hidden flex flex-col shadow-[0_4px_20px_#061f620a] hover:-translate-y-[3px] transition-all duration-200"
               >
-                <Link href={href} className="block overflow-hidden bg-navy">
+                <Link
+                  href={href}
+                  className="w-full aspect-[4/3] overflow-hidden bg-navy flex items-center justify-center"
+                >
                   <img
                     src={imgUrl}
                     alt={noticia.titulo}
-                    className="w-full h-full object-cover object-center block group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-contain block group-hover:scale-105 transition-transform duration-300"
                   />
                 </Link>
 
