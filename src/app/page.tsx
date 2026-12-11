@@ -9,6 +9,7 @@ import {
   Sede,
   Noticia,
   Auspiciador,
+  GaleriaItem,
 } from '@/types/strapi';
 import {
   DEFAULT_GLOBAL_CONFIG,
@@ -44,8 +45,10 @@ export default async function HomePage() {
     noticias,
     programas,
     proyeccionData,
+    galeriaItems,
     sedes,
     auspiciadores,
+    
   ] = await Promise.all([
     fetchStrapi<GlobalConfig>('/global-config?populate=*', DEFAULT_GLOBAL_CONFIG),
     fetchStrapi<HeroSection>('/hero-section?populate=*', DEFAULT_HERO),
@@ -54,6 +57,7 @@ export default async function HomePage() {
     fetchStrapi<Noticia[]>('/noticias?populate=*&sort=fechaPublicacion:desc', []),
     fetchStrapi<Programa[]>('/programas?populate=*&sort=orden:asc', []),
     fetchStrapi<ProyeccionSection>('/proyeccion-section?populate=*', DEFAULT_PROYECCION),
+    fetchStrapi<GaleriaItem[]>('/galeria-items?populate=*&sort=fecha:desc', []),
     fetchStrapi<Sede[]>('/sedes?populate=*&sort=orden:asc', []),
     fetchStrapi<Auspiciador[]>('/auspiciadors?populate=*&sort=orden:asc', []),
   ]);
@@ -74,7 +78,7 @@ export default async function HomePage() {
         <Noticias noticias={listaNoticias} />
         <Programas programas={listaProgramas} />
         <Proyeccion data={proyeccionData} />
-        <Galeria />
+        <Galeria items={galeriaItems} />
         <Sedes sedes={listaSedes} />
         <InscripcionForm sedes={listaSedes} programas={listaProgramas} />
       </main>

@@ -1,6 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import { GaleriaItem } from '@/types/strapi';
+import { getStrapiMediaUrl } from '@/lib/strapi';
+
+interface GaleriaProps {
+  items?: GaleriaItem[];
+}
 
 const FOTOS_GALERIA = [
   {
@@ -35,8 +41,23 @@ const FOTOS_GALERIA = [
   },
 ];
 
-export default function Galeria() {
-  const [fotoActiva, setFotoActiva] = useState<(typeof FOTOS_GALERIA)[0] | null>(null);
+export default function Galeria({ items }: GaleriaProps) {
+  const fotosAMostrar =
+    items && items.length > 0
+      ? items.slice(0, 6).map((item, idx) => {
+          const media = Array.isArray(item.archivo) ? item.archivo[0] : item.archivo;
+          return {
+            src: getStrapiMediaUrl(
+              media,
+              FOTOS_GALERIA[idx % FOTOS_GALERIA.length].src
+            ),
+            titulo: item.titulo,
+            categoria: (item.categoria || 'GALERÍA').toUpperCase(),
+          };
+        })
+      : FOTOS_GALERIA;
+
+  const [fotoActiva, setFotoActiva] = useState<(typeof fotosAMostrar)[0] | null>(null);
 
   return (
     <section id="galeria" className="py-[75px] min-[651px]:py-[105px] bg-white">
@@ -55,9 +76,9 @@ export default function Galeria() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 min-[901px]:grid-cols-3 gap-[18px]">
-          {FOTOS_GALERIA.map((foto) => (
+          {fotosAMostrar.map((foto, idx) => (
             <button
-              key={foto.titulo}
+              key={`${foto.titulo}-${idx}`}
               type="button"
               onClick={() => setFotoActiva(foto)}
               className="group relative h-[260px] rounded-[12px] overflow-hidden bg-navy text-left border-0 p-0 cursor-pointer"
@@ -65,7 +86,7 @@ export default function Galeria() {
               <img
                 src={foto.src}
                 alt={foto.titulo}
-                className="w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300"
+                className="w-full h-full object-cover object-top block group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-90" />
               <div className="absolute bottom-[18px] left-[18px] right-[18px]">
@@ -79,7 +100,6 @@ export default function Galeria() {
         </div>
       </div>
 
-      {/* Visor ampliado al hacer clic en una foto */}
       {fotoActiva && (
         <div
           onClick={() => setFotoActiva(null)}
