@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ProyeccionSection } from '@/types/strapi';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 
@@ -57,12 +58,12 @@ export default function Proyeccion({ data }: ProyeccionProps) {
               ))}
             </div>
 
-            <a
-              href="#noticias"
-              className="inline-block mt-[19px] text-white text-[12px] font-black border-b border-red pb-[5px]"
+            <Link
+              href="/proyecto"
+              className="inline-block mt-[19px] text-white text-[12px] font-black border-b border-red pb-[5px] hover:text-[#ff6267] transition-colors no-underline"
             >
-              CONOCE NUESTRAS HISTORIAS ↗
-            </a>
+              CONOCE NUESTRO PROYECTO ↗
+            </Link>
           </div>
 
           <div className="h-[300px] min-[651px]:h-[350px] min-[901px]:h-[480px] rounded-[10px] overflow-hidden relative">

@@ -41,10 +41,10 @@ export default function Nosotros({ data }: NosotrosProps) {
             )}
 
             <Link
-              href="/proyecto"
-              className="inline-block mt-[19px] text-navy text-[12px] font-black border-b border-red pb-[5px] hover:text-red transition-colors"
+              href="/historia"
+              className="inline-block mt-[19px] text-navy text-[12px] font-black border-b border-red pb-[5px] hover:text-red transition-colors no-underline"
             >
-              CONOCE NUESTRO PROYECTO ↗
+              CONOCE NUESTRA HISTORIA ↗
             </Link>
           </div>
 
