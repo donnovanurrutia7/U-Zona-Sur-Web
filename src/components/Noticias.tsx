@@ -53,7 +53,7 @@ export default function Noticias({ noticias }: NoticiasProps) {
                   <img
                     src={imgUrl}
                     alt={noticia.titulo}
-                    className="w-full h-[240px] object-cover block group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover object-center block group-hover:scale-105 transition-transform duration-300"
                   />
                 </Link>
 

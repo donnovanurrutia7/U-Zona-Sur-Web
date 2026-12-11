@@ -157,7 +157,7 @@ async function NoticiaDetalleContenido({
                 <img
                   src={imgUrl}
                   alt={noticia.titulo}
-                  className="w-full max-h-[540px] object-cover object-top block"
+                  className="w-full h-auto block"
                 />
               </div>
 
@@ -208,7 +208,7 @@ async function NoticiaDetalleContenido({
                       <img
                         src={relImg}
                         alt={rel.titulo}
-                        className="w-full h-[190px] object-cover object-top block"
+                        className="w-full h-[190px] object-cover object-center block"
                       />
                       <div className="p-[20px]">
                         {rel.categoria && (

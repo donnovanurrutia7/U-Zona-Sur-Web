@@ -52,10 +52,10 @@ export default async function NoticiasPage() {
                 >
                   <div className="relative h-[220px] bg-navy overflow-hidden">
                     <img
-                      src={imgUrl}
-                      alt={noticia.titulo}
-                      className="w-full h-full object-cover object-top block group-hover:scale-105 transition-transform duration-300"
-                    />
+                    src={imgUrl}
+                    alt={noticia.titulo}
+                    className="w-full h-full object-cover object-center block group-hover:scale-105 transition-transform duration-300"
+                  />
                   </div>
 
                   <div className="p-[22px] flex flex-col flex-1">
