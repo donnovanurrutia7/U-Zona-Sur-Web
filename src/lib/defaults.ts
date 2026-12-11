@@ -352,19 +352,19 @@ export const DEFAULT_AUSPICIADORES: Auspiciador[] = [
   {
     id: 1,
     nombre: 'TRAIN',
-    urlWeb: 'https://www.instagram.com/trainchile/',
+    url: 'https://www.instagram.com/trainchile/',
     orden: 1,
   },
   {
     id: 2,
     nombre: 'CERDEP',
-    urlWeb: 'https://www.cerdep.cl',
+    url: 'https://www.cerdep.cl',
     orden: 2,
   },
   {
     id: 3,
     nombre: 'EXPERIENCE TERRASSA',
-    urlWeb: 'https://www.experienceterrassa.com',
+    url: 'https://www.experienceterrassa.com',
     orden: 3,
   },
 ];

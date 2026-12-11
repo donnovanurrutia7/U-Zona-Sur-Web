@@ -7,11 +7,6 @@ interface FooterProps {
 
 export default function Footer({ config }: FooterProps) {
   const logoSrc = getStrapiMediaUrl(config.logoHeader, '/assets/logo-header.webp');
-  const waNumber = (config.telefonoWhatsApp || '56994320808').replace(/\D/g, '');
-  const waText = encodeURIComponent(
-    config.mensajeWhatsApp ||
-      'Hola, quiero información sobre las Escuelas Oficiales Universidad de Chile Zona Sur'
-  );
 
   return (
     <>
@@ -99,15 +94,6 @@ export default function Footer({ config }: FooterProps) {
           </div>
         </div>
       </footer>
-
-      <a
-        href={`https://wa.me/${waNumber}?text=${waText}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed right-[12px] bottom-[12px] min-[651px]:right-[22px] min-[651px]:bottom-[22px] bg-whatsapp text-white py-[15px] px-[19px] rounded-[40px] text-[12px] font-black shadow-[0_8px_25px_#0003] z-30 hover:brightness-95 transition"
-      >
-        WHATSAPP ↗
-      </a>
     </>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Barlow_Condensed, Manrope } from 'next/font/google';
+import WhatsAppFloat from '@/components/WhatsAppFloat';
 import './globals.css';
+
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
@@ -27,7 +29,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${barlowCondensed.variable} ${manrope.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        {children}
+        <WhatsAppFloat />
+      </body>
     </html>
   );
 }
