@@ -8,6 +8,8 @@ import { DEFAULT_GLOBAL_CONFIG, DEFAULT_NOTICIAS } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
+export const instant = false;
+
 interface NoticiaDetallePageProps {
   params: Promise<{ slug: string }>;
 }
