@@ -79,10 +79,12 @@ export default function Programas({ programas }: ProgramasProps) {
                     </>
                   )}
                   <a
-                    href="#inscripcion"
-                    className="inline-block mt-[19px] text-navy text-[12px] font-black border-b border-red pb-[5px]"
+                    href={`/programas/detalle?slug=${encodeURIComponent(
+                      prog.slug || prog.documentId || String(prog.id)
+                    )}`}
+                    className="inline-block mt-[19px] text-navy text-[12px] font-black border-b border-red pb-[5px] hover:text-red transition-colors"
                   >
-                    CONSULTAR PROGRAMA ↗
+                    {prog.destacado ? 'VER PROGRAMA DESTACADO ↗' : 'VER DETALLES DEL PROGRAMA ↗'}
                   </a>
                 </div>
               </article>

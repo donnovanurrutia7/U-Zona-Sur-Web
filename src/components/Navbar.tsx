@@ -15,6 +15,11 @@ const LINKS = [
   { href: '/#programas', label: 'PROGRAMAS' },
   { href: '/#proyeccion', label: 'PROYECCIÓN' },
   { href: '/#sedes', label: 'SEDES' },
+  { href: '/cuerpo-tecnico', label: 'CUERPO TÉCNICO' },
+  { href: '/cadetes', label: 'CADETES U' },
+  { href: '/experiencias', label: 'EXPERIENCIAS' },
+  { href: '/galeria', label: 'GALERÍA' },
+  { href: '/noticias', label: 'NOTICIAS' },
 ];
 
 export default function Navbar({ config }: NavbarProps) {

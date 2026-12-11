@@ -76,6 +76,10 @@ export interface Programa {
   horarios?: string;
   valorMensual?: string;
   imagen?: StrapiMedia | null;
+  slug?: string;
+  destacado?: boolean;
+  caracteristicas?: string;
+  galeria?: any[];
 }
 
 export interface Sede {
@@ -106,4 +110,49 @@ export interface Noticia {
   contenido?: string;
   imagen?: StrapiMedia | null;
   fechaPublicacion?: string;
+}
+
+export interface CuerpoTecnico {
+  id: number;
+  documentId?: string;
+  nombre: string;
+  cargo: string;
+  especialidad?: string;
+  foto?: any;
+  descripcion?: string;
+  orden?: number;
+}
+
+export interface JugadorCadete {
+  id: number;
+  documentId?: string;
+  nombre: string;
+  categoria?: string;
+  posicion?: string;
+  anioIngreso?: string;
+  foto?: any;
+  historia?: string;
+}
+
+export interface ExperienciaInternacional {
+  id: number;
+  documentId?: string;
+  titulo: string;
+  anio?: string;
+  destino?: string;
+  descripcion?: string;
+  portada?: any;
+  galeria?: any[];
+  videoUrl?: string;
+  destacada?: boolean;
+}
+
+export interface GaleriaItem {
+  id: number;
+  documentId?: string;
+  titulo: string;
+  categoria: 'entrenamientos' | 'competencias' | 'actividades' | 'premiaciones';
+  archivo?: any;
+  videoUrl?: string;
+  fecha?: string;
 }
