@@ -23,7 +23,7 @@ export default function Sedes({ sedes }: SedesProps) {
 
   const whatsappNumber = cleanPhone.startsWith('56') ? cleanPhone : `56${cleanPhone}`;
   const whatsappText = encodeURIComponent(
-    `¡Hola! Quisiera consultar horarios e inscripción para la Sede ${p.nombre}${
+    `¡Hola! Quisiera consultar horarios e inscripción para la ${p.nombre}${
       p.recinto ? ` (${p.recinto})` : ''
     }.`
   );

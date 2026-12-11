@@ -8,22 +8,22 @@ import Footer from '@/components/Footer';
 
 const HITOS_HISTORIA = [
   {
-    etapa: 'ORÍGENES • ZONA SUR',
-    titulo: 'El nacimiento de un sueño azul',
+    etapa: '2009 • ORÍGENES ZONA SUR',
+    titulo: 'Licencia oficial en la Zona Sur',
     descripcion:
-      'Las Escuelas Oficiales de Universidad de Chile Zona Sur nacen con el propósito de acercar la mística, identidad y metodología formativa del Club a las familias de San Bernardo, Paine, Buin y Pirque.',
+      'Fútbol Producciones Zona Sur SpA inicia en 2009 el proyecto oficial con licencia exclusiva de Azul Azul S.A., acercando la metodología de Universidad de Chile a San Bernardo, Buin, Paine y Pirque.',
   },
   {
-    etapa: 'CRECIMIENTO REGIONAL',
-    titulo: 'Consolidación de nuestras 4 sedes',
+    etapa: '2022 • EVOLUCIÓN METODOLÓGICA',
+    titulo: 'Enseñanza progresiva por niveles',
     descripcion:
-      'Lo que comenzó como un espacio de encuentro deportivo se transformó en una comunidad con sedes activas en cuatro comunas, reuniendo a cientos de niños, niñas y jóvenes bajo un mismo escudo.',
+      'Desde el año 2022 trabajamos por niveles de enseñanza, permitiendo que cada deportista avance progresivamente de acuerdo con sus capacidades, motivaciones y objetivos.',
   },
   {
     etapa: 'PROYECCIÓN Y EXPERIENCIAS',
-    titulo: 'Del barrio al CDA y torneos internacionales',
+    titulo: 'Del barrio al CDA y giras internacionales',
     descripcion:
-      'A lo largo de nuestra trayectoria hemos impulsado giras internacionales, participaciones en torneos nacionales, visitas al Centro Deportivo Azul y el paso de nuestros talentos al fútbol formativo de la U.',
+      'Promovemos una cultura deportiva inclusiva con torneos nacionales, visitas al Centro Deportivo Azul, giras internacionales y filtros de captación hacia el fútbol formativo de la U.',
   },
 ];
 
@@ -54,18 +54,19 @@ export default async function HistoriaPage() {
             </Link>
 
             <div className="text-[#ff6267] text-[11px] font-black tracking-[2px] uppercase mb-[14px]">
-              01 / NUESTRA HISTORIA • ZONA SUR
+              01 / QUIÉNES SOMOS • DESDE 2009
             </div>
 
             <h1 className="font-display uppercase leading-[0.96] tracking-[0.3px] text-[clamp(42px,6vw,70px)] m-0 mb-[20px]">
-              NUESTRA HISTORIA
+              FORMANDO FUTBOLISTAS
               <br />
-              <span className="text-[#ff6267]">EN LA ZONA SUR.</span>
+              <span className="text-[#ff6267]">Y MEJORES PERSONAS.</span>
             </h1>
 
-            <p className="text-white/80 text-[16px] leading-[1.8] max-w-[700px] m-0">
-              Conoce cómo nació y creció la familia azul en San Bernardo, Paine, Buin y Pirque,
-              formando generaciones de deportistas dentro y fuera de la cancha.
+            <p className="text-white/80 text-[16px] leading-[1.8] max-w-[720px] m-0">
+              Fútbol Producciones Zona Sur SpA es una empresa deportiva con licencia exclusiva de
+              Azul Azul S.A., concesionaria del Club Universidad de Chile, presente desde 2009 en
+              San Bernardo, Buin, Paine y Pirque.
             </p>
           </div>
         </section>
@@ -78,25 +79,25 @@ export default async function HistoriaPage() {
                 IDENTIDAD Y PERTENENCIA
               </span>
               <h2 className="font-display text-[36px] min-[651px]:text-[44px] uppercase leading-[1.02] text-navy m-0 mb-[20px]">
-                MÁS QUE UNA ESCUELA, UNA COMUNIDAD.
+                MÁS QUE UNA ESCUELA, LA FAMILIA AZUL.
               </h2>
 
-              {nosotrosData.parrafo1 && (
-                <p className="text-[#5e6a7e] text-[15.5px] leading-[1.85] mb-[16px]">
-                  {nosotrosData.parrafo1}
-                </p>
-              )}
+              <p className="text-[#5e6a7e] text-[15.5px] leading-[1.85] mb-[16px]">
+                Desde el año 2009 desarrollamos nuestro proyecto de formación futbolística en la
+                zona sur de la Región Metropolitana. Nuestra experiencia nos ha permitido crear una
+                metodología adaptada a las capacidades, necesidades y etapas de desarrollo deportivo
+                de cada jugador.
+              </p>
 
-              {nosotrosData.parrafo2 && (
-                <p className="text-[#5e6a7e] text-[15.5px] leading-[1.85] mb-[16px]">
-                  {nosotrosData.parrafo2}
-                </p>
-              )}
+              <p className="text-[#5e6a7e] text-[15.5px] leading-[1.85] mb-[16px]">
+                Desde el año 2022 trabajamos por niveles de enseñanza, permitiendo que nuestros
+                deportistas avancen progresivamente de acuerdo con sus capacidades, motivaciones y
+                objetivos.
+              </p>
 
-              <p className="text-[#5e6a7e] text-[15.5px] leading-[1.85] m-0">
-                Cada entrenamiento refleja el compromiso de un cuerpo técnico profesional y el
-                acompañamiento constante de las familias, construyendo una historia marcada por el
-                esfuerzo, la pasión por los colores y el desarrollo humano de cada alumno.
+              <p className="text-navy font-bold text-[15.5px] leading-[1.85] border-l-4 border-red pl-[16px] m-0">
+                Creemos firmemente en el fútbol como una potente herramienta educativa, promoviendo
+                una cultura deportiva inclusiva. Desde 2009 formando futbolistas y mejores personas.
               </p>
             </div>
 
@@ -104,7 +105,7 @@ export default async function HistoriaPage() {
               <img
                 src={photoUrl}
                 alt="Historia Escuelas Oficiales Universidad de Chile Zona Sur"
-                className="w-full h-full object-cover object-center block"
+                className="w-full h-full object-cover object-top block"
               />
               {nosotrosData.etiquetaFoto && (
                 <div className="absolute bottom-[20px] left-[20px] bg-red text-white px-[16px] py-[12px] text-[11px] font-black tracking-[1px]">
@@ -148,7 +149,7 @@ export default async function HistoriaPage() {
             {valores.length > 0 && (
               <div className="mt-[56px]">
                 <h3 className="text-navy font-black text-[20px] mb-[20px]">
-                  Los valores que nos definen desde el primer día
+                  Nuestros pilares institucionales
                 </h3>
                 <div className="grid grid-cols-2 min-[901px]:grid-cols-5 gap-[14px]">
                   {valores.map((v) => (
@@ -171,11 +172,14 @@ export default async function HistoriaPage() {
           <div className="w-[min(1180px,calc(100%-44px))] mx-auto">
             <div className="bg-navy text-white rounded-[14px] p-[32px] min-[651px]:p-[44px] flex flex-col min-[901px]:flex-row items-start min-[901px]:items-center justify-between gap-[24px]">
               <div>
+                <span className="text-[#ff6267] text-[11px] font-black tracking-[1.8px] uppercase block mb-[6px]">
+                  ¡ÚNETE A LA FAMILIA AZUL!
+                </span>
                 <h3 className="text-[24px] min-[651px]:text-[28px] font-black m-0 mb-[8px]">
                   Sé parte de nuestra historia en Zona Sur
                 </h3>
                 <p className="text-white/80 text-[15px] m-0">
-                  Inscríbete hoy y vive una clase de prueba gratuita en cualquiera de nuestras sedes.
+                  Inscríbete hoy y vive una clase de prueba en San Bernardo, Paine, Buin o Pirque.
                 </p>
               </div>
               <div className="flex flex-wrap gap-[12px] shrink-0">
