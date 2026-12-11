@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { fetchStrapi } from '@/lib/strapi-server';
-import { getStrapiMediaUrl } from '@/lib/strapi';
+import { getStrapiMediaUrl, protegerNombresPropios } from '@/lib/strapi';
 import { GlobalConfig, NosotrosSection } from '@/types/strapi';
 import { DEFAULT_GLOBAL_CONFIG, DEFAULT_NOSOTROS } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
@@ -64,9 +64,9 @@ export default async function HistoriaPage() {
             </h1>
 
             <p className="text-white/80 text-[16px] leading-[1.8] max-w-[720px] m-0">
-              Fútbol Producciones Zona Sur SpA es una empresa deportiva con licencia exclusiva de
-              Azul Azul S.A., concesionaria del Club Universidad de Chile, presente desde 2009 en
-              San Bernardo, Buin, Paine y Pirque.
+              {protegerNombresPropios(
+                'Fútbol Producciones Zona Sur SpA es una empresa deportiva con licencia exclusiva de Azul Azul S.A., concesionaria del Club Universidad de Chile, presente desde 2009 en San Bernardo, Buin, Paine y Pirque.'
+              )}
             </p>
           </div>
         </section>
@@ -79,7 +79,7 @@ export default async function HistoriaPage() {
                 IDENTIDAD Y PERTENENCIA
               </span>
               <h2 className="font-display text-[36px] min-[651px]:text-[44px] uppercase leading-[1.02] text-navy m-0 mb-[20px]">
-                MÁS QUE UNA ESCUELA, LA FAMILIA AZUL.
+                {protegerNombresPropios('MÁS QUE UNA ESCUELA, LA FAMILIA AZUL.')}
               </h2>
 
               <p className="text-[#5e6a7e] text-[15.5px] leading-[1.85] mb-[16px]">
@@ -140,7 +140,7 @@ export default async function HistoriaPage() {
                   </span>
                   <h3 className="text-navy font-black text-[20px] mb-[12px]">{hito.titulo}</h3>
                   <p className="text-[#5e6a7e] text-[14px] leading-[1.75] m-0">
-                    {hito.descripcion}
+                    {protegerNombresPropios(hito.descripcion)}
                   </p>
                 </div>
               ))}
@@ -173,13 +173,15 @@ export default async function HistoriaPage() {
             <div className="bg-navy text-white rounded-[14px] p-[32px] min-[651px]:p-[44px] flex flex-col min-[901px]:flex-row items-start min-[901px]:items-center justify-between gap-[24px]">
               <div>
                 <span className="text-[#ff6267] text-[11px] font-black tracking-[1.8px] uppercase block mb-[6px]">
-                  ¡ÚNETE A LA FAMILIA AZUL!
+                  {protegerNombresPropios('¡ÚNETE A LA FAMILIA AZUL!')}
                 </span>
                 <h3 className="text-[24px] min-[651px]:text-[28px] font-black m-0 mb-[8px]">
                   Sé parte de nuestra historia en Zona Sur
                 </h3>
                 <p className="text-white/80 text-[15px] m-0">
-                  Inscríbete hoy y vive una clase de prueba en San Bernardo, Paine, Buin o Pirque.
+                  {protegerNombresPropios(
+                    'Inscríbete hoy y vive una clase de prueba en San Bernardo, Paine, Buin o Pirque.'
+                  )}
                 </p>
               </div>
               <div className="flex flex-wrap gap-[12px] shrink-0">

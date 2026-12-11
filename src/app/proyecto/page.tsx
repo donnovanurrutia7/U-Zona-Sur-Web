@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { fetchStrapi } from '@/lib/strapi-server';
+import { protegerNombresPropios } from '@/lib/strapi';
 import { GlobalConfig, NosotrosSection } from '@/types/strapi';
 import { DEFAULT_GLOBAL_CONFIG, DEFAULT_NOSOTROS } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
@@ -77,8 +78,9 @@ export default async function ProyectoPage() {
             </h1>
 
             <p className="text-white/80 text-[16px] leading-[1.8] max-w-[700px] m-0">
-              Conoce nuestra misión, visión, metodología oficial, convicciones y beneficios
-              exclusivos de las Escuelas Oficiales de Universidad de Chile en la Zona Sur.
+              {protegerNombresPropios(
+                'Conoce nuestra misión, visión, metodología oficial, convicciones y beneficios exclusivos de las Escuelas Oficiales de Universidad de Chile en la Zona Sur.'
+              )}
             </p>
           </div>
         </section>
@@ -110,10 +112,9 @@ export default async function ProyectoPage() {
                 Referentes en proyección deportiva
               </h2>
               <p className="text-[#5e6a7e] text-[15px] leading-[1.85] m-0">
-                Consolidarnos como un referente en la formación y el perfeccionamiento
-                futbolístico, reconocidos por nuestro profesionalismo, metodología de enseñanza y
-                compromiso con el desarrollo integral de nuestros deportistas, proyectando a
-                nuestros jugadores hacia el fútbol formativo de Universidad de Chile.
+                {protegerNombresPropios(
+                  'Consolidarnos como un referente en la formación y el perfeccionamiento futbolístico, reconocidos por nuestro profesionalismo, metodología de enseñanza y compromiso con el desarrollo integral de nuestros deportistas, proyectando a nuestros jugadores hacia el fútbol formativo de Universidad de Chile.'
+                )}
               </p>
             </div>
           </div>
@@ -169,8 +170,9 @@ export default async function ProyectoPage() {
                 integral de nuestros deportistas.
               </p>
               <p className="bg-[#f7f9fc] p-[24px] rounded-[10px] border border-[#e2e8f0] m-0">
-                Nuestras Escuelas Oficiales abren sus puertas sin importar las condiciones físicas o
-                futbolísticas de quienes desean participar.
+                {protegerNombresPropios(
+                  'Nuestras Escuelas Oficiales abren sus puertas sin importar las condiciones físicas o futbolísticas de quienes desean participar.'
+                )}
               </p>
               <p className="bg-[#f7f9fc] p-[24px] rounded-[10px] border border-[#e2e8f0] m-0">
                 Creemos en el trabajo, el esfuerzo, la perseverancia y la pasión como elementos
@@ -210,7 +212,7 @@ export default async function ProyectoPage() {
               05 / SER PARTE DE LA U
             </span>
             <h2 className="text-navy text-[32px] min-[651px]:text-[40px] font-black leading-tight mb-[32px]">
-              Beneficios exclusivos de nuestras Escuelas Oficiales
+              {protegerNombresPropios('Beneficios exclusivos de nuestras Escuelas Oficiales')}
             </h2>
 
             <div className="grid grid-cols-1 min-[901px]:grid-cols-2 gap-[16px]">
@@ -222,7 +224,9 @@ export default async function ProyectoPage() {
                   <span className="w-[26px] h-[26px] rounded-full bg-red text-white font-black text-[13px] flex items-center justify-center shrink-0 mt-[1px]">
                     ✓
                   </span>
-                  <p className="text-navy font-bold text-[15px] leading-[1.5] m-0">{beneficio}</p>
+                  <p className="text-navy font-bold text-[15px] leading-[1.5] m-0">
+                    {protegerNombresPropios(beneficio)}
+                  </p>
                 </div>
               ))}
             </div>
@@ -231,14 +235,15 @@ export default async function ProyectoPage() {
             <div className="mt-[56px] bg-navy text-white rounded-[14px] p-[32px] min-[651px]:p-[44px] flex flex-col min-[901px]:flex-row items-start min-[901px]:items-center justify-between gap-[24px]">
               <div>
                 <span className="text-[#ff6267] text-[11px] font-black tracking-[1.8px] uppercase block mb-[6px]">
-                  GRACIAS POR SER PARTE DE LA FAMILIA AZUL
+                  {protegerNombresPropios('GRACIAS POR SER PARTE DE LA FAMILIA AZUL')}
                 </span>
                 <h3 className="text-[24px] min-[651px]:text-[28px] font-black m-0 mb-[8px]">
                   ¿Listo para vivir la experiencia Azul?
                 </h3>
                 <p className="text-white/80 text-[15px] m-0">
-                  Únete a la Familia Azul y agenda tu clase de prueba en San Bernardo, Paine, Buin
-                  o Pirque.
+                  {protegerNombresPropios(
+                    'Únete a la Familia Azul y agenda tu clase de prueba en San Bernardo, Paine, Buin o Pirque.'
+                  )}
                 </p>
               </div>
               <Link
