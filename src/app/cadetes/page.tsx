@@ -1,9 +1,7 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { fetchStrapi } from '@/lib/strapi-server';
 import { getStrapiMediaUrl } from '@/lib/strapi';
-import { JugadorCadete } from '@/types/strapi';
+import { GlobalConfig, JugadorCadete } from '@/types/strapi';
 import { DEFAULT_CADETES, DEFAULT_GLOBAL_CONFIG } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -11,26 +9,17 @@ import Footer from '@/components/Footer';
 const FALLBACK_CADETE_IMG =
   'https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=80';
 
-export default function CadetesPage() {
-  const [jugadores, setJugadores] = useState<JugadorCadete[]>(DEFAULT_CADETES);
+export default async function CadetesPage() {
+  const [globalConfig, cadetesData] = await Promise.all([
+    fetchStrapi<GlobalConfig>('/global-config?populate=*', DEFAULT_GLOBAL_CONFIG),
+    fetchStrapi<JugadorCadete[]>('/jugador-cadetes?populate=*&sort=createdAt:desc', []),
+  ]);
 
-  useEffect(() => {
-    const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
-    if (!strapiUrl) return;
-
-    fetch(`${strapiUrl}/api/jugador-cadetes?populate=*&sort=createdAt:desc`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (json?.data && Array.isArray(json.data) && json.data.length > 0) {
-          setJugadores(json.data);
-        }
-      })
-      .catch(() => {});
-  }, []);
+  const jugadores = cadetesData.length > 0 ? cadetesData : DEFAULT_CADETES;
 
   return (
     <>
-      <Navbar config={DEFAULT_GLOBAL_CONFIG} />
+      <Navbar config={globalConfig} />
       <main className="bg-white min-h-[75vh] py-[64px] min-[651px]:py-[92px]">
         <div className="w-[min(1180px,calc(100%-44px))] mx-auto">
           <div className="max-w-[780px] mb-[48px]">
@@ -56,11 +45,11 @@ export default function CadetesPage() {
                   key={jugador.documentId || jugador.id}
                   className="bg-surface border border-line rounded-[12px] overflow-hidden shadow-sm flex flex-col"
                 >
-                  <div className="relative">
+                  <div className="relative aspect-[4/3] bg-navy overflow-hidden">
                     <img
                       src={fotoUrl}
                       alt={jugador.nombre}
-                      className="w-full h-[290px] object-cover block"
+                      className="w-full h-full object-cover object-top block"
                     />
                     {jugador.anioIngreso && (
                       <span className="absolute top-[14px] right-[14px] bg-navy text-white text-[10px] font-black tracking-[1.2px] uppercase px-[12px] py-[6px] rounded-[5px]">
@@ -108,7 +97,7 @@ export default function CadetesPage() {
           </div>
         </div>
       </main>
-      <Footer config={DEFAULT_GLOBAL_CONFIG} />
+      <Footer config={globalConfig} />
     </>
   );
 }

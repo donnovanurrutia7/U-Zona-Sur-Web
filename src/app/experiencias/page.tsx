@@ -1,9 +1,7 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { fetchStrapi } from '@/lib/strapi-server';
 import { getStrapiMediaUrl } from '@/lib/strapi';
-import { ExperienciaInternacional } from '@/types/strapi';
+import { ExperienciaInternacional, GlobalConfig } from '@/types/strapi';
 import { DEFAULT_EXPERIENCIAS, DEFAULT_GLOBAL_CONFIG } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -11,27 +9,21 @@ import Footer from '@/components/Footer';
 const FALLBACK_EXP_IMG =
   'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1100&q=80';
 
-export default function ExperienciasPage() {
-  const [experiencias, setExperiencias] =
-    useState<ExperienciaInternacional[]>(DEFAULT_EXPERIENCIAS);
+export default async function ExperienciasPage() {
+  const [globalConfig, experienciasData] = await Promise.all([
+    fetchStrapi<GlobalConfig>('/global-config?populate=*', DEFAULT_GLOBAL_CONFIG),
+    fetchStrapi<ExperienciaInternacional[]>(
+      '/experiencia-internacionals?populate=*&sort=anio:desc',
+      []
+    ),
+  ]);
 
-  useEffect(() => {
-    const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
-    if (!strapiUrl) return;
-
-    fetch(`${strapiUrl}/api/experiencia-internacionals?populate=*&sort=anio:desc`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (json?.data && Array.isArray(json.data) && json.data.length > 0) {
-          setExperiencias(json.data);
-        }
-      })
-      .catch(() => {});
-  }, []);
+  const experiencias =
+    experienciasData.length > 0 ? experienciasData : DEFAULT_EXPERIENCIAS;
 
   return (
     <>
-      <Navbar config={DEFAULT_GLOBAL_CONFIG} />
+      <Navbar config={globalConfig} />
       <main className="bg-surface min-h-[75vh] py-[64px] min-[651px]:py-[92px]">
         <div className="w-[min(1180px,calc(100%-44px))] mx-auto">
           <div className="max-w-[780px] mb-[48px]">
@@ -59,7 +51,7 @@ export default function ExperienciasPage() {
                     <img
                       src={portadaUrl}
                       alt={exp.titulo}
-                      className="w-full h-full min-h-[280px] max-h-[420px] object-cover block"
+                      className="w-full h-full min-h-[280px] max-h-[420px] object-cover object-top block"
                     />
                     {exp.destacada && (
                       <span className="absolute top-[16px] left-[16px] bg-red text-white text-[10px] font-black tracking-[1.4px] uppercase px-[12px] py-[6px] rounded-[5px]">
@@ -123,7 +115,7 @@ export default function ExperienciasPage() {
           </div>
         </div>
       </main>
-      <Footer config={DEFAULT_GLOBAL_CONFIG} />
+      <Footer config={globalConfig} />
     </>
   );
 }

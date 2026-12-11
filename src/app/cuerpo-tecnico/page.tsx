@@ -1,9 +1,7 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { fetchStrapi } from '@/lib/strapi-server';
 import { getStrapiMediaUrl } from '@/lib/strapi';
-import { CuerpoTecnico } from '@/types/strapi';
+import { CuerpoTecnico, GlobalConfig } from '@/types/strapi';
 import { DEFAULT_CUERPO_TECNICO, DEFAULT_GLOBAL_CONFIG } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -11,26 +9,17 @@ import Footer from '@/components/Footer';
 const FALLBACK_COACH_IMG =
   'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=80';
 
-export default function CuerpoTecnicoPage() {
-  const [equipo, setEquipo] = useState<CuerpoTecnico[]>(DEFAULT_CUERPO_TECNICO);
+export default async function CuerpoTecnicoPage() {
+  const [globalConfig, equipoData] = await Promise.all([
+    fetchStrapi<GlobalConfig>('/global-config?populate=*', DEFAULT_GLOBAL_CONFIG),
+    fetchStrapi<CuerpoTecnico[]>('/cuerpo-tecnicos?populate=*&sort=orden:asc', []),
+  ]);
 
-  useEffect(() => {
-    const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
-    if (!strapiUrl) return;
-
-    fetch(`${strapiUrl}/api/cuerpo-tecnicos?populate=*&sort=orden:asc`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (json?.data && Array.isArray(json.data) && json.data.length > 0) {
-          setEquipo(json.data);
-        }
-      })
-      .catch(() => {});
-  }, []);
+  const equipo = equipoData.length > 0 ? equipoData : DEFAULT_CUERPO_TECNICO;
 
   return (
     <>
-      <Navbar config={DEFAULT_GLOBAL_CONFIG} />
+      <Navbar config={globalConfig} />
       <main className="bg-surface min-h-[75vh] py-[64px] min-[651px]:py-[92px]">
         <div className="w-[min(1180px,calc(100%-44px))] mx-auto">
           <div className="max-w-[760px] mb-[48px]">
@@ -55,11 +44,13 @@ export default function CuerpoTecnicoPage() {
                   key={miembro.documentId || miembro.id}
                   className="bg-white border border-line rounded-[12px] overflow-hidden shadow-sm flex flex-col"
                 >
-                  <img
-                    src={fotoUrl}
-                    alt={miembro.nombre}
-                    className="w-full h-[270px] object-cover block"
-                  />
+                  <div className="aspect-[4/3] bg-navy overflow-hidden">
+                    <img
+                      src={fotoUrl}
+                      alt={miembro.nombre}
+                      className="w-full h-full object-cover object-top block"
+                    />
+                  </div>
                   <div className="p-[26px] flex-1 flex flex-col">
                     {miembro.especialidad && (
                       <span className="text-red text-[10px] font-black tracking-[1.5px] uppercase mb-[8px]">
@@ -101,7 +92,7 @@ export default function CuerpoTecnicoPage() {
           </div>
         </div>
       </main>
-      <Footer config={DEFAULT_GLOBAL_CONFIG} />
+      <Footer config={globalConfig} />
     </>
   );
 }
