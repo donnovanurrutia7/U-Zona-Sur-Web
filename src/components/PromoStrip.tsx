@@ -13,6 +13,11 @@ export default function PromoStrip({ data }: PromoStripProps) {
     '/assets/promocion-matricula-gratis.jpeg'
   );
 
+  const tituloCompleto = `${data.titulo || ''} ${data.tituloDestacado || ''}`.trim();
+  const whatsappUrl = `https://wa.me/56994320808?text=${encodeURIComponent(
+    `¡Hola! Quisiera consultar por la promoción "${tituloCompleto}" en Escuelas Oficiales Universidad de Chile Zona Sur.`
+  )}`;
+
   return (
     <section aria-label="Promoción de matrícula" className="py-[54px] bg-surface">
       <div className="w-[min(1180px,calc(100%-44px))] mx-auto">
@@ -41,12 +46,23 @@ export default function PromoStrip({ data }: PromoStripProps) {
               </p>
             )}
 
-            <a
-              href="#inscripcion"
-              className="mt-[6px] inline-flex items-center justify-center gap-[10px] rounded-[7px] px-[21px] py-[15px] font-extrabold text-[13px] bg-red text-white hover:bg-red-hover hover:-translate-y-[2px] transition-all duration-200"
-            >
-              CONSULTAR E INSCRIBIRME ↗
-            </a>
+            <div className="mt-[12px] flex flex-wrap gap-[10px]">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-[8px] rounded-[7px] px-[20px] py-[14px] font-extrabold text-[12px] uppercase bg-[#25D366] text-white hover:brightness-95 transition-all duration-200"
+              >
+                CONSULTAR POR WHATSAPP ↗
+              </a>
+
+              <a
+                href="#inscripcion"
+                className="inline-flex items-center justify-center gap-[8px] rounded-[7px] px-[20px] py-[14px] font-extrabold text-[12px] uppercase bg-red text-white hover:bg-red-hover hover:-translate-y-[2px] transition-all duration-200"
+              >
+                INSCRIBIRME AHORA ↗
+              </a>
+            </div>
           </div>
 
           <img

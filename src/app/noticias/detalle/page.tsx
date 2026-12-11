@@ -169,21 +169,34 @@ async function NoticiaDetalleContenido({
 
               <RenderContenido contenido={noticia.contenido} resumen={noticia.resumen} />
 
-              <div className="mt-[48px] bg-navy text-white rounded-[12px] p-[28px] min-[651px]:p-[36px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-[20px]">
+              <div className="mt-[48px] bg-navy text-white rounded-[12px] p-[28px] min-[651px]:p-[36px] flex flex-col min-[768px]:flex-row items-start min-[768px]:items-center justify-between gap-[20px]">
                 <div>
                   <h2 className="text-[20px] font-black m-0 mb-[6px]">
-                    ¿Quieres ser parte de Escuelas Oficiales U. de Chile?
+                    ¿Quieres participar o recibir más información?
                   </h2>
                   <p className="text-white/80 text-[14px] m-0">
-                    Agenda tu clase de prueba gratuita en San Bernardo, Paine, Buin o Pirque.
+                    Contáctanos directo por WhatsApp o agenda tu clase de prueba en San Bernardo,
+                    Paine, Buin o Pirque.
                   </p>
                 </div>
-                <Link
-                  href="/#inscripcion"
-                  className="inline-flex items-center justify-center rounded-[7px] px-[22px] py-[14px] font-extrabold text-[12px] uppercase bg-red text-white hover:bg-red-hover transition-colors shrink-0"
-                >
-                  INSCRIBIRME AHORA ↗
-                </Link>
+                <div className="flex flex-wrap gap-[10px] shrink-0">
+                  <a
+                    href={`https://wa.me/${(globalConfig.telefonoWhatsApp || '56994320808').replace(/\D/g, '')}?text=${encodeURIComponent(
+                      `¡Hola! Quisiera recibir más información sobre: "${noticia.titulo}".`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center rounded-[7px] px-[20px] py-[14px] font-extrabold text-[12px] uppercase bg-[#25D366] text-white hover:brightness-95 transition-all"
+                  >
+                    CONSULTAR POR WHATSAPP ↗
+                  </a>
+                  <Link
+                    href="/#inscripcion"
+                    className="inline-flex items-center justify-center rounded-[7px] px-[20px] py-[14px] font-extrabold text-[12px] uppercase bg-red text-white hover:bg-red-hover transition-colors"
+                  >
+                    INSCRIBIRME AHORA ↗
+                  </Link>
+                </div>
               </div>
             </div>
           </article>

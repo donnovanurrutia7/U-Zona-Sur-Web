@@ -1,47 +1,37 @@
-'use client';
-
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { fetchStrapi } from '@/lib/strapi-server';
 import { getStrapiMediaUrl } from '@/lib/strapi';
-import { Programa } from '@/types/strapi';
+import { GlobalConfig, Programa } from '@/types/strapi';
 import { DEFAULT_GLOBAL_CONFIG, DEFAULT_PROGRAMAS } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
-function ProgramaDetalleContenido() {
-  const searchParams = useSearchParams();
-  const slug = searchParams.get('slug');
+async function ProgramaDetalleContenido({
+  searchParams,
+}: {
+  searchParams: Promise<{ slug?: string }>;
+}) {
+  const { slug } = await searchParams;
 
-  const [programas, setProgramas] = useState<Programa[]>(DEFAULT_PROGRAMAS);
-  const [cargando, setCargando] = useState(true);
+  const [globalConfig, programasData] = await Promise.all([
+    fetchStrapi<GlobalConfig>('/global-config?populate=*', DEFAULT_GLOBAL_CONFIG),
+    fetchStrapi<Programa[]>('/programas?populate=*&sort=orden:asc', []),
+  ]);
 
-  useEffect(() => {
-    const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
-    if (!strapiUrl) {
-      setCargando(false);
-      return;
-    }
-
-    fetch(`${strapiUrl}/api/programas?populate=*&sort=orden:asc`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        if (json?.data && Array.isArray(json.data) && json.data.length > 0) {
-          setProgramas(json.data);
-        }
-      })
-      .catch(() => {})
-      .finally(() => setCargando(false));
-  }, []);
+  const programas = programasData.length > 0 ? programasData : DEFAULT_PROGRAMAS;
 
   const programa = programas.find(
     (p) => p.slug === slug || p.documentId === slug || String(p.id) === slug
   );
 
+  const phone = (globalConfig.telefonoWhatsApp || '56994320808').replace(/\D/g, '');
   const whatsappText = encodeURIComponent(
-    `¡Hola! Me gustaría consultar e inscribirme en el programa ${programa?.etiquetaNumero || programa?.titulo || ''} en Centro Deportivo Linderos Park.`
+    `¡Hola! Me gustaría consultar e inscribirme en el programa ${
+      programa?.etiquetaNumero || programa?.titulo?.replace(/\n/g, ' ') || ''
+    }.`
   );
-  const whatsappUrl = `https://wa.me/56994320808?text=${whatsappText}`;
+  const whatsappUrl = `https://wa.me/${phone}?text=${whatsappText}`;
 
   const otrosProgramas = programas.filter(
     (p) => (p.documentId || p.id) !== (programa?.documentId || programa?.id)
@@ -49,13 +39,9 @@ function ProgramaDetalleContenido() {
 
   return (
     <>
-      <Navbar config={DEFAULT_GLOBAL_CONFIG} />
+      <Navbar config={globalConfig} />
       <main className="bg-white min-h-[75vh]">
-        {cargando ? (
-          <div className="w-[min(1180px,calc(100%-44px))] mx-auto py-[80px] text-navy font-bold">
-            Cargando información del programa...
-          </div>
-        ) : !programa ? (
+        {!programa ? (
           <div className="w-[min(1180px,calc(100%-44px))] mx-auto py-[80px]">
             <h1 className="font-display text-[42px] uppercase text-navy mb-[16px]">
               PROGRAMA NO ENCONTRADO
@@ -93,7 +79,7 @@ function ProgramaDetalleContenido() {
                         'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1100&q=80'
                       )}
                       alt={programa.titulo}
-                      className="w-full max-h-[430px] object-cover block"
+                      className="w-full max-h-[430px] object-cover object-top block"
                     />
                   </div>
 
@@ -121,10 +107,12 @@ function ProgramaDetalleContenido() {
                   <div className="space-y-[16px] text-[14px] border-t border-line pt-[18px] mb-[26px]">
                     <div>
                       <span className="block text-[11px] font-black uppercase text-[#7a869a] tracking-[1px]">
-                        RECINTO DE ENTRENAMIENTO
+                        SEDE / RECINTO
                       </span>
                       <strong className="text-navy">
-                        Centro Deportivo Linderos Park (Av. Teniente Merino 2569, Linderos, Buin)
+                        {programa.slug === 'iniciacion'
+                          ? 'San Bernardo, Paine, Pirque y Buin (Linderos Park)'
+                          : 'Centro Deportivo Linderos Park (Av. Teniente Merino 2569, Linderos, Buin)'}
                       </strong>
                     </div>
 
@@ -133,7 +121,9 @@ function ProgramaDetalleContenido() {
                         <span className="block text-[11px] font-black uppercase text-[#7a869a] tracking-[1px]">
                           DÍAS Y HORARIOS
                         </span>
-                        <strong className="text-navy">{programa.horarios}</strong>
+                        <strong className="text-navy whitespace-pre-line">
+                          {programa.horarios}
+                        </strong>
                       </div>
                     )}
 
@@ -195,15 +185,19 @@ function ProgramaDetalleContenido() {
           </section>
         )}
       </main>
-      <Footer config={DEFAULT_GLOBAL_CONFIG} />
+      <Footer config={globalConfig} />
     </>
   );
 }
 
-export default function ProgramaDetallePage() {
+export default function ProgramaDetallePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ slug?: string }>;
+}) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-white" />}>
-      <ProgramaDetalleContenido />
+      <ProgramaDetalleContenido searchParams={searchParams} />
     </Suspense>
   );
 }

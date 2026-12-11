@@ -21,6 +21,14 @@ export default function Sedes({ sedes }: SedesProps) {
       ? `+56 ${cleanPhone[0]} ${cleanPhone.slice(1, 5)} ${cleanPhone.slice(5)}`
       : `+56 ${cleanPhone}`;
 
+  const whatsappNumber = cleanPhone.startsWith('56') ? cleanPhone : `56${cleanPhone}`;
+  const whatsappText = encodeURIComponent(
+    `¡Hola! Quisiera consultar horarios e inscripción para la Sede ${p.nombre}${
+      p.recinto ? ` (${p.recinto})` : ''
+    }.`
+  );
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
+
   return (
     <section id="sedes" className="py-[75px] min-[651px]:py-[105px] bg-white">
       <div className="w-[min(1180px,calc(100%-44px))] mx-auto">
@@ -36,7 +44,7 @@ export default function Sedes({ sedes }: SedesProps) {
             </h2>
           </div>
           <p className="max-w-[330px] text-left min-[651px]:text-right text-[#647084] leading-[1.7] text-[13px] mt-[15px] min-[651px]:mt-0">
-            Cinco puntos de encuentro en la Zona Sur. Una misma pasión por la U.
+            Puntos de encuentro en la Zona Sur. Una misma pasión por la U.
           </p>
         </div>
 
@@ -96,8 +104,12 @@ export default function Sedes({ sedes }: SedesProps) {
                 <b className="text-navy">◷</b>
                 <span>
                   {p.diasEntrenamiento}
-                  <br />
-                  <small>{p.horariosDetalle || 'Horarios específicos no publicados'}</small>
+                  {p.horariosDetalle && (
+                    <>
+                      <br />
+                      <small className="whitespace-pre-line">{p.horariosDetalle}</small>
+                    </>
+                  )}
                 </span>
               </p>
 
@@ -136,19 +148,29 @@ export default function Sedes({ sedes }: SedesProps) {
                 </p>
               )}
 
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href={`https://www.google.com/maps/search/?api=1&query=${encodedQuery}`}
-                className="mt-[14px] w-full inline-flex items-center justify-center gap-[10px] rounded-[7px] px-[21px] py-[15px] font-extrabold text-[13px] border border-navy text-navy bg-white hover:bg-navy hover:text-white transition-all duration-200"
-              >
-                VER UBICACIÓN ↗
-              </a>
+              <div className="mt-[14px] flex flex-col gap-[10px]">
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={whatsappUrl}
+                  className="w-full inline-flex items-center justify-center gap-[10px] rounded-[7px] px-[21px] py-[15px] font-extrabold text-[13px] bg-[#25D366] text-white hover:brightness-95 transition-all duration-200"
+                >
+                  CONSULTAR SEDE POR WHATSAPP ↗
+                </a>
 
-              <div className="text-[11px] text-[#929aaa] mt-[18px]">
-                {p.notaAclaratoria ||
-                  'Información publicada en el directorio de Escuelas Oficiales Universidad de Chile. Los horarios exactos deben confirmarse con la sede.'}
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodedQuery}`}
+                  className="w-full inline-flex items-center justify-center gap-[10px] rounded-[7px] px-[21px] py-[15px] font-extrabold text-[13px] border border-navy text-navy bg-white hover:bg-navy hover:text-white transition-all duration-200"
+                >
+                  VER UBICACIÓN ↗
+                </a>
               </div>
+
+              {p.notaAclaratoria && (
+                <div className="text-[11px] text-[#929aaa] mt-[18px]">{p.notaAclaratoria}</div>
+              )}
             </div>
           </div>
         </div>
