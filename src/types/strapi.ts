@@ -151,10 +151,22 @@ export interface GaleriaItem {
   id: number;
   documentId?: string;
   titulo: string;
-  categoria: 'entrenamientos' | 'competencias' | 'actividades' | 'premiaciones';
+  categoria: string;
   archivo?: any;
   videoUrl?: string;
   fecha?: string;
+  sede?: {
+    id: number;
+    documentId?: string;
+    nombre: string;
+  } | null;
+  programa?: {
+    id: number;
+    documentId?: string;
+    titulo: string;
+    slug?: string;
+    etiquetaNumero?: string;
+  } | null;
 }
 
 export interface Auspiciador {
