@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "u-zona-sur-cms-production.up.railway.app",
       },
+       {
+        protocol: "https",
+        hostname: "admin.escuelasudechilezonasur.cl",
+      },
     ],
   },
   turbopack: {
