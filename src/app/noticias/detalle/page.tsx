@@ -1,17 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import { Noticia } from '@/types/strapi';
 import { DEFAULT_GLOBAL_CONFIG, DEFAULT_NOTICIAS } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
-export default function NoticiaDetallePage() {
-  const params = useParams<{ slug: string }>();
-  const slug = params?.slug;
+function NoticiaDetalleContenido() {
+  const searchParams = useSearchParams();
+  const slug = searchParams.get('slug');
 
   const [noticias, setNoticias] = useState<Noticia[]>(DEFAULT_NOTICIAS);
   const [cargando, setCargando] = useState(true);
@@ -153,7 +153,7 @@ export default function NoticiaDetallePage() {
               </h2>
               <div className="grid grid-cols-1 min-[901px]:grid-cols-3 gap-[18px]">
                 {relacionadas.map((rel) => {
-                  const relHref = `/noticias/${rel.slug || rel.documentId || rel.id}`;
+                  const relHref = `/noticias/detalle?slug=${encodeURIComponent(rel.slug || rel.documentId || String(rel.id))}`;
                   const relImg = getStrapiMediaUrl(rel.imagen, '/assets/image_02a5ee.jpg');
                   return (
                     <Link
@@ -186,5 +186,13 @@ export default function NoticiaDetallePage() {
       </main>
       <Footer config={DEFAULT_GLOBAL_CONFIG} />
     </>
+  );
+}
+
+export default function NoticiaDetallePage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <NoticiaDetalleContenido />
+    </Suspense>
   );
 }

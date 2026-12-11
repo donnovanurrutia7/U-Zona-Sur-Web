@@ -42,7 +42,7 @@ export default function Noticias({ noticias }: NoticiasProps) {
           {visibles.map((noticia, idx) => {
             const fallbackImg = FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length];
             const imgUrl = getStrapiMediaUrl(noticia.imagen, fallbackImg);
-            const href = `/noticias/${noticia.slug || noticia.documentId || noticia.id}`;
+            const href = `/noticias/detalle?slug=${encodeURIComponent(noticia.slug || noticia.documentId || String(noticia.id))}`;
 
             return (
               <article
