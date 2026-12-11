@@ -51,12 +51,18 @@ export default function Noticias({ noticias }: NoticiasProps) {
               >
                 <Link
                   href={href}
-                  className="w-full aspect-[4/3] overflow-hidden bg-navy flex items-center justify-center"
+                  className="relative w-full aspect-[4/3] overflow-hidden bg-navy flex items-center justify-center"
                 >
                   <img
                     src={imgUrl}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-40 pointer-events-none"
+                  />
+                  <img
+                    src={imgUrl}
                     alt={noticia.titulo}
-                    className="w-full h-full object-contain block group-hover:scale-105 transition-transform duration-300"
+                    className="relative z-10 w-full h-full object-contain block group-hover:scale-105 transition-transform duration-300"
                   />
                 </Link>
 
