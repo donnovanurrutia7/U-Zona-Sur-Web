@@ -1,123 +1,149 @@
-import { Suspense } from 'react';
+'use client';
+
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { fetchStrapi } from '@/lib/strapi-server';
+import { useParams } from 'next/navigation';
 import { getStrapiMediaUrl } from '@/lib/strapi';
-import { GlobalConfig, Noticia } from '@/types/strapi';
+import { Noticia } from '@/types/strapi';
 import { DEFAULT_GLOBAL_CONFIG, DEFAULT_NOTICIAS } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
-export const instant = false;
+export default function NoticiaDetallePage() {
+  const params = useParams<{ slug: string }>();
+  const slug = params?.slug;
 
-interface NoticiaDetallePageProps {
-  params: Promise<{ slug: string }>;
-}
+  const [noticias, setNoticias] = useState<Noticia[]>(DEFAULT_NOTICIAS);
+  const [cargando, setCargando] = useState(true);
 
+  useEffect(() => {
+    const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
+    if (!strapiUrl) {
+      setCargando(false);
+      return;
+    }
 
-async function NoticiaDetalleContent({ params }: NoticiaDetallePageProps) {
-  const { slug } = await params;
+    fetch(`${strapiUrl}/api/noticias?populate=*&sort=fechaPublicacion:desc`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (json?.data && Array.isArray(json.data) && json.data.length > 0) {
+          setNoticias(json.data);
+        }
+      })
+      .catch(() => {})
+      .finally(() => setCargando(false));
+  }, []);
 
-  const [globalConfig, noticias] = await Promise.all([
-    fetchStrapi<GlobalConfig>('/global-config?populate=*', DEFAULT_GLOBAL_CONFIG),
-    fetchStrapi<Noticia[]>('/noticias?populate=*&sort=fechaPublicacion:desc', []),
-  ]);
-
-  const listaNoticias = noticias.length > 0 ? noticias : DEFAULT_NOTICIAS;
-
-  const noticia = listaNoticias.find(
+  const noticia = noticias.find(
     (n) =>
       n.slug === slug ||
       n.documentId === slug ||
       String(n.id) === slug
   );
 
-  if (!noticia) {
-    notFound();
-  }
-
-  const imgUrl = getStrapiMediaUrl(noticia.imagen, '/assets/image_02a5ee.jpg');
-  const relacionadas = listaNoticias
-    .filter((n) => (n.documentId || n.id) !== (noticia.documentId || noticia.id))
+  const relacionadas = noticias
+    .filter((n) => (n.documentId || n.id) !== (noticia?.documentId || noticia?.id))
     .slice(0, 3);
 
-  const cuerpoTexto = noticia.contenido || noticia.resumen || '';
+  const imgUrl = noticia
+    ? getStrapiMediaUrl(noticia.imagen, '/assets/image_02a5ee.jpg')
+    : '/assets/image_02a5ee.jpg';
+
+  const cuerpoTexto = noticia?.contenido || noticia?.resumen || '';
   const parrafos = cuerpoTexto.split(/\n+/).filter((p) => p.trim().length > 0);
 
   return (
     <>
-      <Navbar config={globalConfig} />
-      <main className="bg-white">
-        <article className="py-[56px] min-[651px]:py-[80px]">
-          <div className="w-[min(860px,calc(100%-44px))] mx-auto">
+      <Navbar config={DEFAULT_GLOBAL_CONFIG} />
+      <main className="bg-white min-h-[70vh]">
+        {cargando ? (
+          <div className="w-[min(860px,calc(100%-44px))] mx-auto py-[80px] text-navy font-bold">
+            Cargando noticia...
+          </div>
+        ) : !noticia ? (
+          <div className="w-[min(860px,calc(100%-44px))] mx-auto py-[80px]">
+            <h1 className="font-display text-[42px] uppercase text-navy mb-[16px]">
+              NOTICIA NO ENCONTRADA
+            </h1>
             <Link
               href="/noticias"
-              className="inline-flex items-center gap-[8px] text-[12px] font-extrabold tracking-[1.5px] uppercase text-navy hover:text-red transition-colors mb-[24px]"
+              className="inline-block text-red font-extrabold text-[13px] uppercase"
             >
-              ← VOLVER A NOTICIAS
+              ← VOLVER A TODAS LAS NOTICIAS
             </Link>
-
-            <div className="flex flex-wrap items-center gap-[14px] mb-[14px]">
-              {noticia.categoria && (
-                <span className="bg-red text-white text-[10px] font-black tracking-[1.2px] uppercase px-[12px] py-[5px] rounded-[4px]">
-                  {noticia.categoria}
-                </span>
-              )}
-              {noticia.fechaPublicacion && (
-                <time className="text-[13px] font-bold text-[#687488]">
-                  {new Date(noticia.fechaPublicacion).toLocaleDateString('es-CL', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric',
-                  })}
-                </time>
-              )}
-            </div>
-
-            <h1 className="font-display uppercase leading-[0.98] tracking-[0.3px] text-[clamp(36px,5vw,58px)] text-navy m-0 mb-[28px]">
-              {noticia.titulo}
-            </h1>
-
-            <div className="rounded-[12px] overflow-hidden bg-navy mb-[36px] shadow-sm">
-              <img
-                src={imgUrl}
-                alt={noticia.titulo}
-                className="w-full max-h-[480px] object-cover block"
-              />
-            </div>
-
-            {noticia.resumen && noticia.contenido && (
-              <p className="text-navy font-bold text-[18px] leading-[1.7] border-l-4 border-red pl-[18px] mb-[28px]">
-                {noticia.resumen}
-              </p>
-            )}
-
-            <div className="space-y-[18px] text-[#4a5568] text-[16px] leading-[1.85]">
-              {parrafos.map((parrafo, i) => (
-                <p key={i} className="m-0">
-                  {parrafo}
-                </p>
-              ))}
-            </div>
-
-            <div className="mt-[48px] bg-navy text-white rounded-[12px] p-[28px] min-[651px]:p-[36px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-[20px]">
-              <div>
-                <h2 className="text-[20px] font-black m-0 mb-[6px]">
-                  ¿Quieres ser parte de Escuelas Oficiales U. de Chile?
-                </h2>
-                <p className="text-white/80 text-[14px] m-0">
-                  Agenda tu clase de prueba gratuita en San Bernardo, Paine, Buin o Pirque.
-                </p>
-              </div>
-              <Link
-                href="/#inscripcion"
-                className="inline-flex items-center justify-center rounded-[7px] px-[22px] py-[14px] font-extrabold text-[12px] uppercase bg-red text-white hover:bg-red-hover transition-colors shrink-0"
-              >
-                INSCRIBIRME AHORA ↗
-              </Link>
-            </div>
           </div>
-        </article>
+        ) : (
+          <article className="py-[56px] min-[651px]:py-[80px]">
+            <div className="w-[min(860px,calc(100%-44px))] mx-auto">
+              <Link
+                href="/noticias"
+                className="inline-flex items-center gap-[8px] text-[12px] font-extrabold tracking-[1.5px] uppercase text-navy hover:text-red transition-colors mb-[24px]"
+              >
+                ← VOLVER A NOTICIAS
+              </Link>
+
+              <div className="flex flex-wrap items-center gap-[14px] mb-[14px]">
+                {noticia.categoria && (
+                  <span className="bg-red text-white text-[10px] font-black tracking-[1.2px] uppercase px-[12px] py-[5px] rounded-[4px]">
+                    {noticia.categoria}
+                  </span>
+                )}
+                {noticia.fechaPublicacion && (
+                  <time className="text-[13px] font-bold text-[#687488]">
+                    {new Date(noticia.fechaPublicacion).toLocaleDateString('es-CL', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </time>
+                )}
+              </div>
+
+              <h1 className="font-display uppercase leading-[0.98] tracking-[0.3px] text-[clamp(36px,5vw,58px)] text-navy m-0 mb-[28px]">
+                {noticia.titulo}
+              </h1>
+
+              <div className="rounded-[12px] overflow-hidden bg-navy mb-[36px] shadow-sm">
+                <img
+                  src={imgUrl}
+                  alt={noticia.titulo}
+                  className="w-full max-h-[480px] object-cover block"
+                />
+              </div>
+
+              {noticia.resumen && noticia.contenido && (
+                <p className="text-navy font-bold text-[18px] leading-[1.7] border-l-4 border-red pl-[18px] mb-[28px]">
+                  {noticia.resumen}
+                </p>
+              )}
+
+              <div className="space-y-[18px] text-[#4a5568] text-[16px] leading-[1.85]">
+                {parrafos.map((parrafo, i) => (
+                  <p key={i} className="m-0">
+                    {parrafo}
+                  </p>
+                ))}
+              </div>
+
+              <div className="mt-[48px] bg-navy text-white rounded-[12px] p-[28px] min-[651px]:p-[36px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-[20px]">
+                <div>
+                  <h2 className="text-[20px] font-black m-0 mb-[6px]">
+                    ¿Quieres ser parte de Escuelas Oficiales U. de Chile?
+                  </h2>
+                  <p className="text-white/80 text-[14px] m-0">
+                    Agenda tu clase de prueba gratuita en San Bernardo, Paine, Buin o Pirque.
+                  </p>
+                </div>
+                <Link
+                  href="/#inscripcion"
+                  className="inline-flex items-center justify-center rounded-[7px] px-[22px] py-[14px] font-extrabold text-[12px] uppercase bg-red text-white hover:bg-red-hover transition-colors shrink-0"
+                >
+                  INSCRIBIRME AHORA ↗
+                </Link>
+              </div>
+            </div>
+          </article>
+        )}
 
         {relacionadas.length > 0 && (
           <section className="bg-surface py-[60px] border-t border-[#e2e8f0]">
@@ -158,15 +184,7 @@ async function NoticiaDetalleContent({ params }: NoticiaDetallePageProps) {
           </section>
         )}
       </main>
-      <Footer config={globalConfig} />
+      <Footer config={DEFAULT_GLOBAL_CONFIG} />
     </>
-  );
-}
-
-export default function NoticiaDetallePage({ params }: NoticiaDetallePageProps) {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
-      <NoticiaDetalleContent params={params} />
-    </Suspense>
   );
 }
