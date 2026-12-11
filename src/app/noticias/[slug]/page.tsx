@@ -14,11 +14,6 @@ interface NoticiaDetallePageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return DEFAULT_NOTICIAS.map((n) => ({
-    slug: n.slug || n.documentId || String(n.id),
-  }));
-}
 
 async function NoticiaDetalleContent({ params }: NoticiaDetallePageProps) {
   const { slug } = await params;
