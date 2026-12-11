@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { NosotrosSection } from '@/types/strapi';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 
@@ -22,9 +23,9 @@ export default function Nosotros({ data }: NosotrosProps) {
             </div>
 
             <h2 className="font-display uppercase leading-[0.96] tracking-[0.3px] text-[clamp(44px,6vw,72px)] m-0 mb-[22px] text-navy">
-                MUCHO MÁS
-                <br />
-                <span className="text-red">QUE FÚTBOL.</span>
+              MUCHO MÁS
+              <br />
+              <span className="text-red">QUE FÚTBOL.</span>
             </h2>
 
             {data.parrafo1 && (
@@ -39,19 +40,27 @@ export default function Nosotros({ data }: NosotrosProps) {
               </p>
             )}
 
-            <a
-              href="#contacto"
-              className="inline-block mt-[19px] text-navy text-[12px] font-black border-b border-red pb-[5px]"
-            >
-              CONOCE NUESTRO PROYECTO ↗
-            </a>
+            <div className="mt-[22px] flex flex-wrap gap-[22px]">
+              <Link
+                href="/historia"
+                className="inline-block text-navy text-[12px] font-black border-b border-red pb-[5px] hover:text-red transition-colors no-underline"
+              >
+                CONOCE NUESTRA HISTORIA ↗
+              </Link>
+              <Link
+                href="/proyecto"
+                className="inline-block text-navy text-[12px] font-black border-b border-red pb-[5px] hover:text-red transition-colors no-underline"
+              >
+                MISIÓN, METODOLOGÍA Y BENEFICIOS ↗
+              </Link>
+            </div>
           </div>
 
           <div className="h-[370px] min-[901px]:h-[490px] rounded-[12px] overflow-hidden relative">
             <img
               src={photoUrl}
               alt="Jugadores entrenando fútbol"
-              className="w-full h-full object-cover block"
+              className="w-full h-full object-cover object-top block"
             />
             {data.etiquetaFoto && (
               <div className="absolute bottom-[22px] left-[22px] bg-red text-white px-[18px] py-[14px] text-[11px] font-black tracking-[1px]">

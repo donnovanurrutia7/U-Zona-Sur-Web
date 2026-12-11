@@ -9,3 +9,27 @@ export function getStrapiMediaUrl(media?: StrapiMedia | null, fallback = ''): st
   }
   return `${PUBLIC_STRAPI_URL}${media.url}`;
 }
+
+export function protegerNombresPropios(texto: string): string {
+  const marcas = [
+    'Fútbol Producciones Zona Sur SpA',
+    'Escuelas Oficiales Universidad de Chile',
+    'Escuelas Oficiales',
+    'Universidad de Chile',
+    'Azul Azul S.A.',
+    'Azul Azul',
+    'Centro Deportivo Azul (CDA)',
+    'Centro Deportivo Azul',
+    'Experience Terrassa',
+    'Linderos Park',
+    'Estadio Nacional',
+    'Tienda Azul',
+    'San Bernardo',
+    'Familia Azul',
+  ];
+
+  return marcas.reduce(
+    (acc, marca) => acc.replaceAll(marca, marca.replaceAll(' ', '\u00A0')),
+    texto
+  );
+}

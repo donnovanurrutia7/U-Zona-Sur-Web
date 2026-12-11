@@ -7,6 +7,11 @@ import {
   Programa,
   Sede,
   Noticia,
+  CuerpoTecnico,
+  JugadorCadete,
+  ExperienciaInternacional,
+  GaleriaItem,
+  Auspiciador,
 } from '@/types/strapi';
 
 export const DEFAULT_GLOBAL_CONFIG: GlobalConfig = {
@@ -63,6 +68,8 @@ export const DEFAULT_PROGRAMAS: Programa[] = [
     titulo: 'SUS PRIMEROS PASOS,\nSU PRIMERA PASIÓN.',
     descripcion: 'Aprender jugando: coordinación, habilidades básicas y confianza con el balón.',
     subtituloCorto: 'Para quienes comienzan',
+    slug: 'iniciacion',
+    destacado: false,
   },
   {
     id: 2,
@@ -72,6 +79,8 @@ export const DEFAULT_PROGRAMAS: Programa[] = [
     titulo: 'MÁS TÉCNICA.\nMÁS CONFIANZA.',
     descripcion: 'Desarrolla el control, el pase y la toma de decisiones con un trabajo progresivo.',
     subtituloCorto: 'Para seguir creciendo',
+    slug: 'tecnificacion',
+    destacado: true,
   },
   {
     id: 3,
@@ -81,6 +90,8 @@ export const DEFAULT_PROGRAMAS: Programa[] = [
     titulo: 'LLEVA TU JUEGO\nAL SIGUIENTE NIVEL.',
     descripcion: 'Centro de Formación y Perfeccionamiento: trabajo avanzado y desarrollo deportivo.',
     subtituloCorto: 'Formación avanzada',
+    slug: 'cfyp',
+    destacado: true,
   },
   {
     id: 4,
@@ -90,6 +101,8 @@ export const DEFAULT_PROGRAMAS: Programa[] = [
     titulo: 'UN ENTRENAMIENTO\nA TU MEDIDA.',
     descripcion: 'Sesiones enfocadas en tus objetivos y necesidades individuales.',
     subtituloCorto: 'Atención individual',
+    slug: 'entrenamiento-personalizado',
+    destacado: false,
   },
   {
     id: 5,
@@ -99,6 +112,8 @@ export const DEFAULT_PROGRAMAS: Programa[] = [
     titulo: 'LA PASIÓN\nNO TIENE EDAD.',
     descripcion: 'Un espacio para entrenar, mejorar tu juego y disfrutar en equipo.',
     subtituloCorto: 'Programa para adultos',
+    slug: 'futbol-adultos',
+    destacado: true,
   },
 ];
 
@@ -245,5 +260,111 @@ export const DEFAULT_NOTICIAS: Noticia[] = [
     slug: 'matricula-gratis-descuento',
     resumen:
       'Promoción indicada desde el 14 de noviembre de 2026 en planes mensuales. Consulta condiciones y cupos disponibles.',
+  },
+];
+export const DEFAULT_CUERPO_TECNICO: CuerpoTecnico[] = [
+  {
+    id: 1,
+    nombre: 'Diego Pérez López',
+    cargo: 'Director General y Jefe Técnico',
+    especialidad: 'Dirección Deportiva y Metodología Formativa',
+    descripcion: 'Lidera el proyecto formativo desde 2009 en las sedes de San Bernardo, Buin, Paine y Pirque.',
+    orden: 1,
+  },
+  {
+    id: 2,
+    nombre: 'Equipo de Entrenadores y Preparadores Físicos',
+    cargo: 'Cuerpo Técnico Multidisciplinario',
+    especialidad: 'Fútbol Formativo, Preparación Física y Arqueros',
+    descripcion: 'Profesionales especializados en el desarrollo integral técnico, táctico y físico por etapas.',
+    orden: 2,
+  },
+  {
+    id: 3,
+    nombre: 'Área Salud y Rendimiento CFYP',
+    cargo: 'Kinesiología, Psicología Deportiva y Nutrición',
+    especialidad: 'Acompañamiento Integral del Deportista',
+    descripcion: 'Soporte clínico, mental y nutricional para los jugadores del Centro de Formación y Perfeccionamiento.',
+    orden: 3,
+  },
+];
+
+export const DEFAULT_CADETES: JugadorCadete[] = [
+  {
+    id: 1,
+    nombre: 'Cantera Zona Sur en el CDA',
+    categoria: 'Fútbol Formativo Universidad de Chile',
+    posicion: 'Proyección Oficial',
+    anioIngreso: '2026',
+    historia: 'Jugadores formados en nuestras escuelas y en el programa CFYP de Linderos Park que han superado los filtros de captación e ingresado a las series menores de Universidad de Chile.',
+  },
+];
+
+export const DEFAULT_EXPERIENCIAS: ExperienciaInternacional[] = [
+  {
+    id: 1,
+    titulo: 'BARCELONA EXPERIENCE TERRASSA 2027',
+    anio: 'Agosto 2027',
+    destino: 'Barcelona, España',
+    destacada: true,
+    descripcion:
+      'Nuestra próxima gira deportiva internacional a Barcelona, España, programada para agosto de 2027 en alianza oficial con Experience Terrassa. Una oportunidad única para vivir una experiencia futbolística, formativa y cultural de primer nivel en Europa.',
+  },
+  {
+    id: 2,
+    titulo: 'BUENOS AIRES EXPERIENCE 2026',
+    anio: '2026',
+    destino: 'Buenos Aires, Argentina',
+    destacada: false,
+    descripcion:
+      'Gira deportiva internacional en Argentina donde nuestros jugadores compitieron, entrenaron y compartieron junto a importantes instituciones del fútbol formativo internacional.',
+  },
+];
+
+export const DEFAULT_GALERIA: GaleriaItem[] = [
+  {
+    id: 1,
+    titulo: 'Entrenamientos Formativos Zona Sur',
+    categoria: 'entrenamientos',
+    fecha: '2026-11-15',
+  },
+  {
+    id: 2,
+    titulo: 'Torneo Nacional de Escuelas Oficiales',
+    categoria: 'competencias',
+    fecha: '2026-10-20',
+  },
+  {
+    id: 3,
+    titulo: 'Visita Oficial al Centro Deportivo Azul (CDA)',
+    categoria: 'actividades',
+    fecha: '2026-09-12',
+  },
+  {
+    id: 4,
+    titulo: 'Ceremonia de Premiación Familia Azul',
+    categoria: 'premiaciones',
+    fecha: '2026-12-05',
+  },
+];
+
+export const DEFAULT_AUSPICIADORES: Auspiciador[] = [
+  {
+    id: 1,
+    nombre: 'TRAIN',
+    url: 'https://www.instagram.com/trainchile/',
+    orden: 1,
+  },
+  {
+    id: 2,
+    nombre: 'CERDEP',
+    url: 'https://www.cerdep.cl',
+    orden: 2,
+  },
+  {
+    id: 3,
+    nombre: 'EXPERIENCE TERRASSA',
+    url: 'https://www.experienceterrassa.com',
+    orden: 3,
   },
 ];

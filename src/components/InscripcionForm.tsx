@@ -30,11 +30,27 @@ export default function InscripcionForm({ sedes, programas }: InscripcionFormPro
     setLoading(true);
     setMessage('Enviando solicitud...');
 
+    const sedeSeleccionada = sedes.find(
+      (s) => (s.documentId || String(s.id)) === formData.sede
+    );
+    const programaSeleccionado = programas.find(
+      (p) => (p.documentId || String(p.id)) === formData.programa
+    );
+
+    const payload = {
+      ...formData,
+      sedeNombre: sedeSeleccionada?.nombre || formData.sede,
+      programaNombre:
+        programaSeleccionado?.etiquetaNumero?.split('/')[1]?.trim() ||
+        programaSeleccionado?.titulo ||
+        formData.programa,
+    };
+
     try {
       const res = await fetch('/api/inscripcion', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json();
@@ -96,8 +112,10 @@ export default function InscripcionForm({ sedes, programas }: InscripcionFormPro
             </ol>
             <p className="font-extrabold text-[13px] m-0">¿Prefieres conversar?</p>
             <a
-              href="#contacto"
-              className="inline-block mt-[19px] text-navy text-[12px] font-black border-b border-red pb-[5px]"
+              href="https://wa.me/56994320808?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20Escuelas%20Oficiales%20Universidad%20de%20Chile%20Zona%20Sur"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block mt-[19px] text-navy text-[12px] font-black border-b border-red pb-[5px] hover:text-red transition-colors"
             >
               CONTÁCTANOS POR WHATSAPP ↗
             </a>
@@ -203,7 +221,7 @@ export default function InscripcionForm({ sedes, programas }: InscripcionFormPro
                   >
                     <option value="">Selecciona una sede</option>
                     {sedes.map((s) => (
-                      <option key={s.documentId || s.id} value={s.documentId}>
+                      <option key={s.documentId || s.id} value={s.documentId || String(s.id)}>
                         {s.nombre}
                       </option>
                     ))}
@@ -223,7 +241,7 @@ export default function InscripcionForm({ sedes, programas }: InscripcionFormPro
                   >
                     <option value="">Selecciona un programa</option>
                     {programas.map((pr) => (
-                      <option key={pr.documentId || pr.id} value={pr.documentId}>
+                      <option key={pr.documentId || pr.id} value={pr.documentId || String(pr.id)}>
                         {pr.etiquetaNumero?.split('/')[1]?.trim() || pr.titulo}
                       </option>
                     ))}

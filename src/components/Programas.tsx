@@ -53,11 +53,13 @@ export default function Programas({ programas }: ProgramasProps) {
                 key={prog.documentId || prog.id}
                 className={`${spanClasses} bg-white border border-line rounded-[10px] overflow-hidden transition-all duration-200 hover:-translate-y-[5px] hover:shadow-[0_15px_35px_#071f6212]`}
               >
-                <img
-                  src={imgUrl}
-                  alt={prog.titulo}
-                  className="w-full h-[230px] min-[651px]:h-[210px] object-cover block"
-                />
+                <div className="w-full aspect-[4/3] bg-navy overflow-hidden">
+                  <img
+                    src={imgUrl}
+                    alt={prog.titulo}
+                    className="w-full h-full object-cover object-[center_20%] block"
+                  />
+                </div>
                 <div className="p-[25px]">
                   <div className="text-[10px] tracking-[1.4px] text-red font-black">
                     {prog.etiquetaNumero || String(index + 1).padStart(2, '0')}
@@ -79,10 +81,12 @@ export default function Programas({ programas }: ProgramasProps) {
                     </>
                   )}
                   <a
-                    href="#inscripcion"
-                    className="inline-block mt-[19px] text-navy text-[12px] font-black border-b border-red pb-[5px]"
+                    href={`/programas/detalle?slug=${encodeURIComponent(
+                      prog.slug || prog.documentId || String(prog.id)
+                    )}`}
+                    className="inline-block mt-[19px] text-navy text-[12px] font-black border-b border-red pb-[5px] hover:text-red transition-colors"
                   >
-                    CONSULTAR PROGRAMA ↗
+                    {prog.destacado ? 'VER PROGRAMA DESTACADO ↗' : 'VER DETALLES DEL PROGRAMA ↗'}
                   </a>
                 </div>
               </article>
