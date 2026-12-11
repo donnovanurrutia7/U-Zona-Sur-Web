@@ -53,11 +53,11 @@ export default function Programas({ programas }: ProgramasProps) {
                 key={prog.documentId || prog.id}
                 className={`${spanClasses} bg-white border border-line rounded-[10px] overflow-hidden transition-all duration-200 hover:-translate-y-[5px] hover:shadow-[0_15px_35px_#071f6212]`}
               >
-                <div className="w-full aspect-[16/10] bg-navy overflow-hidden">
+                <div className="w-full aspect-[4/3] bg-navy overflow-hidden">
                   <img
                     src={imgUrl}
                     alt={prog.titulo}
-                    className="w-full h-full object-cover object-top block"
+                    className="w-full h-full object-cover object-[center_20%] block"
                   />
                 </div>
                 <div className="p-[25px]">
