@@ -93,18 +93,19 @@ export default function Sponsors({
 
   const textColor = embeddedInFooter ? 'text-white' : 'text-navy';
 
-  const getLogoClassName = (esLogoOscuro: boolean) => {
+  const getLogoClassName = (esLogoOscuro: boolean, nombre: string) => {
     const base =
       'max-h-[68px] min-[901px]:max-h-[78px] max-w-[135px] min-[901px]:max-w-[155px] w-auto object-contain transition-transform duration-200 group-hover:scale-105';
 
     if (embeddedInFooter) {
-      // Fondo azul marino: si el logo es oscuro (Train, FP), lo pasamos a blanco
       return esLogoOscuro ? `${base} brightness-0 invert` : base;
     }
+    const nombreLower = nombre.toLowerCase();
+    const esEscudoColor =
+      nombreLower.includes('escuela') || nombreLower.includes('universidad');
 
-    // Fondo blanco (sección de arriba): si el logo es blanco (CFYP, Cerdep, Terrassa), lo pasamos a oscuro
-    if (esLogoOscuro) return base;
-    return `${base} drop-shadow-[0_1px_1px_rgba(6,31,98,0.45)]`;
+    if (esLogoOscuro || esEscudoColor) return base;
+    return `${base} brightness-0`;
   };
 
   const contenido = (
@@ -133,7 +134,7 @@ export default function Sponsors({
                 <img
                   src={item.logoUrl}
                   alt={item.nombre}
-                  className={getLogoClassName(item.esLogoOscuro)}
+                  className={getLogoClassName(item.esLogoOscuro, item.nombre)}
                 />
               </div>
 
