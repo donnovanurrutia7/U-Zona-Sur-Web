@@ -6,53 +6,53 @@ interface SponsorsProps {
   embeddedInFooter?: boolean;
 }
 
-const BLOQUES_IMAGEN = [
+const BLOQUES_RESPALDO = [
   {
-    key: 'escuela-u',
+    id: 1,
     etiquetaSuperior: '',
     nombre: 'Escuela Oficial Club Universidad de Chile',
     subtituloInferior: 'U DE CHILE ZONA SUR',
-    fallbackLogo: '/assets/escudo-escuela-oficial.png',
+    logoUrl: '/assets/escudo-escuela-oficial.png',
     urlWeb: '',
   },
   {
-    key: 'cfyp',
+    id: 2,
     etiquetaSuperior: '',
     nombre: 'CFYP Zona Sur',
     subtituloInferior: 'BY U DE CHILE ZONA SUR',
-    fallbackLogo: '/assets/logo-cfyp-blanco.png',
+    logoUrl: '/assets/logo-cfyp-blanco.png',
     urlWeb: '/programas/detalle?slug=cfyp',
   },
   {
-    key: 'train',
+    id: 3,
     etiquetaSuperior: 'AUSPICIADOR OFICIAL',
     nombre: 'TRAIN',
     subtituloInferior: '',
-    fallbackLogo: '/assets/sponsor-atrain.png',
+    logoUrl: '/assets/sponsor-atrain.png',
     urlWeb: 'https://www.instagram.com/trainchile/',
   },
   {
-    key: 'cerdep',
+    id: 4,
     etiquetaSuperior: 'COLABORADOR OFICIAL',
     nombre: 'CERDEP',
     subtituloInferior: '',
-    fallbackLogo: '/assets/sponsor-roergep.png',
+    logoUrl: '/assets/sponsor-roergep.png',
     urlWeb: 'https://www.cerdep.cl',
   },
   {
-    key: 'terrassa',
+    id: 5,
     etiquetaSuperior: 'ALIANZA DEPORTIVA',
     nombre: 'EXPERIENCIA TERRASSA',
     subtituloInferior: '',
-    fallbackLogo: '/assets/sponsor-terrassa.png',
+    logoUrl: '/assets/sponsor-terrassa.png',
     urlWeb: 'https://www.experienceterrassa.com',
   },
   {
-    key: 'fp',
+    id: 6,
     etiquetaSuperior: 'PRODUCE Y ORGANIZA',
     nombre: 'Fútbol Producciones Zona Sur',
     subtituloInferior: '',
-    fallbackLogo: '/assets/logo-fp-blanco.png',
+    logoUrl: '/assets/logo-fp-blanco.png',
     urlWeb: '/historia',
   },
 ];
@@ -61,19 +61,20 @@ export default function Sponsors({
   auspiciadores = [],
   embeddedInFooter = false,
 }: SponsorsProps) {
-  const items = BLOQUES_IMAGEN.map((bloque) => {
-    const matchStrapi = auspiciadores.find((a) =>
-      a.nombre?.toLowerCase().includes(bloque.nombre.toLowerCase())
-    );
-
-    return {
-      ...bloque,
-      logoUrl: matchStrapi?.logo
-        ? getStrapiMediaUrl(matchStrapi.logo, bloque.fallbackLogo)
-        : bloque.fallbackLogo,
-      urlWeb: matchStrapi?.url?.trim() || bloque.urlWeb,
-    };
-  });
+  const items =
+    auspiciadores.length > 0
+      ? auspiciadores.map((item, idx) => ({
+          id: item.documentId || item.id,
+          etiquetaSuperior: item.etiquetaSuperior?.trim() || '',
+          nombre: item.nombre,
+          subtituloInferior: item.subtituloInferior?.trim() || '',
+          logoUrl: getStrapiMediaUrl(
+            item.logo,
+            BLOQUES_RESPALDO[idx]?.logoUrl || '/assets/sponsor-atrain.png'
+          ),
+          urlWeb: item.url?.trim() || '',
+        }))
+      : BLOQUES_RESPALDO;
 
   const contenido = (
     <div
@@ -87,7 +88,6 @@ export default function Sponsors({
         {items.map((item) => {
           const inner = (
             <div className="h-full flex flex-col items-center justify-between text-center">
-              {/* Espacio superior reservado para alinear todos los logos al centro */}
               <div className="min-h-[20px] flex items-center justify-center mb-[12px]">
                 {item.etiquetaSuperior && (
                   <span className="text-white text-[10.5px] font-extrabold tracking-[1.4px] uppercase whitespace-nowrap">
@@ -96,7 +96,6 @@ export default function Sponsors({
                 )}
               </div>
 
-              {/* Contenedor del logotipo */}
               <div className="h-[88px] flex items-center justify-center my-auto">
                 <img
                   src={item.logoUrl}
@@ -105,7 +104,6 @@ export default function Sponsors({
                 />
               </div>
 
-              {/* Espacio inferior para los escudos institucionales */}
               <div className="min-h-[20px] flex items-center justify-center mt-[12px]">
                 {item.subtituloInferior && (
                   <span className="text-white text-[10.5px] font-extrabold tracking-[1.3px] uppercase whitespace-nowrap">
@@ -118,7 +116,7 @@ export default function Sponsors({
 
           return item.urlWeb ? (
             <a
-              key={item.key}
+              key={item.id}
               href={item.urlWeb}
               target={item.urlWeb.startsWith('http') ? '_blank' : undefined}
               rel={item.urlWeb.startsWith('http') ? 'noopener noreferrer' : undefined}
@@ -128,7 +126,7 @@ export default function Sponsors({
               {inner}
             </a>
           ) : (
-            <div key={item.key} className="group">
+            <div key={item.id} className="group">
               {inner}
             </div>
           );
@@ -137,14 +135,12 @@ export default function Sponsors({
     </div>
   );
 
-  if (embeddedInFooter) {
-    return contenido;
-  }
+  if (embeddedInFooter) return contenido;
 
   return (
     <section
       aria-label="Auspiciadores oficiales y alianzas estratégicas"
-      className=" border-t border-white/10"
+      className="bg-navy py-[54px] border-t border-white/10"
     >
       {contenido}
     </section>
