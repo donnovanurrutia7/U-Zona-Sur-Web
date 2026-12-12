@@ -100,47 +100,38 @@ export default function Sponsors({
     if (embeddedInFooter) {
       return esLogoOscuro ? `${base} brightness-0 invert` : base;
     }
+
     const nombreLower = nombre.toLowerCase();
     const esEscudoColor =
       nombreLower.includes('escuela') || nombreLower.includes('universidad');
-    
+
     if (esLogoOscuro || esEscudoColor) return base;
     return `${base} brightness-0`;
-  };
-  const isEscudoU = (nombre: string) => {
-    const n = nombre.toLowerCase();
-    return n.includes('escuela') || n.includes('universidad');
   };
 
   const contenido = (
     <div
       className={
         embeddedInFooter
-          ? 'border-b border-white/15 pb-[40px] mb-[40px] overflow-x-auto'
-          : 'w-[min(1240px,calc(100%-44px))] mx-auto overflow-x-auto'
+          ? 'border-b border-white/15 pb-[40px] mb-[40px]'
+          : 'w-[min(1240px,calc(100%-44px))] mx-auto'
       }
     >
-      <div className="grid grid-cols-6 min-w-[780px] gap-x-[16px] min-[901px]:gap-x-[24px] items-stretch">
+      <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 min-[901px]:grid-cols-6 gap-y-[32px] min-[901px]:gap-y-0 gap-x-[20px] min-[901px]:gap-x-[24px] items-stretch">
         {items.map((item) => {
           const inner = (
-            <div className="h-full flex flex-col items-center justify-between text-center">
-              <div className="min-h-[18px] flex items-center justify-center mb-[10px]">
+            <div className="h-full flex flex-col items-center justify-between text-center px-2">
+              <div className="min-h-[18px] flex items-center justify-center mb-[8px] min-[901px]:mb-[10px]">
                 {item.etiquetaSuperior && (
                   <span
-                    className={`${textColor} text-[9.5px] min-[901px]:text-[10.5px] font-extrabold tracking-[1.2px] uppercase whitespace-nowrap`}
+                    className={`${textColor} text-[10px] min-[901px]:text-[10.5px] font-extrabold tracking-[1.2px] uppercase leading-tight min-[901px]:whitespace-nowrap`}
                   >
                     {item.etiquetaSuperior}
                   </span>
                 )}
               </div>
 
-              <div
-                className={`h-[80px] flex items-center justify-center my-auto px-[4px] ${
-                  !embeddedInFooter && isEscudoU(item.nombre)
-                    ? 'w-[80px] rounded-full bg-navy p-[6px] shadow-sm'
-                    : ''
-                }`}
-              >
+              <div className="h-[80px] flex items-center justify-center my-auto px-[4px]">
                 <img
                   src={item.logoUrl}
                   alt={item.nombre}
@@ -148,10 +139,10 @@ export default function Sponsors({
                 />
               </div>
 
-              <div className="min-h-[18px] flex items-center justify-center mt-[10px]">
+              <div className="min-h-[18px] flex items-center justify-center mt-[8px] min-[901px]:mt-[10px]">
                 {item.subtituloInferior && (
                   <span
-                    className={`${textColor} text-[9.5px] min-[901px]:text-[10.5px] font-extrabold tracking-[1.2px] uppercase whitespace-nowrap`}
+                    className={`${textColor} text-[10px] min-[901px]:text-[10.5px] font-extrabold tracking-[1.2px] uppercase leading-tight min-[901px]:whitespace-nowrap`}
                   >
                     {item.subtituloInferior}
                   </span>
@@ -186,7 +177,7 @@ export default function Sponsors({
   return (
     <section
       aria-label="Auspiciadores oficiales y alianzas estratégicas"
-      className="bg-white py-[48px] border-t border-line"
+      className="bg-white py-[40px] min-[901px]:py-[48px] border-t border-line"
     >
       {contenido}
     </section>
