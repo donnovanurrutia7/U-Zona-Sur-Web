@@ -14,6 +14,7 @@ const BLOQUES_RESPALDO = [
     subtituloInferior: 'U DE CHILE ZONA SUR',
     logoUrl: '/assets/escudo-escuela-oficial.png',
     urlWeb: '',
+    esLogoOscuro: false,
   },
   {
     id: 2,
@@ -22,6 +23,7 @@ const BLOQUES_RESPALDO = [
     subtituloInferior: 'BY U DE CHILE ZONA SUR',
     logoUrl: '/assets/logo-cfyp-blanco.png',
     urlWeb: '/programas/detalle?slug=cfyp',
+    esLogoOscuro: false,
   },
   {
     id: 3,
@@ -30,6 +32,7 @@ const BLOQUES_RESPALDO = [
     subtituloInferior: '',
     logoUrl: '/assets/sponsor-atrain.png',
     urlWeb: 'https://www.instagram.com/trainchile/',
+    esLogoOscuro: true,
   },
   {
     id: 4,
@@ -38,6 +41,7 @@ const BLOQUES_RESPALDO = [
     subtituloInferior: '',
     logoUrl: '/assets/sponsor-roergep.png',
     urlWeb: 'https://www.cerdep.cl',
+    esLogoOscuro: false,
   },
   {
     id: 5,
@@ -46,6 +50,7 @@ const BLOQUES_RESPALDO = [
     subtituloInferior: '',
     logoUrl: '/assets/sponsor-terrassa.png',
     urlWeb: 'https://www.experienceterrassa.com',
+    esLogoOscuro: false,
   },
   {
     id: 6,
@@ -54,6 +59,7 @@ const BLOQUES_RESPALDO = [
     subtituloInferior: '',
     logoUrl: '/assets/logo-fp-blanco.png',
     urlWeb: '/historia',
+    esLogoOscuro: true,
   },
 ];
 
@@ -63,50 +69,79 @@ export default function Sponsors({
 }: SponsorsProps) {
   const items =
     auspiciadores.length > 0
-      ? auspiciadores.map((item, idx) => ({
-          id: item.documentId || item.id,
-          etiquetaSuperior: item.etiquetaSuperior?.trim() || '',
-          nombre: item.nombre,
-          subtituloInferior: item.subtituloInferior?.trim() || '',
-          logoUrl: getStrapiMediaUrl(
-            item.logo,
-            BLOQUES_RESPALDO[idx]?.logoUrl || '/assets/sponsor-atrain.png'
-          ),
-          urlWeb: item.url?.trim() || '',
-        }))
+      ? auspiciadores.map((item, idx) => {
+          const nombreLower = (item.nombre || '').toLowerCase();
+          const esOscuro =
+            nombreLower.includes('train') ||
+            nombreLower.includes('fútbol producciones') ||
+            nombreLower.includes('futbol producciones');
+
+          return {
+            id: item.documentId || item.id,
+            etiquetaSuperior: item.etiquetaSuperior?.trim() || '',
+            nombre: item.nombre,
+            subtituloInferior: item.subtituloInferior?.trim() || '',
+            logoUrl: getStrapiMediaUrl(
+              item.logo,
+              BLOQUES_RESPALDO[idx]?.logoUrl || '/assets/sponsor-atrain.png'
+            ),
+            urlWeb: item.url?.trim() || '',
+            esLogoOscuro: esOscuro,
+          };
+        })
       : BLOQUES_RESPALDO;
+
+  const textColor = embeddedInFooter ? 'text-white' : 'text-navy';
+
+  const getLogoClassName = (esLogoOscuro: boolean) => {
+    const base =
+      'max-h-[68px] min-[901px]:max-h-[78px] max-w-[135px] min-[901px]:max-w-[155px] w-auto object-contain transition-transform duration-200 group-hover:scale-105';
+
+    if (embeddedInFooter) {
+      // Fondo azul marino: si el logo es oscuro (Train, FP), lo pasamos a blanco
+      return esLogoOscuro ? `${base} brightness-0 invert` : base;
+    }
+
+    // Fondo blanco (sección de arriba): si el logo es blanco (CFYP, Cerdep, Terrassa), lo pasamos a oscuro
+    if (esLogoOscuro) return base;
+    return `${base} drop-shadow-[0_1px_1px_rgba(6,31,98,0.45)]`;
+  };
 
   const contenido = (
     <div
       className={
         embeddedInFooter
-          ? 'border-b border-white/15 pb-[44px] mb-[44px]'
-          : 'w-[min(1240px,calc(100%-44px))] mx-auto'
+          ? 'border-b border-white/15 pb-[40px] mb-[40px] overflow-x-auto'
+          : 'w-[min(1240px,calc(100%-44px))] mx-auto overflow-x-auto'
       }
     >
-      <div className="grid grid-cols-2 sm:grid-cols-3 min-[901px]:grid-cols-6 gap-x-[24px] gap-y-[36px] items-stretch">
+      <div className="grid grid-cols-6 min-w-[780px] gap-x-[16px] min-[901px]:gap-x-[24px] items-stretch">
         {items.map((item) => {
           const inner = (
             <div className="h-full flex flex-col items-center justify-between text-center">
-              <div className="min-h-[20px] flex items-center justify-center mb-[12px]">
+              <div className="min-h-[18px] flex items-center justify-center mb-[10px]">
                 {item.etiquetaSuperior && (
-                  <span className="text-white text-[10.5px] font-extrabold tracking-[1.4px] uppercase whitespace-nowrap">
+                  <span
+                    className={`${textColor} text-[9.5px] min-[901px]:text-[10.5px] font-extrabold tracking-[1.2px] uppercase whitespace-nowrap`}
+                  >
                     {item.etiquetaSuperior}
                   </span>
                 )}
               </div>
 
-              <div className="h-[88px] flex items-center justify-center my-auto">
+              <div className="h-[80px] flex items-center justify-center my-auto px-[4px]">
                 <img
                   src={item.logoUrl}
                   alt={item.nombre}
-                  className="max-h-[82px] max-w-[165px] w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                  className={getLogoClassName(item.esLogoOscuro)}
                 />
               </div>
 
-              <div className="min-h-[20px] flex items-center justify-center mt-[12px]">
+              <div className="min-h-[18px] flex items-center justify-center mt-[10px]">
                 {item.subtituloInferior && (
-                  <span className="text-white text-[10.5px] font-extrabold tracking-[1.3px] uppercase whitespace-nowrap">
+                  <span
+                    className={`${textColor} text-[9.5px] min-[901px]:text-[10.5px] font-extrabold tracking-[1.2px] uppercase whitespace-nowrap`}
+                  >
                     {item.subtituloInferior}
                   </span>
                 )}
@@ -140,7 +175,7 @@ export default function Sponsors({
   return (
     <section
       aria-label="Auspiciadores oficiales y alianzas estratégicas"
-      className="bg-navy py-[54px] border-t border-white/10"
+      className="bg-white py-[48px] border-t border-line"
     >
       {contenido}
     </section>
