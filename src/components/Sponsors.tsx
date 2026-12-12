@@ -117,7 +117,7 @@ export default function Sponsors({
           : 'w-[min(1240px,calc(100%-44px))] mx-auto'
       }
     >
-      <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 min-[901px]:grid-cols-6 gap-y-[32px] min-[901px]:gap-y-0 gap-x-[20px] min-[901px]:gap-x-[24px] items-stretch">
+      <div className="grid grid-cols-2 lg:grid-cols-6 gap-y-[32px] lg:gap-y-0 gap-x-[20px] lg:gap-x-[24px] items-stretch">
         {items.map((item) => {
           const inner = (
             <div className="h-full flex flex-col items-center justify-between text-center px-2">
