@@ -103,9 +103,13 @@ export default function Sponsors({
     const nombreLower = nombre.toLowerCase();
     const esEscudoColor =
       nombreLower.includes('escuela') || nombreLower.includes('universidad');
-
+    
     if (esLogoOscuro || esEscudoColor) return base;
     return `${base} brightness-0`;
+  };
+  const isEscudoU = (nombre: string) => {
+    const n = nombre.toLowerCase();
+    return n.includes('escuela') || n.includes('universidad');
   };
 
   const contenido = (
@@ -130,7 +134,13 @@ export default function Sponsors({
                 )}
               </div>
 
-              <div className="h-[80px] flex items-center justify-center my-auto px-[4px]">
+              <div
+                className={`h-[80px] flex items-center justify-center my-auto px-[4px] ${
+                  !embeddedInFooter && isEscudoU(item.nombre)
+                    ? 'w-[80px] rounded-full bg-navy p-[6px] shadow-sm'
+                    : ''
+                }`}
+              >
                 <img
                   src={item.logoUrl}
                   alt={item.nombre}
