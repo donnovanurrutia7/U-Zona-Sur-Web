@@ -3,90 +3,150 @@ import { getStrapiMediaUrl } from '@/lib/strapi';
 
 interface SponsorsProps {
   auspiciadores?: Auspiciador[];
+  embeddedInFooter?: boolean;
 }
 
-const DEFAULT_SPONSORS = [
+const BLOQUES_IMAGEN = [
   {
-    id: 1,
+    key: 'escuela-u',
+    etiquetaSuperior: '',
+    nombre: 'Escuela Oficial Club Universidad de Chile',
+    subtituloInferior: 'U DE CHILE ZONA SUR',
+    fallbackLogo: '/assets/escudo-escuela-oficial.png',
+    urlWeb: '',
+  },
+  {
+    key: 'cfyp',
+    etiquetaSuperior: '',
+    nombre: 'CFYP Zona Sur',
+    subtituloInferior: 'BY U DE CHILE ZONA SUR',
+    fallbackLogo: '/assets/logo-cfyp-blanco.png',
+    urlWeb: '/programas/detalle?slug=cfyp',
+  },
+  {
+    key: 'train',
+    etiquetaSuperior: 'AUSPICIADOR OFICIAL',
     nombre: 'TRAIN',
+    subtituloInferior: '',
     fallbackLogo: '/assets/sponsor-atrain.png',
     urlWeb: 'https://www.instagram.com/trainchile/',
   },
   {
-    id: 2,
+    key: 'cerdep',
+    etiquetaSuperior: 'COLABORADOR OFICIAL',
     nombre: 'CERDEP',
+    subtituloInferior: '',
     fallbackLogo: '/assets/sponsor-roergep.png',
     urlWeb: 'https://www.cerdep.cl',
   },
   {
-    id: 3,
-    nombre: 'EXPERIENCE TERRASSA',
+    key: 'terrassa',
+    etiquetaSuperior: 'ALIANZA DEPORTIVA',
+    nombre: 'EXPERIENCIA TERRASSA',
+    subtituloInferior: '',
     fallbackLogo: '/assets/sponsor-terrassa.png',
     urlWeb: 'https://www.experienceterrassa.com',
   },
+  {
+    key: 'fp',
+    etiquetaSuperior: 'PRODUCE Y ORGANIZA',
+    nombre: 'Fútbol Producciones Zona Sur',
+    subtituloInferior: '',
+    fallbackLogo: '/assets/logo-fp-blanco.png',
+    urlWeb: '/historia',
+  },
 ];
 
-export default function Sponsors({ auspiciadores = [] }: SponsorsProps) {
-  const items =
-    auspiciadores.length > 0
-      ? auspiciadores.map((item, idx) => ({
-          id: item.documentId || item.id,
-          nombre: item.nombre,
-          logoUrl: getStrapiMediaUrl(
-            item.logo,
-            DEFAULT_SPONSORS[idx]?.fallbackLogo || '/assets/sponsor-atrain.png'
-          ),
-          urlWeb: item.url?.trim() || DEFAULT_SPONSORS[idx]?.urlWeb || '',
-        }))
-      : DEFAULT_SPONSORS.map((s) => ({
-          id: s.id,
-          nombre: s.nombre,
-          logoUrl: s.fallbackLogo,
-          urlWeb: s.urlWeb,
-        }));
+export default function Sponsors({
+  auspiciadores = [],
+  embeddedInFooter = false,
+}: SponsorsProps) {
+  const items = BLOQUES_IMAGEN.map((bloque) => {
+    const matchStrapi = auspiciadores.find((a) =>
+      a.nombre?.toLowerCase().includes(bloque.nombre.toLowerCase())
+    );
+
+    return {
+      ...bloque,
+      logoUrl: matchStrapi?.logo
+        ? getStrapiMediaUrl(matchStrapi.logo, bloque.fallbackLogo)
+        : bloque.fallbackLogo,
+      urlWeb: matchStrapi?.url?.trim() || bloque.urlWeb,
+    };
+  });
+
+  const contenido = (
+    <div
+      className={
+        embeddedInFooter
+          ? 'border-b border-white/15 pb-[44px] mb-[44px]'
+          : 'w-[min(1240px,calc(100%-44px))] mx-auto'
+      }
+    >
+      <div className="grid grid-cols-2 sm:grid-cols-3 min-[901px]:grid-cols-6 gap-x-[24px] gap-y-[36px] items-stretch">
+        {items.map((item) => {
+          const inner = (
+            <div className="h-full flex flex-col items-center justify-between text-center">
+              {/* Espacio superior reservado para alinear todos los logos al centro */}
+              <div className="min-h-[20px] flex items-center justify-center mb-[12px]">
+                {item.etiquetaSuperior && (
+                  <span className="text-white text-[10.5px] font-extrabold tracking-[1.4px] uppercase whitespace-nowrap">
+                    {item.etiquetaSuperior}
+                  </span>
+                )}
+              </div>
+
+              {/* Contenedor del logotipo */}
+              <div className="h-[88px] flex items-center justify-center my-auto">
+                <img
+                  src={item.logoUrl}
+                  alt={item.nombre}
+                  className="max-h-[82px] max-w-[165px] w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                />
+              </div>
+
+              {/* Espacio inferior para los escudos institucionales */}
+              <div className="min-h-[20px] flex items-center justify-center mt-[12px]">
+                {item.subtituloInferior && (
+                  <span className="text-white text-[10.5px] font-extrabold tracking-[1.3px] uppercase whitespace-nowrap">
+                    {item.subtituloInferior}
+                  </span>
+                )}
+              </div>
+            </div>
+          );
+
+          return item.urlWeb ? (
+            <a
+              key={item.key}
+              href={item.urlWeb}
+              target={item.urlWeb.startsWith('http') ? '_blank' : undefined}
+              rel={item.urlWeb.startsWith('http') ? 'noopener noreferrer' : undefined}
+              title={item.nombre}
+              className="group no-underline block"
+            >
+              {inner}
+            </a>
+          ) : (
+            <div key={item.key} className="group">
+              {inner}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  if (embeddedInFooter) {
+    return contenido;
+  }
 
   return (
     <section
       aria-label="Auspiciadores oficiales y alianzas estratégicas"
-      className="py-[28px] bg-[#f5f7fb] border-b border-[#e2e8f0]"
+      className=" border-t border-white/10"
     >
-      <div className="w-[min(1180px,calc(100%-44px))] mx-auto text-center">
-        <p className="text-navy/70 font-extrabold text-[11px] tracking-[0.16em] uppercase mb-[18px]">
-          Auspiciadores Oficiales y Alianzas Estratégicas
-        </p>
-
-        <div className="flex flex-wrap items-center justify-center gap-[32px] min-[651px]:gap-[56px]">
-          {items.map((sponsor) => {
-            const img = (
-              <img
-                src={sponsor.logoUrl}
-                alt={sponsor.nombre}
-                className="max-h-[38px] w-auto object-contain grayscale group-hover:grayscale-0 transition-all duration-200"
-              />
-            );
-
-            return sponsor.urlWeb ? (
-              <a
-                key={sponsor.id}
-                href={sponsor.urlWeb}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={`Ir al sitio de ${sponsor.nombre}`}
-                className="group flex items-center justify-center h-[42px] opacity-85 hover:opacity-100 hover:scale-105 transition-all"
-              >
-                {img}
-              </a>
-            ) : (
-              <div
-                key={sponsor.id}
-                className="group flex items-center justify-center h-[42px] opacity-85 hover:opacity-100 transition-opacity"
-              >
-                {img}
-              </div>
-            );
-          })}
-        </div>
-      </div>
+      {contenido}
     </section>
   );
 }

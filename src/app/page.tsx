@@ -72,7 +72,6 @@ export default async function HomePage() {
       <Navbar config={globalConfig} />
       <main>
         <Hero data={heroData} />
-        <Sponsors auspiciadores={listaAuspiciadores} />
         <PromoStrip data={promoData} />
         <Nosotros data={nosotrosData} />
         <Noticias noticias={listaNoticias} />
@@ -81,6 +80,7 @@ export default async function HomePage() {
         <Galeria items={galeriaItems} />
         <Sedes sedes={listaSedes} />
         <InscripcionForm sedes={listaSedes} programas={listaProgramas} />
+        <Sponsors auspiciadores={listaAuspiciadores} />
       </main>
       <Footer config={globalConfig} />
     </>

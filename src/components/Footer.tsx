@@ -1,11 +1,13 @@
-import { GlobalConfig } from '@/types/strapi';
+import { Auspiciador, GlobalConfig } from '@/types/strapi';
 import { getStrapiMediaUrl } from '@/lib/strapi';
+import Sponsors from '@/components/Sponsors';
 
 interface FooterProps {
   config: GlobalConfig;
+  auspiciadores?: Auspiciador[];
 }
 
-export default function Footer({ config }: FooterProps) {
+export default function Footer({ config, auspiciadores = [] }: FooterProps) {
   const logoSrc = getStrapiMediaUrl(config.logoHeader, '/assets/logo-header.webp');
 
   return (
@@ -33,6 +35,8 @@ export default function Footer({ config }: FooterProps) {
 
       <footer className="bg-navy text-white pt-[55px] pb-[25px]">
         <div className="w-[min(1180px,calc(100%-44px))] mx-auto">
+          <Sponsors auspiciadores={auspiciadores} embeddedInFooter />
+          
           <div className="grid grid-cols-1 min-[651px]:grid-cols-[1.2fr_1fr_1fr] gap-[20px] min-[651px]:gap-[25px] min-[901px]:gap-[50px] pb-[40px]">
             <div>
               <img
