@@ -1,5 +1,6 @@
 import { Auspiciador, GlobalConfig } from '@/types/strapi';
 import { getStrapiMediaUrl } from '@/lib/strapi';
+import { fetchStrapi } from '@/lib/strapi-server';
 import Sponsors from '@/components/Sponsors';
 
 interface FooterProps {
@@ -7,8 +8,13 @@ interface FooterProps {
   auspiciadores?: Auspiciador[];
 }
 
-export default function Footer({ config, auspiciadores = [] }: FooterProps) {
+export default async function Footer({ config, auspiciadores }: FooterProps) {
   const logoSrc = getStrapiMediaUrl(config.logoHeader, '/assets/logo-header.webp');
+
+  const listaAuspiciadores =
+    auspiciadores && auspiciadores.length > 0
+      ? auspiciadores
+      : await fetchStrapi<Auspiciador[]>('/auspiciadors?populate=*&sort=orden:asc', []);
 
   return (
     <>
@@ -35,8 +41,8 @@ export default function Footer({ config, auspiciadores = [] }: FooterProps) {
 
       <footer className="bg-navy text-white pt-[55px] pb-[25px]">
         <div className="w-[min(1180px,calc(100%-44px))] mx-auto">
-          <Sponsors auspiciadores={auspiciadores} embeddedInFooter />
-          
+          <Sponsors auspiciadores={listaAuspiciadores} embeddedInFooter />
+
           <div className="grid grid-cols-1 min-[651px]:grid-cols-[1.2fr_1fr_1fr] gap-[20px] min-[651px]:gap-[25px] min-[901px]:gap-[50px] pb-[40px]">
             <div>
               <img
@@ -69,19 +75,19 @@ export default function Footer({ config, auspiciadores = [] }: FooterProps) {
                 EXPLORA
               </h4>
               <p className="text-[12px] text-[#c4cde0] leading-[2] m-0">
-                <a href="#programas" className="hover:text-white">
+                <a href="/#programas" className="hover:text-white">
                   Nuestros programas
                 </a>
                 <br />
-                <a href="#sedes" className="hover:text-white">
+                <a href="/#sedes" className="hover:text-white">
                   Nuestras sedes
                 </a>
                 <br />
-                <a href="#proyeccion" className="hover:text-white">
+                <a href="/#proyeccion" className="hover:text-white">
                   Proyección deportiva
                 </a>
                 <br />
-                <a href="#noticias" className="hover:text-white">
+                <a href="/noticias" className="hover:text-white">
                   Noticias y actividades
                 </a>
               </p>
