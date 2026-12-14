@@ -32,7 +32,7 @@ export default function RootLayout({
     <html lang="es" className={`${barlowCondensed.variable} ${manrope.variable}`}>
       <body className="font-sans antialiased">
         {children}
-        <div className="fixed bottom-5 right-5 z-50 flex flex-col items-center gap-3">
+        <div className="fixed right-[18px] bottom-[18px] min-[651px]:right-[26px] min-[651px]:bottom-[26px] z-50 flex flex-col items-center gap-3">
           <WhatsAppFloat />
           <ScrollToTopButton />
         </div>

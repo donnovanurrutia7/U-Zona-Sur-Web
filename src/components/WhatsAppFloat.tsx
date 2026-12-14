@@ -20,7 +20,7 @@ export default function WhatsAppFloat({ config }: WhatsAppFloatProps) {
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"
       title="Escríbenos por WhatsApp"
-      className="fixed right-[18px] bottom-[18px] min-[651px]:right-[26px] min-[651px]:bottom-[26px] z-50 flex items-center justify-center w-[56px] h-[56px] rounded-full bg-[#25D366] text-white shadow-[0_8px_25px_rgba(37,211,102,0.4)] hover:bg-[#1ebe5d] hover:scale-105 transition-all duration-200"
+      className="flex items-center justify-center w-[56px] h-[56px] rounded-full bg-[#25D366] text-white shadow-[0_8px_25px_rgba(37,211,102,0.4)] hover:bg-[#1ebe5d] hover:scale-105 transition-all duration-200"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
