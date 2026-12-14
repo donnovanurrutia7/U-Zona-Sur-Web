@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Barlow_Condensed, Manrope } from 'next/font/google';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
+import ScrollToTopButton from '@/components/ScrollToTopButton';
 import './globals.css';
 
 
@@ -31,7 +32,10 @@ export default function RootLayout({
     <html lang="es" className={`${barlowCondensed.variable} ${manrope.variable}`}>
       <body className="font-sans antialiased">
         {children}
-        <WhatsAppFloat />
+        <div className="fixed bottom-5 right-5 z-50 flex flex-col items-center gap-3">
+          <WhatsAppFloat />
+          <ScrollToTopButton />
+        </div>
       </body>
     </html>
   );
