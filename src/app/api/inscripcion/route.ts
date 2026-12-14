@@ -5,7 +5,7 @@ const STRAPI_URL =
   process.env.STRAPI_URL ||
   process.env.NEXT_PUBLIC_STRAPI_URL ||
   'http://localhost:1337';
-const DESTINO_CORREO = 'cric33.beeger@gmail.com';
+const DESTINO_CORREO = 'jefetecnicoescuelasudechile@gmail.com';
 
 export async function POST(request: Request) {
   try {
