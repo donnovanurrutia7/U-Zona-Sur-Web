@@ -59,22 +59,32 @@ function getYoutubeThumbnail(url?: string): string | null {
 export default function Galeria({ items }: GaleriaProps) {
   const fotosAMostrar =
     items && items.length > 0
-      ? items.slice(0, 6).map((item, idx) => {
-          const media = Array.isArray(item.archivo) ? item.archivo[0] : item.archivo;
-          const archivoUrl = media?.url ? getStrapiMediaUrl(media, '') : '';
-          const esVideoSubido =
-            Boolean(media?.mime?.startsWith('video/')) ||
-            /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(archivoUrl);
-          const ytThumb = getYoutubeThumbnail(item.videoUrl);
-          const fallback = ytThumb || FOTOS_GALERIA[idx % FOTOS_GALERIA.length].src;
+      ? items
+          .flatMap((item) => {
+            const archivos = Array.isArray(item.archivo)
+              ? item.archivo.length > 0
+                ? item.archivo
+                : [undefined]
+              : [item.archivo];
 
-          return {
-            src: esVideoSubido ? fallback : getStrapiMediaUrl(media, fallback),
-            titulo: item.titulo,
-            categoria: (item.categoria || 'GALERÍA').toUpperCase(),
-            videoUrl: item.videoUrl?.trim() || (esVideoSubido ? archivoUrl : ''),
-          };
-        })
+            return archivos.map((media) => ({ item, media }));
+          })
+          .slice(0, 6)
+          .map(({ item, media }, idx) => {
+            const archivoUrl = media?.url ? getStrapiMediaUrl(media, '') : '';
+            const esVideoSubido =
+              Boolean(media?.mime?.startsWith('video/')) ||
+              /\.(mp4|webm|ogg|mov)(\?.*)?\$/i.test(archivoUrl);
+            const ytThumb = getYoutubeThumbnail(item.videoUrl);
+            const fallback = ytThumb || FOTOS_GALERIA[idx % FOTOS_GALERIA.length].src;
+
+            return {
+              src: esVideoSubido ? fallback : getStrapiMediaUrl(media, fallback),
+              titulo: item.titulo,
+              categoria: (item.categoria || 'GALERÍA').toUpperCase(),
+              videoUrl: item.videoUrl?.trim() || (esVideoSubido ? archivoUrl : ''),
+            };
+          })
       : FOTOS_GALERIA;
 
   const [indiceActivo, setIndiceActivo] = useState<number | null>(null);

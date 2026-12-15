@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { getStrapiMediaUrl } from '@/lib/strapi';
-import { GaleriaItem } from '@/types/strapi';
+import { GaleriaItem, StrapiMedia } from '@/types/strapi';
 import VideoPlayer from '@/components/VideoPlayer';
 
 const CATEGORIAS = [
@@ -67,15 +67,32 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
     });
   }, [items, categoriaActiva, sedeActiva, programaActivo]);
 
+  // Expande cada GaleriaItem para mostrar todas las fotos cuando archivo es múltiple
+  const tarjetasFiltradas = useMemo(() => {
+    return itemsFiltrados.flatMap((item) => {
+      const archivos = Array.isArray(item.archivo)
+        ? item.archivo.length > 0
+          ? item.archivo
+          : [undefined]
+        : [item.archivo];
+
+      return archivos.map((media, mediaIdx) => ({
+        key: `${item.documentId || item.id}-${media?.id ?? mediaIdx}`,
+        item,
+        media,
+      }));
+    });
+  }, [itemsFiltrados]);
+
   const irAnterior = () => {
     setIndiceModal((prev) =>
-      prev === null ? null : (prev - 1 + itemsFiltrados.length) % itemsFiltrados.length
+      prev === null ? null : (prev - 1 + tarjetasFiltradas.length) % tarjetasFiltradas.length
     );
   };
 
   const irSiguiente = () => {
     setIndiceModal((prev) =>
-      prev === null ? null : (prev + 1) % itemsFiltrados.length
+      prev === null ? null : (prev + 1) % tarjetasFiltradas.length
     );
   };
 
@@ -88,10 +105,9 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [indiceModal, itemsFiltrados.length]);
+  }, [indiceModal, tarjetasFiltradas.length]);
 
-  const resolverMedia = (item: GaleriaItem, idx: number) => {
-    const media = Array.isArray(item.archivo) ? item.archivo[0] : item.archivo;
+  const resolverMedia = (item: GaleriaItem, media: StrapiMedia | undefined, idx: number) => {
     const archivoUrl = media?.url ? getStrapiMediaUrl(media, '') : '';
     const esArchivoVideo =
       Boolean(media?.mime?.startsWith('video/')) ||
@@ -105,9 +121,12 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
     return { thumbUrl, videoSource, esArchivoVideo, archivoUrl };
   };
 
-  const itemModal = indiceModal !== null ? itemsFiltrados[indiceModal] : null;
+  const tarjetaModal = indiceModal !== null ? tarjetasFiltradas[indiceModal] : null;
+  const itemModal = tarjetaModal?.item ?? null;
   const modalMedia =
-    itemModal && indiceModal !== null ? resolverMedia(itemModal, indiceModal) : null;
+    tarjetaModal && indiceModal !== null
+      ? resolverMedia(tarjetaModal.item, tarjetaModal.media, indiceModal)
+      : null;
 
   return (
     <>
@@ -200,7 +219,7 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
       )}
 
       {/* Grilla de resultados */}
-      {itemsFiltrados.length === 0 ? (
+      {tarjetasFiltradas.length === 0 ? (
         <div className="bg-surface border border-line rounded-[12px] p-[40px] text-center">
           <p className="text-[#5e6a7e] text-[15px] m-0">
             No hay fotos o videos publicados con esta combinación de filtros.
@@ -208,11 +227,15 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 min-[901px]:grid-cols-3 gap-[20px]">
-          {itemsFiltrados.map((item, idx) => {
-            const { thumbUrl, videoSource, esArchivoVideo, archivoUrl } = resolverMedia(item, idx);
+          {tarjetasFiltradas.map(({ key, item, media }, idx) => {
+            const { thumbUrl, videoSource, esArchivoVideo, archivoUrl } = resolverMedia(
+              item,
+              media,
+              idx
+            );
             return (
               <article
-                key={item.documentId || item.id}
+                key={key}
                 className="group bg-surface border border-line rounded-[12px] overflow-hidden shadow-sm"
               >
                 <button
@@ -300,7 +323,7 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
                 />
               )}
 
-              {itemsFiltrados.length > 1 && (
+              {tarjetasFiltradas.length > 1 && (
                 <>
                   <button
                     type="button"
@@ -327,7 +350,7 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
                 <span className="text-[#ff6267] text-[10px] font-black uppercase tracking-[1.2px] block">
                   {itemModal.categoria}
                   {itemModal.sede?.nombre ? ` · SEDE ${itemModal.sede.nombre}` : ''}
-                  {` · ${indiceModal + 1} / ${itemsFiltrados.length}`}
+                  {` · ${indiceModal + 1} / ${tarjetasFiltradas.length}`}
                 </span>
                 <span className="font-display text-[22px] uppercase">{itemModal.titulo}</span>
               </div>
