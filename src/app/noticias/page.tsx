@@ -6,6 +6,12 @@ import { DEFAULT_GLOBAL_CONFIG, DEFAULT_NOTICIAS } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
+const FALLBACK_IMAGES = [
+  '/assets/image_02a5ee.jpg',
+  '/assets/gira-argentina-escuela.jpeg',
+  '/assets/promocion-matricula-gratis.jpeg',
+];
+
 export default async function NoticiasPage() {
   const [globalConfig, noticias] = await Promise.all([
     fetchStrapi<GlobalConfig>('/global-config?populate=*', DEFAULT_GLOBAL_CONFIG),
@@ -39,23 +45,30 @@ export default async function NoticiasPage() {
           </div>
 
           <div className="grid grid-cols-1 min-[651px]:grid-cols-2 min-[901px]:grid-cols-3 gap-[22px]">
-            {lista.map((noticia) => {
+            {lista.map((noticia, idx) => {
               const slugParam = noticia.slug || noticia.documentId || String(noticia.id);
               const href = `/noticias/detalle?slug=${encodeURIComponent(slugParam)}`;
-              const imgUrl = getStrapiMediaUrl(noticia.imagen, '/assets/image_02a5ee.jpg');
+              const fallbackImg = FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length];
+              const imgUrl = getStrapiMediaUrl(noticia.imagen, fallbackImg);
 
               return (
                 <Link
                   key={noticia.documentId || noticia.id}
                   href={href}
-                  className="group bg-white rounded-[12px] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col no-underline border border-[#e2e8f0]/60"
+                  className="group bg-white rounded-[12px] overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-[3px] transition-all duration-200 flex flex-col no-underline border border-[#e2e8f0]/60"
                 >
-                  <div className="relative h-[220px] bg-navy overflow-hidden">
+                  <div className="relative w-full aspect-[4/3] bg-navy overflow-hidden flex items-center justify-center">
                     <img
-                    src={imgUrl}
-                    alt={noticia.titulo}
-                    className="w-full h-full object-cover object-center block group-hover:scale-105 transition-transform duration-300"
-                  />
+                      src={imgUrl}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-40 pointer-events-none"
+                    />
+                    <img
+                      src={imgUrl}
+                      alt={noticia.titulo}
+                      className="relative z-10 w-full h-full object-contain block group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
 
                   <div className="p-[22px] flex flex-col flex-1">
