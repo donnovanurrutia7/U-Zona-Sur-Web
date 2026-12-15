@@ -153,7 +153,7 @@ export default function InscripcionForm({ sedes, programas }: InscripcionFormPro
                     required
                     type="date"
                     min="1940-01-01"
-                    max={new Date().toISOString().split('T')[0]}
+                    max="2026-12-31"
                     value={formData.fechaNacimiento}
                     onChange={(e) =>
                       setFormData({ ...formData, fechaNacimiento: e.target.value })
