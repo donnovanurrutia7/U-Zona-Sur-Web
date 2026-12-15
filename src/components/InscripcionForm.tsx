@@ -10,25 +10,22 @@ interface InscripcionFormProps {
 
 export default function InscripcionForm({ sedes, programas }: InscripcionFormProps) {
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState(
-    'Campos obligatorios. Nuestro equipo administrativo recibirá tu solicitud de inmediato.'
-  );
 
   const [formData, setFormData] = useState({
     nombreJugador: '',
-    anioNacimiento: '',
+    fechaNacimiento: '',
     nombreApoderado: '',
     telefono: '',
     correo: '',
     sede: '',
     programa: '',
+    solicitaClasePrueba: false,
     aceptaPrivacidad: false,
   });
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
-    setMessage('Enviando solicitud...');
 
     const sedeSeleccionada = sedes.find(
       (s) => (s.documentId || String(s.id)) === formData.sede
@@ -56,24 +53,25 @@ export default function InscripcionForm({ sedes, programas }: InscripcionFormPro
       const data = await res.json();
 
       if (!res.ok) {
-        setMessage(data.error || 'No se pudo enviar la solicitud. Intenta nuevamente.');
+        alert(data.error || 'No se pudo enviar la solicitud. Intenta nuevamente.');
       } else {
-        setMessage(
-          '¡Gracias! Tu solicitud fue enviada correctamente. Nuestro equipo te contactará pronto.'
+        alert(
+          '¡Inscripción realizada con éxito! Nuestro equipo se pondrá en contacto contigo pronto.'
         );
         setFormData({
           nombreJugador: '',
-          anioNacimiento: '',
+          fechaNacimiento: '',
           nombreApoderado: '',
           telefono: '',
           correo: '',
           sede: '',
           programa: '',
+          solicitaClasePrueba: false,
           aceptaPrivacidad: false,
         });
       }
     } catch {
-      setMessage('Error de conexión. Verifica tu internet e intenta nuevamente.');
+      alert('Error de conexión. Verifica tu internet e intenta nuevamente.');
     } finally {
       setLoading(false);
     }
@@ -148,17 +146,18 @@ export default function InscripcionForm({ sedes, programas }: InscripcionFormPro
 
                 <div className="flex flex-col gap-[7px]">
                   <label htmlFor="birth" className="text-[10px] font-black text-[#536078]">
-                    AÑO DE NACIMIENTO *
+                    FECHA DE NACIMIENTO *
                   </label>
                   <input
                     id="birth"
                     required
-                    type="number"
-                    min={1940}
-                    max={2026}
-                    value={formData.anioNacimiento}
-                    onChange={(e) => setFormData({ ...formData, anioNacimiento: e.target.value })}
-                    placeholder="Ej. 2015"
+                    type="date"
+                    min="1940-01-01"
+                    max={new Date().toISOString().split('T')[0]}
+                    value={formData.fechaNacimiento}
+                    onChange={(e) =>
+                      setFormData({ ...formData, fechaNacimiento: e.target.value })
+                    }
                     className="border border-[#dce2ec] rounded-[6px] p-[13px] bg-white outline-none text-ink min-w-0 focus:border-navy"
                   />
                 </div>
@@ -249,33 +248,43 @@ export default function InscripcionForm({ sedes, programas }: InscripcionFormPro
                 </div>
               </div>
 
-              <label className="flex gap-[10px] items-start text-[10px] text-[#69758a] leading-[1.5] my-[18px] cursor-pointer">
-                <input
-                  type="checkbox"
-                  required
-                  checked={formData.aceptaPrivacidad}
-                  onChange={(e) =>
-                    setFormData({ ...formData, aceptaPrivacidad: e.target.checked })
-                  }
-                  className="mt-[2px]"
-                />
-                <span>
-                  Autorizo el contacto para gestionar esta solicitud y acepto la política de
-                  privacidad.
-                </span>
-              </label>
+              <div className="flex flex-col gap-[10px] my-[18px]">
+                <label className="flex gap-[10px] items-start text-[11px] font-semibold text-navy leading-[1.5] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={formData.solicitaClasePrueba}
+                    onChange={(e) =>
+                      setFormData({ ...formData, solicitaClasePrueba: e.target.checked })
+                    }
+                    className="mt-[2px]"
+                  />
+                  <span>Solicitar clase de prueba antes de confirmar matrícula.</span>
+                </label>
+
+                <label className="flex gap-[10px] items-start text-[10px] text-[#69758a] leading-[1.5] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={formData.aceptaPrivacidad}
+                    onChange={(e) =>
+                      setFormData({ ...formData, aceptaPrivacidad: e.target.checked })
+                    }
+                    className="mt-[2px]"
+                  />
+                  <span>
+                    Autorizo el contacto para gestionar esta solicitud y acepto la política de
+                    privacidad. *
+                  </span>
+                </label>
+              </div>
 
               <button
                 type="submit"
                 disabled={loading}
                 className="w-full inline-flex items-center justify-center gap-[10px] rounded-[7px] px-[21px] py-[15px] font-extrabold text-[13px] bg-red text-white hover:bg-red-hover hover:-translate-y-[2px] disabled:opacity-60 transition-all duration-200 cursor-pointer border-0"
               >
-                {loading ? 'ENVIANDO SOLICITUD...' : 'SOLICITAR MI CLASE DE PRUEBA ↗'}
+                {loading ? 'ENVIANDO INSCRIPCIÓN...' : 'INSCRIBIRSE ↗'}
               </button>
-
-              <div role="status" className="text-[12px] text-navy mt-[14px] leading-[1.5]">
-                {message}
-              </div>
             </form>
           </div>
         </div>
