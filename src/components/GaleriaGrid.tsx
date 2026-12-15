@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { getStrapiMediaUrl } from '@/lib/strapi';
-import { GaleriaItem, StrapiMedia } from '@/types/strapi';
+import { GaleriaItem } from '@/types/strapi';
 import VideoPlayer from '@/components/VideoPlayer';
 
 const CATEGORIAS = [
@@ -29,11 +29,19 @@ function getYoutubeThumbnail(url?: string): string | null {
   return match?.[1] ? `https://img.youtube.com/vi/${match[1]}/hqdefault.jpg` : null;
 }
 
+function getArchivos(item: GaleriaItem) {
+  if (Array.isArray(item.archivo)) {
+    return item.archivo.length > 0 ? item.archivo : [undefined];
+  }
+  return [item.archivo];
+}
+
 export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
   const [categoriaActiva, setCategoriaActiva] = useState('todas');
   const [sedeActiva, setSedeActiva] = useState('todas');
   const [programaActivo, setProgramaActivo] = useState('todos');
-  const [indiceModal, setIndiceModal] = useState<number | null>(null);
+  const [itemModalIdx, setItemModalIdx] = useState<number | null>(null);
+  const [fotoModalIdx, setFotoModalIdx] = useState(0);
 
   const sedesDisponibles = useMemo(() => {
     const nombres = new Set<string>();
@@ -67,47 +75,36 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
     });
   }, [items, categoriaActiva, sedeActiva, programaActivo]);
 
-  // Expande cada GaleriaItem para mostrar todas las fotos cuando archivo es múltiple
-  const tarjetasFiltradas = useMemo(() => {
-    return itemsFiltrados.flatMap((item) => {
-      const archivos = Array.isArray(item.archivo)
-        ? item.archivo.length > 0
-          ? item.archivo
-          : [undefined]
-        : [item.archivo];
-
-      return archivos.map((media, mediaIdx) => ({
-        key: `${item.documentId || item.id}-${media?.id ?? mediaIdx}`,
-        item,
-        media,
-      }));
-    });
-  }, [itemsFiltrados]);
+  const itemModal = itemModalIdx !== null ? itemsFiltrados[itemModalIdx] : null;
+  const archivosModal = itemModal ? getArchivos(itemModal) : [];
+  const totalFotosModal = archivosModal.length;
 
   const irAnterior = () => {
-    setIndiceModal((prev) =>
-      prev === null ? null : (prev - 1 + tarjetasFiltradas.length) % tarjetasFiltradas.length
-    );
+    if (totalFotosModal <= 1) return;
+    setFotoModalIdx((prev) => (prev - 1 + totalFotosModal) % totalFotosModal);
   };
 
   const irSiguiente = () => {
-    setIndiceModal((prev) =>
-      prev === null ? null : (prev + 1) % tarjetasFiltradas.length
-    );
+    if (totalFotosModal <= 1) return;
+    setFotoModalIdx((prev) => (prev + 1) % totalFotosModal);
   };
 
   useEffect(() => {
-    if (indiceModal === null) return;
+    if (itemModalIdx === null) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft') irAnterior();
       if (e.key === 'ArrowRight') irSiguiente();
-      if (e.key === 'Escape') setIndiceModal(null);
+      if (e.key === 'Escape') setItemModalIdx(null);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [indiceModal, tarjetasFiltradas.length]);
+  }, [itemModalIdx, totalFotosModal]);
 
-  const resolverMedia = (item: GaleriaItem, media: StrapiMedia | undefined, idx: number) => {
+  const resolverMedia = (
+    item: GaleriaItem,
+    media: ReturnType<typeof getArchivos>[number],
+    idx: number
+  ) => {
     const archivoUrl = media?.url ? getStrapiMediaUrl(media, '') : '';
     const esArchivoVideo =
       Boolean(media?.mime?.startsWith('video/')) ||
@@ -121,11 +118,10 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
     return { thumbUrl, videoSource, esArchivoVideo, archivoUrl };
   };
 
-  const tarjetaModal = indiceModal !== null ? tarjetasFiltradas[indiceModal] : null;
-  const itemModal = tarjetaModal?.item ?? null;
+  const mediaModalActual = archivosModal[fotoModalIdx] ?? archivosModal[0];
   const modalMedia =
-    tarjetaModal && indiceModal !== null
-      ? resolverMedia(tarjetaModal.item, tarjetaModal.media, indiceModal)
+    itemModal && itemModalIdx !== null
+      ? resolverMedia(itemModal, mediaModalActual, itemModalIdx)
       : null;
 
   return (
@@ -140,7 +136,7 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
               type="button"
               onClick={() => {
                 setCategoriaActiva(cat.id);
-                setIndiceModal(null);
+                setItemModalIdx(null);
               }}
               className={`px-[18px] py-[11px] rounded-[7px] text-[11px] font-black tracking-[1.2px] uppercase cursor-pointer transition-colors ${
                 activa
@@ -166,7 +162,7 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
               value={sedeActiva}
               onChange={(e) => {
                 setSedeActiva(e.target.value);
-                setIndiceModal(null);
+                setItemModalIdx(null);
               }}
               aria-label="Filtrar por sede"
               className="px-[14px] py-[10px] rounded-[7px] text-[12px] font-bold text-navy bg-surface border border-line cursor-pointer"
@@ -185,7 +181,7 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
               value={programaActivo}
               onChange={(e) => {
                 setProgramaActivo(e.target.value);
-                setIndiceModal(null);
+                setItemModalIdx(null);
               }}
               aria-label="Filtrar por programa"
               className="px-[14px] py-[10px] rounded-[7px] text-[12px] font-bold text-navy bg-surface border border-line cursor-pointer"
@@ -208,7 +204,7 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
                 setCategoriaActiva('todas');
                 setSedeActiva('todas');
                 setProgramaActivo('todos');
-                setIndiceModal(null);
+                setItemModalIdx(null);
               }}
               className="text-[11px] font-black uppercase text-red bg-transparent border-0 cursor-pointer hover:underline"
             >
@@ -219,7 +215,7 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
       )}
 
       {/* Grilla de resultados */}
-      {tarjetasFiltradas.length === 0 ? (
+      {itemsFiltrados.length === 0 ? (
         <div className="bg-surface border border-line rounded-[12px] p-[40px] text-center">
           <p className="text-[#5e6a7e] text-[15px] m-0">
             No hay fotos o videos publicados con esta combinación de filtros.
@@ -227,20 +223,24 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 min-[901px]:grid-cols-3 gap-[20px]">
-          {tarjetasFiltradas.map(({ key, item, media }, idx) => {
+          {itemsFiltrados.map((item, idx) => {
+            const archivos = getArchivos(item);
             const { thumbUrl, videoSource, esArchivoVideo, archivoUrl } = resolverMedia(
               item,
-              media,
+              archivos[0],
               idx
             );
             return (
               <article
-                key={key}
+                key={item.documentId || item.id}
                 className="group bg-surface border border-line rounded-[12px] overflow-hidden shadow-sm"
               >
                 <button
                   type="button"
-                  onClick={() => setIndiceModal(idx)}
+                  onClick={() => {
+                    setItemModalIdx(idx);
+                    setFotoModalIdx(0);
+                  }}
                   className="relative w-full p-0 border-0 bg-navy aspect-[4/3] cursor-pointer block overflow-hidden"
                 >
                   {esArchivoVideo && !item.videoUrl ? (
@@ -257,6 +257,12 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
                       alt={item.titulo}
                       className="w-full h-full object-cover object-top block group-hover:scale-105 transition-transform duration-300"
                     />
+                  )}
+
+                  {archivos.length > 1 && (
+                    <span className="absolute top-[12px] right-[12px] bg-navy/85 text-white text-[10px] font-black tracking-[1px] uppercase px-[9px] py-[4px] rounded-[5px]">
+                      {archivos.length} FOTOS
+                    </span>
                   )}
 
                   {videoSource && (
@@ -302,10 +308,10 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
         </div>
       )}
 
-      {/* Visor Modal */}
-      {itemModal && modalMedia && indiceModal !== null && (
+      {/* Visor Modal (recorre las fotos de la publicación seleccionada) */}
+      {itemModal && modalMedia && itemModalIdx !== null && (
         <div
-          onClick={() => setIndiceModal(null)}
+          onClick={() => setItemModalIdx(null)}
           className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-[16px] sm:p-[24px]"
         >
           <div
@@ -323,7 +329,7 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
                 />
               )}
 
-              {tarjetasFiltradas.length > 1 && (
+              {totalFotosModal > 1 && (
                 <>
                   <button
                     type="button"
@@ -350,13 +356,13 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
                 <span className="text-[#ff6267] text-[10px] font-black uppercase tracking-[1.2px] block">
                   {itemModal.categoria}
                   {itemModal.sede?.nombre ? ` · SEDE ${itemModal.sede.nombre}` : ''}
-                  {` · ${indiceModal + 1} / ${tarjetasFiltradas.length}`}
+                  {totalFotosModal > 1 ? ` · ${fotoModalIdx + 1} / ${totalFotosModal}` : ''}
                 </span>
                 <span className="font-display text-[22px] uppercase">{itemModal.titulo}</span>
               </div>
               <button
                 type="button"
-                onClick={() => setIndiceModal(null)}
+                onClick={() => setItemModalIdx(null)}
                 className="bg-red text-white border-0 rounded-[6px] px-[14px] py-[8px] text-[11px] font-black uppercase cursor-pointer shrink-0"
               >
                 CERRAR ✕
