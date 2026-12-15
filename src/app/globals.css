@@ -42,7 +42,7 @@
 
 @layer components {
   .btn-rojo {
-    @apply inline-flex items-center justify-center gap-[10px] rounded-[8px] px-[24px] py-[15px] font-extrabold text-[13px] tracking-[0.6px] uppercase text-white bg-gradient-to-b from-[#ef233c] to-[#c8102e] border-b-[3px] border-[#8f091f] shadow-[0_10px_22px_-5px_rgba(200,16,46,0.45)] hover:brightness-110 hover:-translate-y-[2px] active:translate-y-[1px] transition-all duration-200 cursor-pointer;
+    @apply inline-flex items-center justify-center gap-[10px] rounded-[8px] px-[24px] py-[15px] font-extrabold text-[13px] tracking-[0.6px] uppercase text-white bg-gradient-to-tr from-[#b80d28] via-red to-[#ff3b4e] shadow-[0_10px_25px_-4px_rgba(220,20,60,0.5),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:shadow-[0_14px_30px_-4px_rgba(220,20,60,0.65),inset_0_1px_1px_rgba(255,255,255,0.6)] hover:-translate-y-[2px] transition-all duration-200 cursor-pointer;
   }
 
   .btn-whatsapp {
