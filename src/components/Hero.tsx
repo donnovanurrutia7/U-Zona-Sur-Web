@@ -39,9 +39,9 @@ export default function Hero({ data }: HeroProps) {
           <div className="flex flex-col min-[651px]:flex-row items-stretch min-[651px]:items-center gap-[12px] flex-wrap">
             <a
               href="#inscripcion"
-              className="w-full min-[651px]:w-auto inline-flex items-center justify-center gap-[10px] rounded-[7px] px-[21px] py-[15px] font-extrabold text-[13px] bg-red text-white hover:bg-red-hover hover:-translate-y-[2px] transition-all duration-200"
+              className="inline-flex items-center justify-center gap-[10px] rounded-[8px] px-[24px] py-[15px] font-extrabold text-[13px] tracking-[0.6px] uppercase text-white bg-gradient-to-tr from-[#b80d28] via-red to-[#ff3b4e] shadow-[0_10px_25px_-4px_rgba(220,20,60,0.5),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:shadow-[0_14px_30px_-4px_rgba(220,20,60,0.65),inset_0_1px_1px_rgba(255,255,255,0.6)] hover:-translate-y-[2px] transition-all duration-200 cursor-pointer"
             >
-              AGENDA TU CLASE DE PRUEBA ↗
+              ÚNETE A LA FAMILIA AZUL 💙 ↗
             </a>
             <a
               href="#programas"

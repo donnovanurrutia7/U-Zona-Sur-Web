@@ -31,6 +31,7 @@ export interface PromocionActiva {
   descripcion?: string;
   vigenciaTexto?: string;
   afiche?: StrapiMedia | null;
+  mostrarWhatsApp?: boolean;
 }
 
 export interface ValorInstitucional {

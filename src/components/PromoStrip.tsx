@@ -18,6 +18,8 @@ export default function PromoStrip({ data }: PromoStripProps) {
     `¡Hola! Quisiera consultar por la promoción "${tituloCompleto}" en Escuelas Oficiales Universidad de Chile Zona Sur.`
   )}`;
 
+  const mostrarWhatsapp = data.mostrarWhatsApp !== false;
+
   return (
     <section aria-label="Promoción de matrícula" className="py-[54px] bg-surface">
       <div className="w-[min(1180px,calc(100%-44px))] mx-auto">
@@ -47,18 +49,20 @@ export default function PromoStrip({ data }: PromoStripProps) {
             )}
 
             <div className="mt-[12px] flex flex-wrap gap-[10px]">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-[8px] rounded-[7px] px-[20px] py-[14px] font-extrabold text-[12px] uppercase bg-[#25D366] text-white hover:brightness-95 transition-all duration-200"
-              >
-                CONSULTAR POR WHATSAPP ↗
-              </a>
+              {mostrarWhatsapp && (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-whatsapp"
+                >
+                  CONSULTAR POR WHATSAPP ↗
+                </a>
+              )}
 
               <a
                 href="#inscripcion"
-                className="inline-flex items-center justify-center gap-[8px] rounded-[7px] px-[20px] py-[14px] font-extrabold text-[12px] uppercase bg-red text-white hover:bg-red-hover hover:-translate-y-[2px] transition-all duration-200"
+                className="btn-rojo"
               >
                 INSCRIBIRME AHORA ↗
               </a>
@@ -67,7 +71,7 @@ export default function PromoStrip({ data }: PromoStripProps) {
 
           <img
             src={aficheSrc}
-            alt="Promoción oficial: matrícula gratis y 10 por ciento de descuento en planes mensuales"
+            alt={tituloCompleto || 'Promoción o anuncio oficial Escuelas U. de Chile Zona Sur'}
             className="w-full h-auto max-h-[560px] min-[651px]:h-[430px] object-contain bg-[#073a91] block"
           />
         </div>
