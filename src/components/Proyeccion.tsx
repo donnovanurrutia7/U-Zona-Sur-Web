@@ -22,7 +22,7 @@ export default function Proyeccion({ data }: ProyeccionProps) {
         <div className="grid grid-cols-1 min-[901px]:grid-cols-2 gap-[35px] min-[901px]:gap-[70px] items-center">
           <div>
             <div className="text-red text-[11px] font-black tracking-[2px] uppercase mb-[17px]">
-              {data.kicker || '04 / PROYECCIÓN DEPORTIVA'}
+              04 / PROYECCIÓN DEPORTIVA
             </div>
 
             <h2 className="font-display uppercase leading-[0.96] tracking-[0.3px] text-[clamp(44px,6vw,72px)] m-0 mb-[22px] text-white">

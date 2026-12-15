@@ -84,7 +84,7 @@ export default function InscripcionForm({ sedes, programas }: InscripcionFormPro
           {/* Columna izquierda */}
           <div>
             <div className="text-red text-[11px] font-black tracking-[2px] uppercase mb-[17px]">
-              06 / DA EL PRIMER PASO
+              07 / DA EL PRIMER PASO
             </div>
             <h2 className="font-display uppercase leading-[0.88] tracking-[0.3px] text-[clamp(44px,6vw,72px)] m-0 mb-[22px] text-navy">
               TU HISTORIA

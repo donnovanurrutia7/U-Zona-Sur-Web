@@ -35,7 +35,7 @@ export default function Sedes({ sedes }: SedesProps) {
         <div className="block min-[651px]:flex justify-between items-end mb-[42px] gap-[30px]">
           <div>
             <div className="text-red text-[11px] font-black tracking-[2px] uppercase mb-[17px]">
-              03 / NUESTRAS SEDES
+              06 / NUESTRAS SEDES
             </div>
             <h2 className="font-display uppercase leading-[0.96] tracking-[0.3px] text-[clamp(44px,6vw,72px)] m-0 text-navy">
               TU PRÓXIMA CANCHA
