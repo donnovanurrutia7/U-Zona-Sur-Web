@@ -39,3 +39,13 @@
     font-weight: 700;
   }
 }
+
+@layer components {
+  .btn-rojo {
+    @apply inline-flex items-center justify-center gap-[10px] rounded-[8px] px-[24px] py-[15px] font-extrabold text-[13px] tracking-[0.6px] uppercase text-white bg-gradient-to-b from-[#ef233c] to-[#c8102e] border-b-[3px] border-[#8f091f] shadow-[0_10px_22px_-5px_rgba(200,16,46,0.45)] hover:brightness-110 hover:-translate-y-[2px] active:translate-y-[1px] transition-all duration-200 cursor-pointer;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-[8px] rounded-[8px] px-[20px] py-[14px] font-extrabold text-[12px] tracking-[0.5px] uppercase text-white bg-gradient-to-b from-[#2be06e] to-[#1ebe5d] border-b-[3px] border-[#158a43] shadow-[0_10px_20px_-5px_rgba(37,211,102,0.4)] hover:brightness-105 hover:-translate-y-[2px] active:translate-y-[1px] transition-all duration-200 cursor-pointer;
+  }
+}

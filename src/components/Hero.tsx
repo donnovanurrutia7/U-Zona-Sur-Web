@@ -39,9 +39,9 @@ export default function Hero({ data }: HeroProps) {
           <div className="flex flex-col min-[651px]:flex-row items-stretch min-[651px]:items-center gap-[12px] flex-wrap">
             <a
               href="#inscripcion"
-              className="w-full min-[651px]:w-auto inline-flex items-center justify-center gap-[10px] rounded-[7px] px-[21px] py-[15px] font-extrabold text-[13px] bg-red text-white hover:bg-red-hover hover:-translate-y-[2px] transition-all duration-200"
+              className="btn-rojo"
             >
-              ÚNETE A LA FAMILIA AZUL ↗
+              ÚNETE A LA FAMILIA AZUL 💙 ↗
             </a>
             <a
               href="#programas"
