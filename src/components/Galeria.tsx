@@ -137,7 +137,7 @@ export default function Galeria({ items }: GaleriaProps) {
           a las familias de Zona Sur.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 min-[901px]:grid-cols-3 gap-[18px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-[18px]">
           {tarjetasAMostrar.map((tarjeta, idx) => {
             const portada = tarjeta.fotos[0];
             return (

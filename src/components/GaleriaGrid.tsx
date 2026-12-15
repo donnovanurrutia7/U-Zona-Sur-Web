@@ -222,7 +222,7 @@ export default function GaleriaGrid({ items }: { items: GaleriaItem[] }) {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 min-[901px]:grid-cols-3 gap-[20px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-[20px]">
           {itemsFiltrados.map((item, idx) => {
             const archivos = getArchivos(item);
             const { thumbUrl, videoSource, esArchivoVideo, archivoUrl } = resolverMedia(
