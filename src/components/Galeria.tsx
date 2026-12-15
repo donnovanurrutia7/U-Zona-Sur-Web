@@ -74,7 +74,7 @@ export default function Galeria({ items }: GaleriaProps) {
             const archivoUrl = media?.url ? getStrapiMediaUrl(media, '') : '';
             const esVideoSubido =
               Boolean(media?.mime?.startsWith('video/')) ||
-              /\.(mp4|webm|ogg|mov)(\?.*)?\$/i.test(archivoUrl);
+              /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(archivoUrl);
             const ytThumb = getYoutubeThumbnail(item.videoUrl);
             const fallback = ytThumb || FOTOS_GALERIA[idx % FOTOS_GALERIA.length].src;
 
