@@ -42,10 +42,14 @@
 
 @layer components {
   .btn-rojo {
-    @apply inline-flex items-center justify-center gap-[10px] rounded-[8px] px-[24px] py-[15px] font-extrabold text-[13px] tracking-[0.6px] uppercase text-white bg-gradient-to-tr from-[#b80d28] via-red to-[#ff3b4e] shadow-[0_10px_25px_-4px_rgba(220,20,60,0.5),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:shadow-[0_14px_30px_-4px_rgba(220,20,60,0.65),inset_0_1px_1px_rgba(255,255,255,0.6)] hover:-translate-y-[2px] transition-all duration-200 cursor-pointer;
+    @apply inline-flex items-center justify-center gap-[10px] rounded-[8px] px-[24px] py-[15px] font-extrabold text-[13px] tracking-[0.6px] uppercase text-white bg-gradient-to-b from-[#e61e38] to-[#b80d28] border border-white/15 shadow-sm hover:brightness-110 hover:shadow-md hover:-translate-y-[1px] transition-all duration-200 cursor-pointer;
   }
 
   .btn-whatsapp {
-    @apply inline-flex items-center justify-center gap-[8px] rounded-[8px] px-[20px] py-[14px] font-extrabold text-[12px] tracking-[0.5px] uppercase text-white bg-gradient-to-b from-[#2be06e] to-[#1ebe5d] border-b-[3px] border-[#158a43] shadow-[0_10px_20px_-5px_rgba(37,211,102,0.4)] hover:brightness-105 hover:-translate-y-[2px] active:translate-y-[1px] transition-all duration-200 cursor-pointer;
+    @apply inline-flex items-center justify-center gap-[8px] rounded-[8px] px-[20px] py-[14px] font-extrabold text-[12px] tracking-[0.5px] uppercase text-white bg-gradient-to-b from-[#28d968] to-[#1da851] border border-white/15 shadow-sm hover:brightness-105 hover:shadow-md hover:-translate-y-[1px] transition-all duration-200 cursor-pointer;
+  }
+
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-[10px] rounded-[8px] px-[24px] py-[15px] font-extrabold text-[13px] tracking-[0.6px] uppercase text-white bg-gradient-to-b from-[#0b2e8a] to-navy border border-white/15 shadow-sm hover:brightness-110 hover:shadow-md hover:-translate-y-[1px] transition-all duration-200 cursor-pointer;
   }
 }
