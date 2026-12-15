@@ -57,62 +57,69 @@ function getYoutubeThumbnail(url?: string): string | null {
 }
 
 export default function Galeria({ items }: GaleriaProps) {
-  const fotosAMostrar =
+  const tarjetasAMostrar =
     items && items.length > 0
-      ? items
-          .flatMap((item) => {
-            const archivos = Array.isArray(item.archivo)
-              ? item.archivo.length > 0
-                ? item.archivo
-                : [undefined]
-              : [item.archivo];
+      ? items.slice(0, 6).map((item, idx) => {
+          const archivos = Array.isArray(item.archivo)
+            ? item.archivo.length > 0
+              ? item.archivo
+              : [undefined]
+            : [item.archivo];
 
-            return archivos.map((media) => ({ item, media }));
-          })
-          .slice(0, 6)
-          .map(({ item, media }, idx) => {
+          const ytThumb = getYoutubeThumbnail(item.videoUrl);
+          const fallback = ytThumb || FOTOS_GALERIA[idx % FOTOS_GALERIA.length].src;
+
+          const fotos = archivos.map((media) => {
             const archivoUrl = media?.url ? getStrapiMediaUrl(media, '') : '';
             const esVideoSubido =
               Boolean(media?.mime?.startsWith('video/')) ||
               /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(archivoUrl);
-            const ytThumb = getYoutubeThumbnail(item.videoUrl);
-            const fallback = ytThumb || FOTOS_GALERIA[idx % FOTOS_GALERIA.length].src;
 
             return {
               src: esVideoSubido ? fallback : getStrapiMediaUrl(media, fallback),
-              titulo: item.titulo,
-              categoria: (item.categoria || 'GALERÍA').toUpperCase(),
               videoUrl: item.videoUrl?.trim() || (esVideoSubido ? archivoUrl : ''),
             };
-          })
-      : FOTOS_GALERIA;
+          });
 
-  const [indiceActivo, setIndiceActivo] = useState<number | null>(null);
+          return {
+            titulo: item.titulo,
+            categoria: (item.categoria || 'GALERÍA').toUpperCase(),
+            fotos,
+          };
+        })
+      : FOTOS_GALERIA.map((f) => ({
+          titulo: f.titulo,
+          categoria: f.categoria,
+          fotos: [{ src: f.src, videoUrl: f.videoUrl }],
+        }));
+
+  const [tarjetaActivaIdx, setTarjetaActivaIdx] = useState<number | null>(null);
+  const [fotoActivaIdx, setFotoActivaIdx] = useState(0);
+
+  const tarjetaActiva = tarjetaActivaIdx !== null ? tarjetasAMostrar[tarjetaActivaIdx] : null;
+  const totalFotosActivas = tarjetaActiva ? tarjetaActiva.fotos.length : 0;
+  const fotoActiva = tarjetaActiva ? tarjetaActiva.fotos[fotoActivaIdx] ?? tarjetaActiva.fotos[0] : null;
 
   const irAnterior = () => {
-    setIndiceActivo((prev) =>
-      prev === null ? null : (prev - 1 + fotosAMostrar.length) % fotosAMostrar.length
-    );
+    if (totalFotosActivas <= 1) return;
+    setFotoActivaIdx((prev) => (prev - 1 + totalFotosActivas) % totalFotosActivas);
   };
 
   const irSiguiente = () => {
-    setIndiceActivo((prev) =>
-      prev === null ? null : (prev + 1) % fotosAMostrar.length
-    );
+    if (totalFotosActivas <= 1) return;
+    setFotoActivaIdx((prev) => (prev + 1) % totalFotosActivas);
   };
 
   useEffect(() => {
-    if (indiceActivo === null) return;
+    if (tarjetaActivaIdx === null) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft') irAnterior();
       if (e.key === 'ArrowRight') irSiguiente();
-      if (e.key === 'Escape') setIndiceActivo(null);
+      if (e.key === 'Escape') setTarjetaActivaIdx(null);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [indiceActivo, fotosAMostrar.length]);
-
-  const fotoActiva = indiceActivo !== null ? fotosAMostrar[indiceActivo] : null;
+  }, [tarjetaActivaIdx, totalFotosActivas]);
 
   return (
     <section id="galeria" className="py-[75px] min-[651px]:py-[105px] bg-white">
@@ -131,40 +138,52 @@ export default function Galeria({ items }: GaleriaProps) {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 min-[901px]:grid-cols-3 gap-[18px]">
-          {fotosAMostrar.map((foto, idx) => (
-            <button
-              key={`${foto.titulo}-${idx}`}
-              type="button"
-              onClick={() => setIndiceActivo(idx)}
-              className="group relative h-[260px] rounded-[12px] overflow-hidden bg-navy text-left border-0 p-0 cursor-pointer"
-            >
-              <img
-                src={foto.src}
-                alt={foto.titulo}
-                className="w-full h-full object-cover object-top block group-hover:scale-105 transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-90" />
+          {tarjetasAMostrar.map((tarjeta, idx) => {
+            const portada = tarjeta.fotos[0];
+            return (
+              <button
+                key={`${tarjeta.titulo}-${idx}`}
+                type="button"
+                onClick={() => {
+                  setTarjetaActivaIdx(idx);
+                  setFotoActivaIdx(0);
+                }}
+                className="group relative h-[260px] rounded-[12px] overflow-hidden bg-navy text-left border-0 p-0 cursor-pointer"
+              >
+                <img
+                  src={portada.src}
+                  alt={tarjeta.titulo}
+                  className="w-full h-full object-cover object-top block group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-90" />
 
-              {foto.videoUrl && (
-                <span className="absolute top-[16px] right-[16px] w-[42px] h-[42px] rounded-full bg-red text-white flex items-center justify-center text-[16px] shadow-md group-hover:scale-110 transition-transform">
-                  ▶
-                </span>
-              )}
+                {tarjeta.fotos.length > 1 && (
+                  <span className="absolute top-[16px] left-[16px] bg-navy/85 text-white text-[10px] font-black tracking-[1px] uppercase px-[9px] py-[4px] rounded-[5px]">
+                    {tarjeta.fotos.length} FOTOS
+                  </span>
+                )}
 
-              <div className="absolute bottom-[18px] left-[18px] right-[18px]">
-                <span className="inline-block bg-red text-white text-[10px] font-black tracking-[1px] uppercase px-[9px] py-[3px] rounded-[4px] mb-[6px]">
-                  {foto.categoria} {foto.videoUrl ? '· VIDEO' : ''}
-                </span>
-                <p className="text-white font-extrabold text-[15px] m-0">{foto.titulo}</p>
-              </div>
-            </button>
-          ))}
+                {portada.videoUrl && (
+                  <span className="absolute top-[16px] right-[16px] w-[42px] h-[42px] rounded-full bg-red text-white flex items-center justify-center text-[16px] shadow-md group-hover:scale-110 transition-transform">
+                    ▶
+                  </span>
+                )}
+
+                <div className="absolute bottom-[18px] left-[18px] right-[18px]">
+                  <span className="inline-block bg-red text-white text-[10px] font-black tracking-[1px] uppercase px-[9px] py-[3px] rounded-[4px] mb-[6px]">
+                    {tarjeta.categoria} {portada.videoUrl ? '· VIDEO' : ''}
+                  </span>
+                  <p className="text-white font-extrabold text-[15px] m-0">{tarjeta.titulo}</p>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {fotoActiva && indiceActivo !== null && (
+      {tarjetaActiva && fotoActiva && tarjetaActivaIdx !== null && (
         <div
-          onClick={() => setIndiceActivo(null)}
+          onClick={() => setTarjetaActivaIdx(null)}
           className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-[16px] sm:p-[24px]"
         >
           <div
@@ -173,16 +192,16 @@ export default function Galeria({ items }: GaleriaProps) {
           >
             <div className="relative bg-black flex items-center justify-center">
               {fotoActiva.videoUrl ? (
-                <VideoPlayer url={fotoActiva.videoUrl} titulo={fotoActiva.titulo} />
+                <VideoPlayer url={fotoActiva.videoUrl} titulo={tarjetaActiva.titulo} />
               ) : (
                 <img
                   src={fotoActiva.src}
-                  alt={fotoActiva.titulo}
+                  alt={tarjetaActiva.titulo}
                   className="w-full max-h-[75vh] object-contain block select-none"
                 />
               )}
 
-              {fotosAMostrar.length > 1 && (
+              {totalFotosActivas > 1 && (
                 <>
                   <button
                     type="button"
@@ -207,13 +226,14 @@ export default function Galeria({ items }: GaleriaProps) {
             <div className="p-[18px] flex items-center justify-between gap-[16px] text-white">
               <div>
                 <span className="text-[#ff6267] text-[10px] font-black uppercase tracking-[1.2px] block">
-                  {fotoActiva.categoria} · {indiceActivo + 1} / {fotosAMostrar.length}
+                  {tarjetaActiva.categoria}
+                  {totalFotosActivas > 1 ? ` · ${fotoActivaIdx + 1} / ${totalFotosActivas}` : ''}
                 </span>
-                <strong className="text-[16px]">{fotoActiva.titulo}</strong>
+                <strong className="text-[16px]">{tarjetaActiva.titulo}</strong>
               </div>
               <button
                 type="button"
-                onClick={() => setIndiceActivo(null)}
+                onClick={() => setTarjetaActivaIdx(null)}
                 className="bg-red text-white border-0 rounded-[6px] px-[14px] py-[8px] text-[12px] font-black cursor-pointer shrink-0"
               >
                 CERRAR ✕
