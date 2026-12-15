@@ -54,7 +54,7 @@ export default function PromoStrip({ data }: PromoStripProps) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-[8px] rounded-[7px] px-[20px] py-[14px] font-extrabold text-[12px] uppercase bg-[#25D366] text-white hover:brightness-95 transition-all duration-200"
+                  className="btn-whatsapp"
                 >
                   CONSULTAR POR WHATSAPP ↗
                 </a>
@@ -62,7 +62,7 @@ export default function PromoStrip({ data }: PromoStripProps) {
 
               <a
                 href="#inscripcion"
-                className="inline-flex items-center justify-center gap-[8px] rounded-[7px] px-[20px] py-[14px] font-extrabold text-[12px] uppercase bg-red text-white hover:bg-red-hover hover:-translate-y-[2px] transition-all duration-200"
+                className="btn-rojo"
               >
                 INSCRIBIRME AHORA ↗
               </a>
