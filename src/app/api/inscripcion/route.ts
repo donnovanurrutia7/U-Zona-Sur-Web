@@ -13,7 +13,7 @@ export async function POST(request: Request) {
 
     const {
       nombreJugador,
-      anioNacimiento,
+      fechaNacimiento,
       nombreApoderado,
       telefono,
       correo,
@@ -21,28 +21,31 @@ export async function POST(request: Request) {
       programa,
       sedeNombre,
       programaNombre,
+      solicitaClasePrueba,
       aceptaPrivacidad,
     } = body;
 
-    if (!nombreJugador || !anioNacimiento || !telefono || !correo || !aceptaPrivacidad) {
+    if (!nombreJugador || !fechaNacimiento || !telefono || !correo || !aceptaPrivacidad) {
       return NextResponse.json(
         { error: 'Por favor completa todos los campos obligatorios y acepta la política de privacidad.' },
         { status: 400 }
       );
     }
 
-    // Convertir año (ej. "2005") a formato Date YYYY-MM-DD esperado por Strapi
-    const anioLimpio = String(anioNacimiento).trim();
-    const fechaNacimientoISO = /^\d{4}$/.test(anioLimpio)
-      ? `${anioLimpio}-01-01`
-      : anioLimpio;
+    const fechaNacimientoLimpia = String(fechaNacimiento).trim();
+    // Fecha actual de inscripción en formato YYYY-MM-DD (zona horaria Chile)
+    const fechaInscripcion = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Santiago',
+    }).format(new Date());
 
     const payload: Record<string, unknown> = {
       nombreJugador: String(nombreJugador).trim(),
-      fechaNacimiento: fechaNacimientoISO,
+      fechaNacimiento: fechaNacimientoLimpia,
+      fechaInscripcion,
       nombreApoderado: nombreApoderado ? String(nombreApoderado).trim() : '',
       telefono: String(telefono).trim(),
       correo: String(correo).trim(),
+      solicitaClasePrueba: Boolean(solicitaClasePrueba),
       aceptaPrivacidad: Boolean(aceptaPrivacidad),
       estado: 'Nuevo',
     };
@@ -82,17 +85,19 @@ export async function POST(request: Request) {
           from: 'Escuelas U. de Chile Zona Sur <inscripciones@escuelasudechilezonasur.cl>',
           to: [DESTINO_CORREO],
           replyTo: String(correo).trim(),
-          subject: `Nueva solicitud de inscripción: ${String(nombreJugador).trim()}`,
+          subject: `Nueva inscripción: ${String(nombreJugador).trim()}`,
           html: `
             <h2>Nueva solicitud desde escuelasudechilezonasur.cl</h2>
             <ul>
+              <li><strong>Fecha de inscripción:</strong> ${fechaInscripcion}</li>
               <li><strong>Nombre del jugador(a):</strong> ${String(nombreJugador).trim()}</li>
-              <li><strong>Año de nacimiento:</strong> ${anioLimpio}</li>
+              <li><strong>Fecha de nacimiento:</strong> ${fechaNacimientoLimpia}</li>
               <li><strong>Nombre del apoderado(a):</strong> ${nombreApoderado || 'No aplica / Adulto'}</li>
               <li><strong>Teléfono de contacto:</strong> ${String(telefono).trim()}</li>
               <li><strong>Correo electrónico:</strong> ${String(correo).trim()}</li>
               <li><strong>Sede de interés:</strong> ${sedeNombre || sede || 'No especificada'}</li>
               <li><strong>Programa de interés:</strong> ${programaNombre || programa || 'No especificado'}</li>
+              <li><strong>¿Solicita clase de prueba?:</strong> ${solicitaClasePrueba ? 'Sí' : 'No'}</li>
             </ul>
           `,
         })
