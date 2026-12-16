@@ -58,10 +58,14 @@ export interface PilarProyeccion {
 }
 
 export interface ProyeccionSection {
+  id: number;
   kicker?: string;
   titulo?: string;
   descripcion?: string;
   imagenLateral?: StrapiMedia | null;
+  textoImagen?: string;
+  textoBoton?: string;
+  urlBoton?: string;
   pilares?: PilarProyeccion[];
 }
 
@@ -180,3 +184,4 @@ export interface Auspiciador {
   url?: string;
   orden?: number;
 }
+
