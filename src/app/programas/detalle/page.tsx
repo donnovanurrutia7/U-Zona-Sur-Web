@@ -17,7 +17,7 @@ async function ProgramaDetalleContenido({
   const [globalConfig, programasData] = await Promise.all([
     fetchStrapi<GlobalConfig>('/global-config?populate=*', DEFAULT_GLOBAL_CONFIG),
     fetchStrapi<Programa[]>(
-      '/programas?populate[imagen]=*&populate[galeria]=*&populate[galeria_items][populate]=*&sort=orden:asc',
+      '/programas?populate[imagen]=true&populate[galeria]=true&populate[galeria_items][populate][archivo]=true&sort=orden:asc',
       []
     ),
   ]);
