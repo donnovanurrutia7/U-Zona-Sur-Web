@@ -13,6 +13,14 @@ export default function Proyeccion({ data }: ProyeccionProps) {
   );
   const pilares = data.pilares ?? [];
 
+  const kicker = data.kicker || '04 / PROYECCIÓN DEPORTIVA';
+  const [tituloLinea1, tituloLinea2] = (
+    data.titulo || 'ENTRENAR HOY.\nSOÑAR EN GRANDE.'
+  ).split('\n');
+  const textoImagen = data.textoImagen || 'EL TALENTO SE TRABAJA EN EQUIPO';
+  const textoBoton = data.textoBoton || 'CONOCE NUESTRO PROYECTO ↗';
+  const urlBoton = data.urlBoton || '/proyecto';
+
   return (
     <section
       id="proyeccion"
@@ -22,13 +30,17 @@ export default function Proyeccion({ data }: ProyeccionProps) {
         <div className="grid grid-cols-1 min-[901px]:grid-cols-2 gap-[35px] min-[901px]:gap-[70px] items-center">
           <div>
             <div className="text-red text-[11px] font-black tracking-[2px] uppercase mb-[17px]">
-              04 / PROYECCIÓN DEPORTIVA
+              {kicker}
             </div>
 
             <h2 className="font-display uppercase leading-[0.96] tracking-[0.3px] text-[clamp(44px,6vw,72px)] m-0 mb-[22px] text-white">
-              ENTRENAR HOY.
-              <br />
-              <span className="text-red">SOÑAR EN GRANDE.</span>
+              {tituloLinea1}
+              {tituloLinea2 && (
+                <>
+                  <br />
+                  <span className="text-red">{tituloLinea2}</span>
+                </>
+              )}
             </h2>
 
             {data.descripcion && (
@@ -59,21 +71,21 @@ export default function Proyeccion({ data }: ProyeccionProps) {
             </div>
 
             <Link
-              href="/proyecto"
+              href={urlBoton}
               className="inline-block mt-[19px] text-white text-[12px] font-black border-b border-red pb-[5px] hover:text-[#ff6267] transition-colors no-underline"
             >
-              CONOCE NUESTRO PROYECTO ↗
+              {textoBoton}
             </Link>
           </div>
 
           <div className="h-[300px] min-[651px]:h-[350px] min-[901px]:h-[480px] rounded-[10px] overflow-hidden relative">
             <img
               src={photoUrl}
-              alt="Jugadores y cuerpo técnico de la escuela durante su viaje deportivo a Argentina"
+              alt={textoImagen}
               className="w-full h-full object-cover opacity-[0.86] block"
             />
             <div className="absolute bottom-0 inset-x-0 p-[28px] bg-gradient-to-t from-navy to-transparent font-black text-[12px] tracking-[1.5px] text-white">
-              EL TALENTO SE TRABAJA EN EQUIPO
+              {textoImagen}
             </div>
           </div>
         </div>
