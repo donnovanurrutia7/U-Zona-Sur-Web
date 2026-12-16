@@ -185,3 +185,30 @@ export interface Auspiciador {
   orden?: number;
 }
 
+export interface HitoHistoria {
+  id?: number;
+  etapa: string;
+  titulo: string;
+  descripcion: string;
+}
+
+export interface HistoriaPageData {
+  kicker?: string;
+  tituloPrincipal?: string;
+  tituloDestacado?: string;
+  bajada?: string;
+  relatoKicker?: string;
+  relatoTitulo?: string;
+  parrafo1?: string;
+  parrafo2?: string;
+  citaDestacada?: string;
+  hitosKicker?: string;
+  hitosTitulo?: string;
+  hitosTituloDestacado?: string;
+  hitos?: HitoHistoria[];
+  pilaresTitulo?: string;
+  pilares?: ValorInstitucional[];
+  ctaKicker?: string;
+  ctaTitulo?: string;
+  ctaDescripcion?: string;
+}
