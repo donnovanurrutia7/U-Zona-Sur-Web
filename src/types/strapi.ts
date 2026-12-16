@@ -58,7 +58,7 @@ export interface PilarProyeccion {
 }
 
 export interface ProyeccionSection {
-  id: number;
+  id?: number;
   kicker?: string;
   titulo?: string;
   descripcion?: string;
