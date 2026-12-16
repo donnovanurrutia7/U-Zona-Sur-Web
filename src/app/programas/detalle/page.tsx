@@ -16,7 +16,10 @@ async function ProgramaDetalleContenido({
 
   const [globalConfig, programasData] = await Promise.all([
     fetchStrapi<GlobalConfig>('/global-config?populate=*', DEFAULT_GLOBAL_CONFIG),
-    fetchStrapi<Programa[]>('/programas?populate=*&sort=orden:asc', []),
+    fetchStrapi<Programa[]>(
+      '/programas?populate[imagen]=*&populate[galeria]=*&populate[galeria_items][populate]=*&sort=orden:asc',
+      []
+    ),
   ]);
 
   const programas = programasData.length > 0 ? programasData : DEFAULT_PROGRAMAS;
@@ -24,6 +27,42 @@ async function ProgramaDetalleContenido({
   const programa = programas.find(
     (p) => p.slug === slug || p.documentId === slug || String(p.id) === slug
   );
+
+  // Combinar fotos de `galeria` (Multiple Media) y de `galeria_items` (Relación)
+  const fotosGaleria: Array<{ id: string; url: string; alt: string }> = [];
+
+  if (programa?.galeria && Array.isArray(programa.galeria)) {
+    programa.galeria.forEach((media, idx) => {
+      const url = getStrapiMediaUrl(media, '');
+      if (url) {
+        fotosGaleria.push({
+          id: `media-${media.id ?? idx}`,
+          url,
+          alt: media.alternativeText || `${programa.titulo} - Foto ${idx + 1}`,
+        });
+      }
+    });
+  }
+
+  if (programa?.galeria_items && Array.isArray(programa.galeria_items)) {
+    programa.galeria_items.forEach((item, idx) => {
+      const archivos = Array.isArray(item.archivo)
+        ? item.archivo
+        : item.archivo
+          ? [item.archivo]
+          : [];
+      archivos.forEach((media, mIdx) => {
+        const url = getStrapiMediaUrl(media, '');
+        if (url) {
+          fotosGaleria.push({
+            id: `item-${item.id ?? idx}-${media.id ?? mIdx}`,
+            url,
+            alt: item.titulo || media.alternativeText || programa.titulo,
+          });
+        }
+      });
+    });
+  }
 
   const phone = (globalConfig.telefonoWhatsApp || '56994320808').replace(/\D/g, '');
   const whatsappText = encodeURIComponent(
@@ -92,6 +131,34 @@ async function ProgramaDetalleContenido({
                   {programa.caracteristicas && (
                     <div className="space-y-[14px] text-[#4a5568] text-[15.5px] leading-[1.85] whitespace-pre-line">
                       {programa.caracteristicas}
+                    </div>
+                  )}
+
+                  {/* Galería del Programa */}
+                  {fotosGaleria.length > 0 && (
+                    <div className="mt-[44px] pt-[32px] border-t border-line">
+                      <span className="text-red text-[10px] font-black tracking-[2px] uppercase block mb-[8px]">
+                        REGISTRO EN CANCHA
+                      </span>
+                      <h2 className="font-display text-[30px] uppercase text-navy leading-none mb-[20px]">
+                        GALERÍA DEL <span className="text-red">PROGRAMA</span>
+                      </h2>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-[12px]">
+                        {fotosGaleria.map((foto) => (
+                          <div
+                            key={foto.id}
+                            className="group relative aspect-[4/3] rounded-[10px] overflow-hidden bg-navy border border-line shadow-sm"
+                          >
+                            <img
+                              src={foto.url}
+                              alt={foto.alt}
+                              loading="lazy"
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 block"
+                            />
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>

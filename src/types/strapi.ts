@@ -85,6 +85,12 @@ export interface Programa {
   destacado?: boolean;
   caracteristicas?: string;
   galeria?: any[];
+  galeria_items?: Array<{
+    id: number;
+    documentId?: string;
+    titulo?: string;
+    archivo?: StrapiMedia | StrapiMedia[] | null;
+  }> | null;
 }
 
 export interface Sede {
