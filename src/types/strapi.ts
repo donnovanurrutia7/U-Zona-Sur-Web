@@ -212,3 +212,33 @@ export interface HistoriaPageData {
   ctaTitulo?: string;
   ctaDescripcion?: string;
 }
+
+export interface ProyectoPageData {
+  id?: number;
+  heroKicker?: string;
+  heroTitulo?: string;
+  heroDescripcion?: string;
+  misionKicker?: string;
+  misionTitulo?: string;
+  misionDescripcion?: string;
+  visionKicker?: string;
+  visionTitulo?: string;
+  visionDescripcion?: string;
+  metodologiaKicker?: string;
+  metodologiaTitulo?: string;
+  metodologiaDescripcion?: string;
+  aspectosMetodologia?: PilarProyeccion[];
+  conviccionesKicker?: string;
+  conviccionesTitulo?: string;
+  convicciones?: string;
+  pilaresTitulo?: string;
+  pilaresDescripcion?: string;
+  beneficiosKicker?: string;
+  beneficiosTitulo?: string;
+  beneficios?: string;
+  ctaKicker?: string;
+  ctaTitulo?: string;
+  ctaDescripcion?: string;
+  ctaTextoBoton?: string;
+  ctaUrlBoton?: string;
+}
