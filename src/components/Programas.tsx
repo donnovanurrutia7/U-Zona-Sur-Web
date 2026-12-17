@@ -23,7 +23,7 @@ export default function Programas({ programas }: ProgramasProps) {
               03 / NIVELES DE ENSEÑANZA 
             </div>
             <h2 className="font-display uppercase leading-[0.88] tracking-[0.3px] text-[clamp(44px,6vw,72px)] m-0 mb-[22px] min-[651px]:mb-0 text-navy">
-              UN CAMINO PARA
+              UNA METODOLOGÍA PARA 
               <br />
               <span className="text-red">CADA JUGADOR.</span>
             </h2>
