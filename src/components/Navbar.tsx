@@ -19,7 +19,6 @@ const LINKS = [
   { href: '/cadetes', label: 'CADETES' },
   { href: '/experiencias', label: 'EXPERIENCIAS' },
   { href: '/galeria', label: 'GALERÍA' },
-
 ];
 
 export default function Navbar({ config }: NavbarProps) {
@@ -28,32 +27,43 @@ export default function Navbar({ config }: NavbarProps) {
 
   return (
     <header className="h-[72px] min-[651px]:h-[88px] bg-navy flex items-center sticky top-0 z-20 shadow-[0_4px_18px_#061f6222]">
-      <div className="w-[min(1180px,calc(100%-44px))] mx-auto flex items-center justify-between gap-[28px]">
+      <div className="w-[min(1180px,calc(100%-32px))] min-[651px]:w-[min(1180px,calc(100%-44px))] mx-auto flex items-center justify-between gap-[12px] min-[651px]:gap-[28px]">
         <Link
           href="/"
           aria-label="Escuelas Oficiales Universidad de Chile Zona Sur"
-          className="flex items-center w-[190px] min-[651px]:w-[210px] min-[901px]:w-[260px] max-w-[42vw]"
+          className="flex items-center shrink-0 min-[651px]:w-[210px] min-[901px]:w-[260px]"
         >
           <img
             src={logoSrc}
             alt="Club Universidad de Chile"
-            className="w-full h-[58px] min-[651px]:h-[70px] object-contain"
+            className="h-[52px] w-auto min-[651px]:w-full min-[651px]:h-[70px] object-contain object-left block"
           />
         </Link>
 
-        <button
-          type="button"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-label="Abrir menú"
-          className="block min-[651px]:hidden bg-transparent border-0 text-white text-[26px] cursor-pointer"
-        >
-          ☰
-        </button>
+        {/* Controles móviles: botón INSCRÍBETE + hamburguesa */}
+        <div className="flex items-center gap-[12px] min-[651px]:hidden">
+          <Link
+            href="/#inscripcion"
+            onClick={() => setOpen(false)}
+            className="inline-flex items-center justify-center rounded-[7px] px-[14px] py-[9px] font-extrabold text-[11px] tracking-[0.5px] uppercase bg-red text-white hover:bg-red-hover transition-colors whitespace-nowrap shrink-0"
+          >
+            INSCRÍBETE
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setOpen((prev) => !prev)}
+            aria-label="Abrir menú"
+            className="block bg-transparent border-0 text-white text-[26px] leading-none cursor-pointer p-[4px]"
+          >
+            {open ? '✕' : '☰'}
+          </button>
+        </div>
 
         <nav
           className={`${
             open
-              ? 'flex flex-col items-start absolute top-[72px] left-0 right-0 bg-navy p-[22px]'
+              ? 'flex flex-col items-start absolute top-[72px] left-0 right-0 bg-navy p-[22px] shadow-lg'
               : 'hidden min-[651px]:flex items-center'
           } gap-[13px] min-[901px]:gap-[26px] text-white text-[12px] min-[651px]:text-[10px] min-[901px]:text-[12px] font-extrabold`}
         >
