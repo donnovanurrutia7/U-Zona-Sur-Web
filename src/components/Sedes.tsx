@@ -32,18 +32,16 @@ export default function Sedes({ sedes }: SedesProps) {
   return (
     <section id="sedes" className="py-[75px] min-[651px]:py-[105px] bg-white">
       <div className="w-[min(1180px,calc(100%-44px))] mx-auto">
-        <div className="block min-[651px]:flex justify-between items-end mb-[42px] gap-[30px]">
-          <div>
-            <div className="text-red text-[11px] font-black tracking-[2px] uppercase mb-[17px]">
-              06 / NUESTRAS SEDES
-            </div>
-            <h2 className="font-display uppercase leading-[0.96] tracking-[0.3px] text-[clamp(44px,6vw,72px)] m-0 text-navy">
-              TU PRÓXIMA CANCHA
-              <br />
-              <span className="text-red">ESTÁ MÁS CERCA.</span>
-            </h2>
+        <div className="mb-[42px]">
+          <div className="text-red text-[11px] font-black tracking-[2px] uppercase mb-[17px]">
+            06 / NUESTRAS SEDES
           </div>
-          <p className="max-w-[330px] text-left min-[651px]:text-right text-[#647084] leading-[1.7] text-[13px] mt-[15px] min-[651px]:mt-0">
+          <h2 className="font-display uppercase leading-[0.96] tracking-[0.3px] text-[clamp(44px,6vw,72px)] m-0 mb-[18px] text-navy">
+            TU PRÓXIMA CANCHA
+            <br />
+            <span className="text-red">ESTÁ MÁS CERCA.</span>
+          </h2>
+          <p className="max-w-[540px] text-left text-[#647084] leading-[1.7] text-[13px] m-0">
             Puntos de encuentro en la Zona Sur. Una misma pasión por la U.
           </p>
         </div>
