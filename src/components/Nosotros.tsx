@@ -71,7 +71,7 @@ export default function Nosotros({ data }: NosotrosProps) {
         </div>
 
         {valores.length > 0 && (
-          <div className="grid grid-cols-2 min-[901px]:grid-cols-5 gap-[10px] gap-y-[25px] min-[901px]:gap-y-[10px] mt-[45px]">
+          <div className="grid grid-cols-2 min-[901px]:grid-cols-4 gap-[10px] gap-y-[25px] min-[901px]:gap-y-[10px] mt-[45px]">
             {valores.map((v) => (
               <div
                 key={v.id}

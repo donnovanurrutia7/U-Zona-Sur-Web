@@ -20,7 +20,7 @@ export default function Programas({ programas }: ProgramasProps) {
         <div className="block min-[651px]:flex justify-between items-end gap-[30px] mb-[44px]">
           <div>
             <div className="text-red text-[11px] font-black tracking-[2px] uppercase mb-[17px]">
-              03 / PROGRAMAS DE FORMACIÓN
+              03 / NIVELES DE ENSEÑANZA 
             </div>
             <h2 className="font-display uppercase leading-[0.88] tracking-[0.3px] text-[clamp(44px,6vw,72px)] m-0 mb-[22px] min-[651px]:mb-0 text-navy">
               UN CAMINO PARA
