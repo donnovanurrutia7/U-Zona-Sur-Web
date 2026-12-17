@@ -17,18 +17,16 @@ export default function Programas({ programas }: ProgramasProps) {
   return (
     <section id="programas" className="py-[75px] min-[651px]:py-[105px] bg-surface">
       <div className="w-[min(1180px,calc(100%-44px))] mx-auto">
-        <div className="block min-[651px]:flex justify-between items-end gap-[30px] mb-[44px]">
-          <div>
-            <div className="text-red text-[11px] font-black tracking-[2px] uppercase mb-[17px]">
-              03 / NIVELES DE ENSEÑANZA 
-            </div>
-            <h2 className="font-display uppercase leading-[0.88] tracking-[0.3px] text-[clamp(44px,6vw,72px)] m-0 mb-[22px] min-[651px]:mb-0 text-navy">
-              UNA METODOLOGÍA PARA 
-              <br />
-              <span className="text-red">CADA JUGADOR.</span>
-            </h2>
+        <div className="mb-[44px]">
+          <div className="text-red text-[11px] font-black tracking-[2px] uppercase mb-[17px]">
+            03 / NIVELES DE ENSEÑANZA
           </div>
-          <p className="text-[#5e6a7e] leading-[1.85] text-[15px] max-w-[390px] mt-[15px] min-[651px]:mt-0">
+          <h2 className="font-display uppercase leading-[0.88] tracking-[0.3px] text-[clamp(44px,6vw,72px)] m-0 mb-[18px] text-navy">
+            UNA METODOLOGÍA PARA
+            <br />
+            <span className="text-red">CADA JUGADOR.</span>
+          </h2>
+          <p className="text-[#5e6a7e] leading-[1.85] text-[15px] max-w-[540px] m-0">
             Desde el primer pase hasta nuevos desafíos. Encuentra el programa que mejor se adapta a
             tu etapa.
           </p>
