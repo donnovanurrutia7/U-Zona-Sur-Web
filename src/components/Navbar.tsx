@@ -31,34 +31,35 @@ export default function Navbar({ config }: NavbarProps) {
         <Link
           href="/"
           aria-label="Escuelas Oficiales Universidad de Chile Zona Sur"
-          className="flex items-center shrink-0 min-[651px]:w-[210px] min-[901px]:w-[260px]"
+          className="flex items-center gap-[12px] shrink-0 min-[651px]:w-[210px] min-[901px]:w-[260px]"
         >
           <img
             src={logoSrc}
-            alt="Club Universidad de Chile"
+            alt="Escuelas Oficiales Universidad de Chile Zona Sur"
             className="h-[52px] w-auto min-[651px]:w-full min-[651px]:h-[70px] object-contain object-left block"
+          />
+
+          {/* Separador y logo del club visibles solo en celular */}
+          <span
+            aria-hidden="true"
+            className="h-[34px] w-[1px] bg-white/25 min-[651px]:hidden"
+          />
+          <img
+            src="/assets/logo-club.png"
+            alt="Club Universidad de Chile"
+            className="h-[46px] w-auto object-contain block min-[651px]:hidden"
           />
         </Link>
 
-        {/* Controles móviles: botón INSCRÍBETE + hamburguesa */}
-        <div className="flex items-center gap-[12px] min-[651px]:hidden">
-          <Link
-            href="/#inscripcion"
-            onClick={() => setOpen(false)}
-            className="inline-flex items-center justify-center rounded-[7px] px-[14px] py-[9px] font-extrabold text-[11px] tracking-[0.5px] uppercase bg-red text-white hover:bg-red-hover transition-colors whitespace-nowrap shrink-0"
-          >
-            INSCRÍBETE
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setOpen((prev) => !prev)}
-            aria-label="Abrir menú"
-            className="block bg-transparent border-0 text-white text-[26px] leading-none cursor-pointer p-[4px]"
-          >
-            {open ? '✕' : '☰'}
-          </button>
-        </div>
+        {/* Menú hamburguesa móvil */}
+        <button
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-label="Abrir menú"
+          className="block min-[651px]:hidden bg-transparent border-0 text-white text-[26px] leading-none cursor-pointer p-[4px]"
+        >
+          {open ? '✕' : '☰'}
+        </button>
 
         <nav
           className={`${
