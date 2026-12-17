@@ -12,10 +12,10 @@ interface NavbarProps {
 const LINKS = [
   { href: '/#nosotros', label: 'NOSOTROS' },
   { href: '/noticias', label: 'NOTICIAS' },
-  { href: '/#programas', label: 'PROGRAMAS' },
+  { href: '/#programas', label: 'NIVELES' },
   { href: '/#proyeccion', label: 'PROYECCIÓN' },
   { href: '/#sedes', label: 'SEDES' },
-  { href: '/cuerpo-tecnico', label: 'CUERPO TÉCNICO' },
+  { href: '/cuerpo-tecnico', label: 'ORGANIGRAMA' },
   { href: '/cadetes', label: 'CADETES' },
   { href: '/experiencias', label: 'EXPERIENCIAS' },
   { href: '/galeria', label: 'GALERÍA' },

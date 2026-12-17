@@ -27,7 +27,7 @@ export default function Programas({ programas }: ProgramasProps) {
             <span className="text-red">CADA JUGADOR.</span>
           </h2>
           <p className="text-[#5e6a7e] leading-[1.85] text-[15px] max-w-[540px] m-0">
-            Desde el primer pase hasta nuevos desafíos. Encuentra el programa que mejor se adapta a
+            Desde el primer pase hasta nuevos desafíos. Encuentra el nivel que mejor se adapta a
             tu etapa.
           </p>
         </div>
@@ -84,7 +84,7 @@ export default function Programas({ programas }: ProgramasProps) {
                     )}`}
                     className="inline-block mt-[19px] text-navy text-[12px] font-black border-b border-red pb-[5px] hover:text-red transition-colors"
                   >
-                    {prog.destacado ? 'VER PROGRAMA DESTACADO ↗' : 'VER DETALLES DEL PROGRAMA ↗'}
+                    {prog.destacado ? 'VER NIVEL DESTACADO ↗' : 'VER DETALLES DEL NIVEL ↗'}
                   </a>
                 </div>
               </article>

@@ -70,7 +70,7 @@ export default async function Footer({ config }: FooterProps) {
               </h4>
               <p className="text-[12px] text-[#c4cde0] leading-[2] m-0">
                 <a href="/#programas" className="hover:text-white">
-                  Nuestros programas
+                  Nuestros nivel
                 </a>
                 <br />
                 <a href="/#sedes" className="hover:text-white">

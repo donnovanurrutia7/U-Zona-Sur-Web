@@ -95,7 +95,7 @@ export default function InscripcionForm({ sedes, programas }: InscripcionFormPro
             </h2>
             <p className="text-[#5e6a7e] leading-[1.85] text-[15px] max-w-[650px]">
               Agenda una clase de prueba o solicita tu inscripción. Cuéntanos sobre el jugador y te
-              ayudaremos a encontrar su programa.
+              ayudaremos a encontrar su nivel.
             </p>
             <ol className="p-0 list-none my-[35px]">
               <li className="flex gap-[15px] my-[20px] text-[13px] text-[#596579]">
@@ -229,7 +229,7 @@ export default function InscripcionForm({ sedes, programas }: InscripcionFormPro
 
                 <div className="flex flex-col gap-[7px]">
                   <label htmlFor="program" className="text-[10px] font-black text-[#536078]">
-                    PROGRAMA DE INTERÉS *
+                    NIVEL DE INTERÉS *
                   </label>
                   <select
                     id="program"
@@ -238,7 +238,7 @@ export default function InscripcionForm({ sedes, programas }: InscripcionFormPro
                     onChange={(e) => setFormData({ ...formData, programa: e.target.value })}
                     className="border border-[#dce2ec] rounded-[6px] p-[13px] bg-white outline-none text-ink min-w-0 focus:border-navy"
                   >
-                    <option value="">Selecciona un programa</option>
+                    <option value="">Selecciona un nivel</option>
                     {programas.map((pr) => (
                       <option key={pr.documentId || pr.id} value={pr.documentId || String(pr.id)}>
                         {pr.etiquetaNumero?.split('/')[1]?.trim() || pr.titulo}

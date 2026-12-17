@@ -260,7 +260,7 @@ export default async function ProyectoPage() {
                 <p className="text-[#5e6a7e] text-[14px] mb-[20px]">
                   {pilaresDescripcion}
                 </p>
-                <div className="grid grid-cols-2 min-[901px]:grid-cols-5 gap-[14px]">
+                <div className="grid grid-cols-2 min-[901px]:grid-cols-4 gap-[14px]">
                   {valores.map((v) => (
                     <div
                       key={v.id}

@@ -47,7 +47,7 @@ export default function Hero({ data }: HeroProps) {
               href="#programas"
               className="w-full min-[651px]:w-auto inline-flex items-center justify-center gap-[10px] rounded-[7px] px-[21px] py-[15px] font-extrabold text-[13px] border border-white bg-transparent text-white hover:bg-navy hover:border-navy transition-all duration-200"
             >
-              CONOCE NUESTROS PROGRAMAS →
+              CONOCE NUESTROS NIVELES →
             </a>
           </div>
 

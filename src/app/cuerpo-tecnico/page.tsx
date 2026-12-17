@@ -36,7 +36,7 @@ export default async function CuerpoTecnicoPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 min-[651px]:grid-cols-2 min-[901px]:grid-cols-3 gap-[22px]">
+          <div className="grid grid-cols-1 min-[651px]:grid-cols-2 min-[1024px]:grid-cols-4 gap-[20px]">
             {equipo.map((miembro) => {
               const fotoUrl = getStrapiMediaUrl(miembro.foto, FALLBACK_COACH_IMG);
               return (
@@ -51,20 +51,20 @@ export default async function CuerpoTecnicoPage() {
                       className="w-full h-full object-cover object-top block"
                     />
                   </div>
-                  <div className="p-[26px] flex-1 flex flex-col">
+                  <div className="p-[22px] flex-1 flex flex-col">
                     {miembro.especialidad && (
-                      <span className="text-red text-[10px] font-black tracking-[1.5px] uppercase mb-[8px]">
+                      <span className="text-red text-[10px] font-black tracking-[1.4px] uppercase mb-[8px]">
                         {miembro.especialidad}
                       </span>
                     )}
-                    <h2 className="font-display text-[30px] uppercase text-navy leading-[1.02] m-0 mb-[6px]">
+                    <h2 className="font-display text-[26px] uppercase text-navy leading-[1.04] m-0 mb-[6px]">
                       {miembro.nombre}
                     </h2>
-                    <div className="text-[12px] font-extrabold text-[#7a869a] uppercase tracking-[0.8px] mb-[14px]">
+                    <div className="text-[11.5px] font-extrabold text-[#7a869a] uppercase tracking-[0.8px] mb-[12px]">
                       {miembro.cargo}
                     </div>
                     {miembro.descripcion && (
-                      <p className="text-[13.5px] text-[#5e6a7e] leading-[1.75] m-0">
+                      <p className="text-[13px] text-[#5e6a7e] leading-[1.7] m-0">
                         {miembro.descripcion}
                       </p>
                     )}
@@ -77,7 +77,7 @@ export default async function CuerpoTecnicoPage() {
           <div className="mt-[56px] bg-navy text-white rounded-[12px] p-[30px] min-[651px]:p-[40px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-[20px]">
             <div>
               <h2 className="font-display text-[32px] uppercase leading-none m-0 mb-[8px]">
-                ENTRENA CON PROFESIONALES <span className="text-red">DEL FÚTBOL FORMATIVO</span>
+                ENTRENA CON PROFESIONALES <span className="text-red">DE NUESTRAS ESCUELAS OFICIALES</span>
               </h2>
               <p className="text-white/80 text-[14px] m-0">
                 Agenda tu clase de prueba en San Bernardo, Paine, Pirque o Buin (Linderos Park).
