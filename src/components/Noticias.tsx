@@ -29,13 +29,6 @@ export default function Noticias({ noticias }: NoticiasProps) {
               <span className="text-red">DENTRO Y FUERA DE LA CANCHA.</span>
             </h2>
           </div>
-
-          <Link
-            href="/noticias"
-            className="inline-flex items-center gap-[8px] text-navy text-[12px] font-black border-b border-red pb-[5px] hover:text-red transition-colors self-start min-[901px]:self-end"
-          >
-            VER TODAS LAS NOTICIAS ↗
-          </Link>
         </div>
 
         <div className="grid grid-cols-1 min-[901px]:grid-cols-3 gap-[18px] mt-[42px]">
