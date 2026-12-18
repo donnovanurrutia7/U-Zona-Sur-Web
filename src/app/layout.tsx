@@ -4,7 +4,6 @@ import WhatsAppFloat from '@/components/WhatsAppFloat';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import './globals.css';
 
-
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
   weight: ['600', '700', '800', '900'],
@@ -20,7 +19,17 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   title: 'Escuelas Oficiales Universidad de Chile · Zona Sur',
   description:
-    'Escuelas Oficiales Universidad de Chile Zona Sur. Formación, desarrollo y proyección deportiva.',
+    'Escuelas Oficiales de Universidad de Chile en San Bernardo, Paine, Pirque y Buin. Niveles de Iniciación, Tecnificación y Centro de Formación y Perfeccionamiento para Futbolistas.',
+  metadataBase: new URL('https://www.escuelasudechilezonasur.cl'),
+  openGraph: {
+    title: 'Escuelas Oficiales Universidad de Chile · Zona Sur',
+    description:
+      '¡Únete a la Familia Azul! Aprende, entrena, compite y vive el fútbol en San Bernardo, Paine, Pirque y Buin.',
+    url: 'https://www.escuelasudechilezonasur.cl',
+    siteName: 'Escuelas Oficiales Universidad de Chile Zona Sur',
+    locale: 'es_CL',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({
