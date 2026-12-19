@@ -5,9 +5,16 @@ import { ExperienciaInternacional, GlobalConfig } from '@/types/strapi';
 import { DEFAULT_EXPERIENCIAS, DEFAULT_GLOBAL_CONFIG } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import type { Metadata } from 'next';
 
 const FALLBACK_EXP_IMG =
   'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1100&q=80';
+
+export const metadata: Metadata = {
+  title: 'Experiencias',
+  description:
+    'Conoce las experiencias, giras, torneos nacionales y visitas al Centro Deportivo Azul de nuestros jugadores y familias.',
+};
 
 export default async function ExperienciasPage() {
   const [globalConfig, experienciasData] = await Promise.all([

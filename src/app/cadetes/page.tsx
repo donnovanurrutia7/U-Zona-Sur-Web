@@ -5,6 +5,18 @@ import { GlobalConfig, JugadorCadete } from '@/types/strapi';
 import { DEFAULT_CADETES, DEFAULT_GLOBAL_CONFIG } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Nuestros Jugadores en Cadetes U. de Chile',
+  description:
+    'Conoce a los jugadores formados en nuestras escuelas y en el Centro de Formación y Perfeccionamiento (CFYP) que han dado el salto al fútbol formativo de Universidad de Chile.',
+  openGraph: {
+    title: 'Jugadores en Cadetes · Escuelas Oficiales U. de Chile Zona Sur',
+    description:
+      'Talentos de nuestra Zona Sur proyectados al fútbol formativo de Universidad de Chile.',
+  },
+};
 
 const FALLBACK_CADETE_IMG =
   'https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=80';
@@ -14,6 +26,8 @@ export default async function CadetesPage() {
     fetchStrapi<GlobalConfig>('/global-config?populate=*', DEFAULT_GLOBAL_CONFIG),
     fetchStrapi<JugadorCadete[]>('/jugador-cadetes?populate=*&sort=createdAt:desc', []),
   ]);
+
+  
 
   const jugadores = cadetesData.length > 0 ? cadetesData : DEFAULT_CADETES;
 

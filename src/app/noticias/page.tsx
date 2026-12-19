@@ -5,12 +5,19 @@ import { GlobalConfig, Noticia } from '@/types/strapi';
 import { DEFAULT_GLOBAL_CONFIG, DEFAULT_NOTICIAS } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import type { Metadata } from 'next';
 
 const FALLBACK_IMAGES = [
   '/assets/image_02a5ee.jpg',
   '/assets/gira-argentina-escuela.jpeg',
   '/assets/promocion-matricula-gratis.jpeg',
 ];
+
+export const metadata: Metadata = {
+  title: 'Noticias y Actualidad',
+  description:
+    'Entérate de las últimas noticias, torneos, actividades y novedades de las Escuelas Oficiales Universidad de Chile Zona Sur.',
+};
 
 export default async function NoticiasPage() {
   const [globalConfig, noticias] = await Promise.all([

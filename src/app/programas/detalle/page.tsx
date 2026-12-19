@@ -6,6 +6,58 @@ import { GlobalConfig, Programa } from '@/types/strapi';
 import { DEFAULT_GLOBAL_CONFIG, DEFAULT_PROGRAMAS } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import type { Metadata } from 'next';
+
+function formatearTituloNivel(texto: string) {
+  return texto
+    .replace(/\n/g, ' ')
+    .trim()
+    .toLowerCase()
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ slug?: string }>;
+}): Promise<Metadata> {
+  const { slug } = await searchParams;
+
+  const programasData = await fetchStrapi<Programa[]>(
+    '/programas?populate[imagen]=true&sort=orden:asc',
+    []
+  );
+  const programas = programasData.length > 0 ? programasData : DEFAULT_PROGRAMAS;
+  const programa = programas.find(
+    (p) => p.slug === slug || p.documentId === slug || String(p.id) === slug
+  );
+
+  if (!programa) {
+    return {
+      title: 'Programa no encontrado',
+    };
+  }
+
+  const nombreNivel = programa.etiquetaNumero
+    ? formatearTituloNivel(programa.etiquetaNumero.replace(/^\d+\s*\/\s*/, ''))
+    : formatearTituloNivel(programa.titulo);
+
+  const descripcion =
+    programa.descripcion ||
+    `Conoce horarios, sedes y detalles de inscripción para ${nombreNivel} en las Escuelas Oficiales Universidad de Chile Zona Sur.`;
+
+  const imgUrl = getStrapiMediaUrl(programa.imagen, '/assets/image_02a5ee.jpg');
+
+  return {
+    title: nombreNivel,
+    description: descripcion,
+    openGraph: {
+      title: `${nombreNivel} · Escuelas Oficiales U. de Chile Zona Sur`,
+      description: descripcion,
+      images: [imgUrl],
+    },
+  };
+}
 
 async function ProgramaDetalleContenido({
   searchParams,

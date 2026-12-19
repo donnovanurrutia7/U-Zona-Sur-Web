@@ -6,6 +6,54 @@ import { GlobalConfig, Noticia } from '@/types/strapi';
 import { DEFAULT_GLOBAL_CONFIG, DEFAULT_NOTICIAS } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import type { Metadata } from 'next';
+
+function formatearTitulo(texto: string) {
+  const limpio = texto.trim();
+  if (!limpio) return '';
+  return limpio.charAt(0).toUpperCase() + limpio.slice(1);
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ slug?: string }>;
+}): Promise<Metadata> {
+  const { slug } = await searchParams;
+
+  const noticias = await fetchStrapi<Noticia[]>(
+    '/noticias?populate=*&sort[0]=fechaPublicacion:desc&sort[1]=createdAt:desc&pagination[pageSize]=100',
+    []
+  );
+
+  const listaNoticias = noticias.length > 0 ? noticias : DEFAULT_NOTICIAS;
+  const noticia = listaNoticias.find(
+    (n) => n.slug === slug || n.documentId === slug || String(n.id) === slug
+  );
+
+  if (!noticia) {
+    return {
+      title: 'Noticia no encontrada',
+    };
+  }
+
+  const titulo = formatearTitulo(noticia.titulo);
+  const descripcion =
+    noticia.resumen ||
+    'Lee la noticia completa en Escuelas Oficiales Universidad de Chile Zona Sur.';
+  const imgUrl = getStrapiMediaUrl(noticia.imagen, '/assets/image_02a5ee.jpg');
+
+  return {
+    title: titulo,
+    description: descripcion,
+    openGraph: {
+      title: titulo,
+      description: descripcion,
+      type: 'article',
+      images: [imgUrl],
+    },
+  };
+}
 
 function RenderContenido({ contenido, resumen }: { contenido: unknown; resumen?: string }) {
   if (typeof contenido === 'string') {

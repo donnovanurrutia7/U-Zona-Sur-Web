@@ -17,7 +17,10 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: 'Escuelas Oficiales Universidad de Chile · Zona Sur',
+  title: {
+    default: 'Escuelas Oficiales Universidad de Chile · Zona Sur',
+    template: '%s · Escuelas Oficiales Universidad de Chile Zona Sur',
+  },
   description:
     'Escuelas Oficiales de Universidad de Chile en San Bernardo, Paine, Pirque y Buin. Niveles de Iniciación, Tecnificación y Centro de Formación y Perfeccionamiento para Futbolistas.',
   metadataBase: new URL('https://www.escuelasudechilezonasur.cl'),

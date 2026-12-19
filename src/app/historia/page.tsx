@@ -5,6 +5,18 @@ import { GlobalConfig, NosotrosSection, HistoriaPageData } from '@/types/strapi'
 import { DEFAULT_GLOBAL_CONFIG, DEFAULT_NOSOTROS } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Nuestra Historia',
+  description:
+    'Conoce la trayectoria de las Escuelas Oficiales Universidad de Chile Zona Sur: una cultura deportiva inclusiva con presencia en San Bernardo, Paine, Pirque y Buin.',
+  openGraph: {
+    title: 'Nuestra Historia · Escuelas Oficiales U. de Chile Zona Sur',
+    description:
+      'Más que fútbol: formando personas y jugadores en la Zona Sur.',
+  },
+};
 
 const DEFAULT_HISTORIA: Required<HistoriaPageData> = {
   kicker: '01 / QUIÉNES SOMOS • DESDE 2009',

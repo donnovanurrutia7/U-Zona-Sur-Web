@@ -4,6 +4,18 @@ import { DEFAULT_GALERIA, DEFAULT_GLOBAL_CONFIG } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import GaleriaGrid from '@/components/GaleriaGrid';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Galería Multimedia',
+  description:
+    'Revive los mejores momentos de nuestros entrenamientos, torneos nacionales, visitas al Centro Deportivo Azul (CDA), giras y ceremonias de premiación en la Zona Sur.',
+  openGraph: {
+    title: 'Galería Multimedia · Escuelas Oficiales U. de Chile Zona Sur',
+    description:
+      'Fotos y videos de nuestros jugadores en San Bernardo, Paine, Pirque y Buin.',
+  },
+};
 
 export default async function GaleriaPage() {
   const [globalConfig, galeriaData] = await Promise.all([

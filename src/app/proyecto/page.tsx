@@ -5,6 +5,18 @@ import { GlobalConfig, NosotrosSection, ProyectoPageData } from '@/types/strapi'
 import { DEFAULT_GLOBAL_CONFIG, DEFAULT_NOSOTROS } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Proyecto Deportivo',
+  description:
+    'Formando personas y futbolistas. Conoce nuestra misión, visión, metodología oficial de Universidad de Chile y los 4 pilares de nuestras Escuelas Oficiales Zona Sur.',
+  openGraph: {
+    title: 'Proyecto Deportivo · Escuelas Oficiales U. de Chile Zona Sur',
+    description:
+      'Metodología oficial, valores y proyección deportiva para niños, niñas y adolescentes.',
+  },
+};
 
 const DEFAULT_ASPECTOS_METODOLOGIA = [
   {

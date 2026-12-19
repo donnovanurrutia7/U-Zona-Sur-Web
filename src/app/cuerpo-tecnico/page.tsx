@@ -5,9 +5,16 @@ import { CuerpoTecnico, GlobalConfig } from '@/types/strapi';
 import { DEFAULT_CUERPO_TECNICO, DEFAULT_GLOBAL_CONFIG } from '@/lib/defaults';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import type { Metadata } from 'next';
 
 const FALLBACK_COACH_IMG =
   'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=80';
+
+export const metadata: Metadata = {
+  title: 'Organigrama y Cuerpo Técnico',
+  description:
+    'Conoce al equipo de profesionales, entrenadores y profesores comprometidos con el desarrollo deportivo y humano en Escuelas Oficiales Universidad de Chile Zona Sur.',
+};
 
 export default async function CuerpoTecnicoPage() {
   const [globalConfig, equipoData] = await Promise.all([
