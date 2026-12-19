@@ -9,11 +9,20 @@ import Footer from '@/components/Footer';
 import type { Metadata } from 'next';
 
 function formatearTituloNivel(texto: string) {
+  const conectores = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'y', 'o', 'para', 'en', 'a']);
+
   return texto
     .replace(/\n/g, ' ')
     .trim()
     .toLowerCase()
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+    .split(/\s+/)
+    .map((palabra, index) => {
+      if (index > 0 && conectores.has(palabra)) {
+        return palabra;
+      }
+      return palabra.charAt(0).toUpperCase() + palabra.slice(1);
+    })
+    .join(' ');
 }
 
 export async function generateMetadata({
