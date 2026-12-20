@@ -9,9 +9,21 @@ import Footer from '@/components/Footer';
 import type { Metadata } from 'next';
 
 function formatearTitulo(texto: string) {
-  const limpio = texto.trim();
-  if (!limpio) return '';
-  return limpio.charAt(0).toUpperCase() + limpio.slice(1);
+  const conectores = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'y', 'o', 'para', 'en', 'a', 'al']);
+  return texto
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .map((palabra, index) => {
+      if (index > 0 && conectores.has(palabra)) {
+        return palabra;
+      }
+      if (palabra.startsWith('¡') || palabra.startsWith('¿')) {
+        return palabra.charAt(0) + palabra.charAt(1).toUpperCase() + palabra.slice(2);
+      }
+      return palabra.charAt(0).toUpperCase() + palabra.slice(1);
+    })
+    .join(' ');
 }
 
 export async function generateMetadata({
