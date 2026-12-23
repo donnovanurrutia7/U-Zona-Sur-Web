@@ -46,6 +46,10 @@ export async function generateMetadata({
   if (!noticia) {
     return {
       title: 'Noticia no encontrada',
+      robots: {
+        index: false,
+        follow: true,
+      },
     };
   }
 
